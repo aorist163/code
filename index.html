@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AMBER COFFEE - thoughtfully sourced coffee, baked daily, and served in a warm Copenhagen-inspired cafe." data-i18n-content="metaDescription">
+    <title>AMBER COFFEE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="demo-notice" role="note" data-i18n="demoNotice">DEMO WEBSITE — This is a test project. Orders are not accepted.</div>
+    <header class="site-header" id="top">
+      <a class="brand" href="#top" aria-label="AMBER COFFEE home" data-i18n-aria="brandHome">
+        <span class="brand-mark">A</span>
+        <span>AMBER COFFEE</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation" data-i18n-aria="openNavigation">
+        <span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-i18n-aria="mainNavigation">
+        <a href="#menu" data-i18n="navMenu">Menu</a>
+        <a href="#rewards" data-i18n="navRewards">Rewards</a>
+        <a href="#story" data-i18n="navStory">Our story</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#visit" data-i18n="navVisit">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-panel" aria-label="Cart" data-i18n-aria="cartLabel">
+          <span data-i18n="cartLabel">Cart</span> <span class="cart-count" aria-label="0 items">0</span>
+        </button>
+        <a class="header-cta" href="#visit" data-i18n="headerCta">Find a table</a>
+        <div class="language-switch" role="group" aria-label="Language" data-i18n-aria="languageSwitcher">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-language="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" data-i18n="heroEyebrow">Specialty coffee · Copenhagen inspired</p>
+          <h1 id="hero-title"><span data-i18n="heroTitleFirst">Coffee for slow</span><br><em data-i18n="heroTitleLast">mornings.</em></h1>
+          <p class="hero-description" data-i18n="heroDescription">Thoughtfully sourced beans, warm pastries, and a quiet place to begin your day.</p>
+          <a class="button button-primary" href="#menu">
+            <span data-i18n="exploreMenu">Explore our menu</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="hero-image reveal">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=88" alt="Coffee being prepared beside a sunlit window" data-i18n-alt="heroImageAlt">
+          <div class="hero-note">
+            <span data-i18n="openDaily">Open daily</span>
+            <strong>7:30 — 18:00</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-section" id="menu" aria-labelledby="menu-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow" data-i18n="menuEyebrow">From the bar</p>
+            <h2 id="menu-title"><span data-i18n="menuTitleFirst">The daily</span> <em data-i18n="menuTitleLast">favorites.</em></h2>
+          </div>
+          <p data-i18n="menuDescription">Seasonal ingredients, precise brewing, and a little room for indulgence.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="coffee-card reveal" data-id="amber-latte" data-name="Amber Latte" data-price="6.50">
+            <div class="coffee-image">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=88" alt="Amber latte in a ceramic cup" data-i18n-alt="amberLatteAlt">
+              <span class="tag" data-i18n="houseFavorite">House favorite</span>
+            </div>
+            <div class="coffee-info">
+              <div><h3>Amber Latte</h3><p data-i18n="amberLatteDescription">Espresso, caramel, sea salt</p></div>
+              <strong>$6.50</strong>
+            </div>
+            <button class="add-to-cart" type="button" data-i18n="addToCart">Add to Cart</button>
+          </article>
+
+          <article class="coffee-card reveal" data-id="flat-white" data-name="Flat White" data-price="5.50">
+            <div class="coffee-image">
+              <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=88" alt="Flat white with latte art" data-i18n-alt="flatWhiteAlt">
+            </div>
+            <div class="coffee-info">
+              <div><h3>Flat White</h3><p data-i18n="flatWhiteDescription">Double ristretto, silky milk</p></div>
+              <strong>$5.50</strong>
+            </div>
+            <button class="add-to-cart" type="button" data-i18n="addToCart">Add to Cart</button>
+          </article>
+
+          <article class="coffee-card reveal" data-id="citrus-cold-brew" data-name="Citrus Cold Brew" data-price="7.00">
+            <div class="coffee-image">
+              <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=88" alt="Cold brew coffee with ice in a glass" data-i18n-alt="coldBrewAlt">
+              <span class="tag" data-i18n="seasonal">Seasonal</span>
+            </div>
+            <div class="coffee-info">
+              <div><h3>Citrus Cold Brew</h3><p data-i18n="coldBrewDescription">Cold brew, orange, tonic</p></div>
+              <strong>$7.00</strong>
+            </div>
+            <button class="add-to-cart" type="button" data-i18n="addToCart">Add to Cart</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="rewards-section" id="rewards" aria-labelledby="rewards-title">
+        <div class="rewards-copy reveal">
+          <p class="eyebrow" data-i18n="rewardsEyebrow">Coffee Rewards</p>
+          <h2 id="rewards-title"><span data-i18n="rewardsTitleFirst">Good coffee.</span><br><em data-i18n="rewardsTitleLast">Better rewards.</em></h2>
+          <p data-i18n="rewardsDescription">Earn 10 points for every €1 spent. Reach 500 points and redeem your next coffee on us.</p>
+        </div>
+        <div class="rewards-card reveal">
+          <div class="rewards-card-header">
+            <div>
+              <span data-i18n="pointsBalance">YOUR POINTS BALANCE</span>
+              <strong class="rewards-balance">0 POINTS</strong>
+            </div>
+            <span class="rewards-mark">A</span>
+          </div>
+          <div class="rewards-progress-copy">
+            <span class="rewards-progress-label" data-i18n="rewardProgress">Progress to free coffee</span>
+            <strong><span class="rewards-progress-value">0</span> / 500 <span data-i18n="pointsUnit">POINTS</span></strong>
+          </div>
+          <div class="rewards-progress" role="progressbar" aria-label="Progress to free coffee" data-i18n-aria="rewardProgress" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0">
+            <span></span>
+          </div>
+          <button class="redeem-reward" type="button" disabled data-i18n="redeemReward">Redeem Free Coffee · 500 POINTS</button>
+          <p class="rewards-message" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="story-section" id="story" aria-labelledby="story-title">
+        <div class="story-image reveal">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=88" alt="Warm and welcoming interior of a neighborhood coffee shop" data-i18n-alt="storyImageAlt">
+        </div>
+        <div class="story-copy reveal">
+          <p class="eyebrow" data-i18n="storyEyebrow">Our story</p>
+          <h2 id="story-title"><span data-i18n="storyTitleFirst">Made with care,</span><br><em data-i18n="storyTitleLast">shared with warmth.</em></h2>
+          <p data-i18n="storyParagraphFirst">AMBER began with a simple belief: daily rituals deserve more care. We roast in small batches, bake before sunrise, and know our regulars by name.</p>
+          <p data-i18n="storyParagraphSecond">Our beans come from independent growers, and our room is designed for unhurried conversations, good work, and another cup.</p>
+          <a class="text-link" href="#gallery"><span data-i18n="meetCafe">Meet our café</span> <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-heading reveal">
+          <p class="eyebrow" data-i18n="galleryEyebrow">A look inside</p>
+          <h2 id="gallery-title"><span data-i18n="galleryTitleFirst">Life at</span> <em>AMBER.</em></h2>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-tall reveal">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=88" alt="Coffee shop table by a window" data-i18n-alt="galleryImageOneAlt">
+          </figure>
+          <figure class="gallery-wide reveal">
+            <img src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?auto=format&fit=crop&w=1100&q=88" alt="Barista preparing coffee" data-i18n-alt="galleryImageTwoAlt">
+          </figure>
+          <figure class="reveal">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=88" alt="Friends enjoying coffee together" data-i18n-alt="galleryImageThreeAlt">
+          </figure>
+        </div>
+      </section>
+
+      <section class="visit-section" id="visit" aria-labelledby="visit-title">
+        <div class="visit-copy reveal">
+          <p class="eyebrow" data-i18n="visitEyebrow">Come by</p>
+          <h2 id="visit-title"><span data-i18n="visitTitleFirst">Your corner</span><br><em data-i18n="visitTitleLast">is waiting.</em></h2>
+        </div>
+        <div class="visit-details reveal">
+          <div>
+            <h3 data-i18n="findUs">Find us</h3>
+            <address><span data-i18n="shoppingCenterAddress">Kosino Park Shopping Center</span><br><span data-i18n="streetAddress">1A Svyatoozerskaya Street, Moscow, Russia, 111675</span></address>
+            <button class="text-link get-directions" type="button" aria-haspopup="dialog" aria-controls="directions-modal">
+              <span data-i18n="getDirections">Get directions</span> <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div>
+            <h3 data-i18n="openingHours">Opening hours</h3>
+            <p><span data-i18n="weekdays">Mon–Fri</span> <span>7:30 — 18:00</span></p>
+            <p><span data-i18n="weekends">Sat–Sun</span> <span>8:00 — 19:00</span></p>
+          </div>
+          <div>
+            <h3 data-i18n="sayHello">Say hello</h3>
+            <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+            <a href="mailto:demo@ambercoffee.example">demo@ambercoffee.example</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="directions-backdrop" aria-hidden="true"></div>
+    <section class="directions-modal" id="directions-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="directions-title" aria-describedby="directions-description">
+      <button class="directions-close" type="button" aria-label="Close directions" data-i18n-aria="closeDirections">×</button>
+      <p class="eyebrow" data-i18n="directionsEyebrow">Plan your visit</p>
+      <h2 id="directions-title" data-i18n="directionsTitle">Choose a map</h2>
+      <p class="directions-description" id="directions-description" data-i18n="directionsDescription">Select a navigation service for directions to AMBER COFFEE.</p>
+      <div class="directions-options">
+        <a class="directions-option" data-map-provider="google" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kosino%20Park%20Shopping%20Center%2C%201A%20Svyatoozerskaya%20Street%2C%20Moscow%2C%20Russia%2C%20111675&amp;travelmode=driving">
+          <span><strong>Google Maps</strong><small data-i18n="openDirections">Open directions</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="directions-option" data-map-provider="yandex" href="https://yandex.ru/maps/?pt=37.883839%2C55.715179&amp;z=17">
+          <span><strong>Yandex Maps</strong><small data-i18n="openDirections">Open directions</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="directions-option" data-map-provider="two-gis" href="https://2gis.ru/moscow/directions/tab/car/points/%7C37.883839%2C55.715179%3B70000001024116303">
+          <span><strong>2GIS</strong><small data-i18n="openDirections">Open directions</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="directions-status" id="directions-status" role="status" aria-live="polite"></p>
+      <a class="directions-fallback" id="directions-fallback" href="#" data-i18n="directionsDestinationOnly" hidden>Open map without current location</a>
+    </section>
+
+    <div class="cart-backdrop" aria-hidden="true"></div>
+    <aside class="cart-panel" id="cart-panel" aria-hidden="true" aria-labelledby="cart-title">
+      <div class="cart-header">
+        <h2 id="cart-title" data-i18n="cartTitle">Your cart</h2>
+        <button class="cart-close" type="button" aria-label="Close cart" data-i18n-aria="closeCart">×</button>
+      </div>
+      <div class="cart-items" aria-live="polite"></div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span data-i18n="total">Total</span>
+          <strong>$0.00</strong>
+        </div>
+        <button class="checkout-button" type="button" data-i18n="checkout">Checkout</button>
+      </div>
+    </aside>
+
+    <div class="checkout-backdrop" aria-hidden="true"></div>
+    <div class="checkout-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="checkout-title">
+      <button class="checkout-close" type="button" aria-label="Close checkout" data-i18n-aria="closeCheckout">×</button>
+      <div class="checkout-layout">
+        <section class="checkout-form-section">
+          <p class="eyebrow" data-i18n="completeOrder">Complete your order</p>
+          <h2 id="checkout-title"><span data-i18n="orderTitleFirst">Order</span> <em data-i18n="orderTitleLast">details.</em></h2>
+          <form class="checkout-form" novalidate>
+            <label>
+              <span data-i18n="fullName">Full Name</span>
+              <input type="text" name="fullName" autocomplete="name" required>
+              <span class="field-error" data-i18n="fullNameError">Please enter your full name.</span>
+            </label>
+            <label>
+              <span data-i18n="phoneNumber">Phone Number</span>
+              <input type="tel" name="phone" autocomplete="tel" required>
+              <span class="field-error" data-i18n="phoneError">Please enter your phone number.</span>
+            </label>
+            <label>
+              <span><span data-i18n="email">Email</span> <small data-i18n="optional">(optional)</small></span>
+              <input type="email" name="email" autocomplete="email">
+              <span class="field-error" data-i18n="emailError">Please enter a valid email.</span>
+            </label>
+            <fieldset>
+              <legend data-i18n="pickup">Pickup</legend>
+              <label class="pickup-option">
+                <input type="radio" name="pickup" value="pickup" checked>
+                <span>
+                  <strong data-i18n="pickupAtCafe">Pickup at AMBER COFFEE</strong>
+                  <small data-i18n="pickupTime">Kosino Park Shopping Center · 1A Svyatoozerskaya Street, Moscow, Russia, 111675 · Ready in 15–20 min</small>
+                </span>
+              </label>
+            </fieldset>
+            <button class="place-order-button" type="submit" data-i18n="placeOrder">Place Order</button>
+          </form>
+        </section>
+        <aside class="order-summary" aria-label="Order summary" data-i18n-aria="orderSummary">
+          <p class="eyebrow" data-i18n="yourOrder">Your order</p>
+          <div class="order-items"></div>
+          <div class="order-total">
+            <span data-i18n="total">Total</span>
+            <strong>$0.00</strong>
+          </div>
+        </aside>
+      </div>
+      <section class="order-confirmation" aria-live="polite" hidden>
+        <span class="confirmation-mark">✓</span>
+        <p class="eyebrow" data-i18n="orderConfirmed">Order confirmed</p>
+        <h2 data-i18n="thankYou">Thank you.</h2>
+        <p data-i18n="pickupConfirmation">Your coffee will be ready for pickup at AMBER COFFEE.</p>
+        <p class="order-number"></p>
+        <p class="rewards-earned"></p>
+        <button class="confirmation-close" type="button" data-i18n="done">Done</button>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark">A</span>
+        <span>AMBER COFFEE</span>
+      </a>
+      <p>© <span id="year">2026</span> AMBER COFFEE</p>
+      <div class="social-links" aria-label="Social media" data-i18n-aria="socialMedia">
+        <a href="https://pinterest.com" target="_blank" rel="noreferrer">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+            <text x="12" y="17" text-anchor="middle" fill="currentColor" font-family="Georgia, serif" font-size="15" font-weight="700">P</text>
+          </svg>
+          <span>Pinterest</span>
+        </a>
+        <a href="https://rutube.ru/" target="_blank" rel="noreferrer">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M10 8.5v7l6-3.5z" fill="currentColor"></path>
+          </svg>
+          <span>RUTUBE</span>
+        </a>
+        <a href="https://vk.com/" target="_blank" rel="noreferrer">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+            <text x="12" y="15" text-anchor="middle" fill="currentColor" font-family="Arial, sans-serif" font-size="8" font-weight="700">VK</text>
+          </svg>
+          <span>VK</span>
+        </a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
