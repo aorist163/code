@@ -27,9 +27,29 @@
       english: "Английский",
       viewWebsite: "Сайт",
       ownerProfile: "Предпросмотр профиля владельца",
+      signedInProfile: "Профиль администратора",
       owner: "Владелец",
       previewOnly: "Только предпросмотр.",
-      previewNotice: "Панель пока не защищена. Вход, приглашения и управление доступом будут добавлены при подключении Supabase.",
+      previewNotice: "Вход защищён Supabase. Меню подключено; остальные разделы пока остаются предпросмотром.",
+      authGateLabel: "Вход в админ-панель AMBER COFFEE",
+      authCheckingSession: "Проверяем сессию...",
+      authLoginTitle: "Вход в панель управления",
+      authLoginDescription: "Продолжите через Google. Доступ откроется только после проверки активной административной роли.",
+      authSignInGoogle: "Продолжить через Google",
+      authSignOut: "Выйти",
+      authRetry: "Повторить",
+      authAccessDeniedEyebrow: "ДОСТУП ОГРАНИЧЕН",
+      authAccessDeniedTitle: "Нет доступа к панели",
+      authAccessDeniedMessage: "Этот Google-аккаунт не зарегистрирован как активный администратор. Сам вход через Google не предоставляет права.",
+      authErrorEyebrow: "НЕ УДАЛОСЬ ПРОВЕРИТЬ ДОСТУП",
+      authErrorTitle: "Панель временно недоступна",
+      authSetupMissing: "Supabase не настроен. Укажите публичный publishable/anon key в конфигурации страницы.",
+      authClientUnavailable: "Не удалось загрузить клиент Supabase. Проверьте подключение к сети и повторите попытку.",
+      authInvalidConfig: "URL Supabase или публичный ключ настроены некорректно.",
+      authSessionCheckFailed: "Не удалось восстановить сессию. Проверьте настройки Supabase и повторите попытку.",
+      authAccessCheckFailed: "Не удалось проверить административную роль. Проверьте Supabase Auth и RLS, затем повторите попытку.",
+      authSignInFailed: "Не удалось начать вход через Google. Проверьте настройки провайдера и попробуйте ещё раз.",
+      authSignOutFailed: "Не удалось завершить сессию. Попробуйте ещё раз.",
       dashboardEyebrow: "ВАША КОФЕЙНЯ СЕГОДНЯ",
       greeting: "Доброе утро!",
       greetingWithName: "Доброе утро, {name}!",
@@ -48,7 +68,7 @@
       noActivePromotions: "Активные акции не загружены.",
       notifications: "УВЕДОМЛЕНИЯ",
       systemStatus: "Состояние системы",
-      supabaseNotConnected: "Нет подключения к Supabase. Данные не загружаются и не сохраняются.",
+      supabaseNotConnected: "Заказы, клиенты и акции пока не подключены к Supabase. Раздел меню уже использует реальные данные.",
       totalOrders: "Всего заказов",
       popularProduct: "Популярный напиток",
       noteForToday: "МЫСЛЬ НА СЕГОДНЯ",
@@ -61,6 +81,7 @@
       theGoodThings: "ВСЁ САМОЕ ВКУСНОЕ",
       menuDescription: "Просматривайте и редактируйте позиции меню.",
       menuPreviewTag: "ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР",
+      liveMenuTag: "МЕНЮ ИЗ SUPABASE",
       menuSearch: "Поиск по названию",
       menuSearchPlaceholder: "Например, Amber Latte",
       menuCategory: "Категория",
@@ -70,6 +91,12 @@
       addProduct: "Добавить товар",
       menuProductList: "Товары меню",
       menuDemoNotice: "Изменения доступны только в этом просмотре. Они не сохраняются и не меняют публичный сайт; после обновления исходное меню восстановится.",
+      menuLiveNotice: "Меню загружается из Supabase. Сохранённые товары и публикация будут видны на публичном сайте при следующей загрузке.",
+      menuLoading: "Загружаем меню из Supabase…",
+      menuLoadFailed: "Не удалось загрузить меню. Проверьте подключение и права доступа, затем обновите страницу.",
+      menuLoadSucceeded: "Меню загружено из Supabase.",
+      menuNoProducts: "В меню пока нет товаров",
+      menuNoProductsHelp: "Добавьте товар, чтобы он появился в панели и публичном меню.",
       showingProducts: "Показано",
       productSingular: "товар",
       productFew: "товара",
@@ -82,17 +109,34 @@
       productUnavailable: "Временно недоступен",
       editProduct: "Изменить",
       deleteProduct: "Удалить",
-      productName: "Название",
+      productSlug: "Slug товара",
+      productSlugHelp: "Создаётся из английского названия. При редактировании не меняется, чтобы не нарушить ссылки в корзине.",
+      productNameEnglish: "Название на английском",
+      productNameRussian: "Название на русском",
       productDescriptionRu: "Описание на русском",
       productDescriptionEn: "Описание на английском",
       productPrice: "Цена, USD",
-      productPhotoUrl: "Ссылка на фотографию",
-      productPhotoHelp: "Укажите прямую ссылку на изображение (HTTP или HTTPS).",
+      productPhotoUpload: "Загрузить фотографию",
+      productPhotoUploadHelp: "JPEG, PNG или WebP, не более 5 МБ. Файл будет загружен в amber-public-media.",
+      productPhotoUrl: "Или HTTPS-ссылка на фотографию",
+      productPhotoHelp: "Оставьте пустым, чтобы сохранить текущее изображение. Для загрузки выберите файл выше.",
       productAvailabilityHelp: "Отметьте, если товар можно заказать.",
       newProductDialogTitle: "Добавить товар",
       editProductDialogTitle: "Изменить товар",
-      addToPreview: "Добавить в предпросмотр",
-      applyToPreview: "Применить в предпросмотре",
+      addToPreview: "Добавить в меню",
+      applyToPreview: "Сохранить изменения",
+      productAdded: "Товар добавлен в Supabase.",
+      productUpdated: "Изменения товара сохранены в Supabase.",
+      productDeleted: "Товар удалён из Supabase.",
+      productDeleteFailed: "Не удалось удалить товар. Проверьте права доступа и попробуйте ещё раз.",
+      productSlugTaken: "Такой slug уже используется. Укажите другой slug.",
+      productSavedReloadFailed: "Изменение сохранено, но список не удалось обновить. Перезагрузите страницу.",
+      productDeletedReloadFailed: "Товар удалён, но список не удалось обновить. Перезагрузите страницу.",
+      productSavedImageCleanupFailed: "Товар сохранён, но старое изображение не удалось удалить из Storage.",
+      productDeletedImageCleanupFailed: "Товар удалён, но изображение не удалось удалить из Storage.",
+      productSaveFailed: "Не удалось сохранить товар. Проверьте уникальность slug и права доступа.",
+      productImageUploadFailed: "Не удалось загрузить изображение в Storage.",
+      productImageCleanupFailed: "Сохранение не удалось, а загруженное изображение не получилось удалить. Обратитесь к администратору.",
       closeDialog: "Закрыть окно",
       cancel: "Отмена",
       confirmDeleteProduct: "Удалить «{name}» из текущего предпросмотра? Изменение не затронет публичный сайт.",
@@ -101,9 +145,16 @@
       productDeletedPreview: "Товар удалён только из этого предпросмотра. Изменения не сохранены.",
       productDescriptionMissing: "Описание для этого языка не добавлено.",
       productPhotoUnavailable: "Фотография недоступна",
-      productNameRequired: "Введите название товара.",
+      productNameRequired: "Введите название товара на английском и русском языках.",
+      productNameEnglishRequired: "Введите английское название товара.",
+      productNameRussianRequired: "Введите русское название товара.",
+      productSlugInvalid: "Slug должен содержать строчные латинские буквы, цифры и дефисы.",
+      productCategoryInvalid: "Укажите непустую категорию строчными буквами.",
       productDescriptionRequired: "Добавьте описание хотя бы на одном языке.",
-      invalidProductPhoto: "Укажите корректную ссылку на изображение с адресом HTTP или HTTPS.",
+      productImageRequired: "Укажите HTTPS-ссылку или загрузите изображение.",
+      productImageChoiceRequired: "Выберите загрузку файла или HTTPS-ссылку, но не оба варианта.",
+      invalidProductPhoto: "Укажите корректную HTTPS-ссылку на изображение.",
+      invalidProductImageFile: "Выберите JPEG, PNG или WebP размером не более 5 МБ.",
       comingLater: "СКОРО",
       menuManagement: "УПРАВЛЕНИЕ МЕНЮ",
       menuInOnePlace: "Всё меню — в одном месте.",
@@ -264,7 +315,7 @@
       preferencesCopy: "Параметры рабочего пространства и уведомлений.",
       yourPeople: "ВАША КОМАНДА",
       teamDescription: "Общее пространство для людей, которые создают AMBER.",
-      teamAuthNotice: "Вход, приглашения и управление доступом не работают до настройки Supabase Auth и серверных политик.",
+      teamAuthNotice: "Вход через Google выполняется на защищённом экране админки. Приглашения и управление ролями пока не подключены.",
       teamRole: "Роль приглашённого",
       administratorRole: "Администратор",
       inviteRequiresSupabase: "Пригласить · требуется Supabase",
@@ -276,8 +327,8 @@
       ownerPermissions: "Полный доступ, приглашения, роли и настройки.",
       adminPermissions: "Работа с меню, заказами, покупателями, акциями и контентом.",
       googleSignIn: "Вход через Google",
-      googleLoginHelp: "Вход появится после настройки Supabase Auth и проверки приглашённого email.",
-      googleLoginUnavailable: "Вход пока не настроен",
+      googleLoginHelp: "Google-вход выполняется на экране авторизации. Настройки провайдера задаются в Supabase Dashboard.",
+      googleLoginUnavailable: "Вход выполняется на экране админки",
       plannedWithSupabase: "ЗАПЛАНИРОВАНО С SUPABASE",
       growYourTeam: "РАСШИРЯЙТЕ КОМАНДУ",
       inviteAdministrator: "Пригласить администратора",
@@ -292,7 +343,7 @@
       inviteEmail: "Электронная почта",
       noAuthorizedUsers: "Пользователи не загружены.",
       previewNoAccess: "Предпросмотр не предоставляет доступ и не проверяет его.",
-      securityNote: "Сейчас эта страница общедоступна и не обеспечивает вход или контроль доступа. До реального использования админки будут настроены Supabase Auth и права базы данных."
+      securityNote: "Вход и роль проверяются через Supabase. Приглашения и управление доступом пока не подключены."
     },
     en: {
       documentTitle: "Admin preview | AMBER COFFEE",
@@ -321,9 +372,29 @@
       english: "English",
       viewWebsite: "View website",
       ownerProfile: "Owner profile preview",
+      signedInProfile: "Administrator profile",
       owner: "Owner",
       previewOnly: "Preview only.",
-      previewNotice: "This admin page is not protected yet. Sign-in, invitations, and access controls will be added with Supabase.",
+      previewNotice: "Admin sign-in is protected by Supabase. The menu is connected; other sections remain preview-only.",
+      authGateLabel: "AMBER COFFEE admin sign-in",
+      authCheckingSession: "Checking your session...",
+      authLoginTitle: "Sign in to the admin panel",
+      authLoginDescription: "Continue with Google. Access is granted only after an active administrator role is verified.",
+      authSignInGoogle: "Continue with Google",
+      authSignOut: "Sign out",
+      authRetry: "Try again",
+      authAccessDeniedEyebrow: "ACCESS RESTRICTED",
+      authAccessDeniedTitle: "You don't have admin access",
+      authAccessDeniedMessage: "This Google account is not registered as an active administrator. Google sign-in alone does not grant access.",
+      authErrorEyebrow: "ACCESS COULD NOT BE VERIFIED",
+      authErrorTitle: "The admin panel is temporarily unavailable",
+      authSetupMissing: "Supabase is not configured. Add the public publishable/anon key to the page configuration.",
+      authClientUnavailable: "The Supabase client could not be loaded. Check your connection and try again.",
+      authInvalidConfig: "The Supabase URL or public key is invalid.",
+      authSessionCheckFailed: "The session could not be restored. Check Supabase configuration and try again.",
+      authAccessCheckFailed: "The administrator role could not be verified. Check Supabase Auth and RLS, then try again.",
+      authSignInFailed: "Google sign-in could not be started. Check provider settings and try again.",
+      authSignOutFailed: "The session could not be ended. Please try again.",
       dashboardEyebrow: "YOUR CAFE AT A GLANCE",
       greeting: "Good morning!",
       greetingWithName: "Good morning, {name}!",
@@ -342,7 +413,7 @@
       noActivePromotions: "No active promotions are loaded.",
       notifications: "NOTIFICATIONS",
       systemStatus: "System status",
-      supabaseNotConnected: "Supabase is not connected. Data is not being loaded or saved.",
+      supabaseNotConnected: "Orders, customers, and promotions are not connected to Supabase yet. The menu uses live data.",
       totalOrders: "Total orders",
       popularProduct: "Popular product",
       noteForToday: "A NOTE FOR TODAY",
@@ -353,8 +424,9 @@
       workspaceCopy: "Your management tools will live here. For now, explore the sections to see what’s planned.",
       exploreMenu: "Explore the menu section",
       theGoodThings: "THE GOOD THINGS",
-      menuDescription: "Browse and preview the items on your cafe menu.",
+      menuDescription: "Browse and manage the products on your cafe menu.",
       menuPreviewTag: "LOCAL PREVIEW",
+      liveMenuTag: "MENU FROM SUPABASE",
       menuSearch: "Search by name",
       menuSearchPlaceholder: "For example, Amber Latte",
       menuCategory: "Category",
@@ -364,6 +436,12 @@
       addProduct: "Add product",
       menuProductList: "Menu products",
       menuDemoNotice: "Changes are only shown in this preview. They are not saved or synced to the public website; refreshing restores the original menu.",
+      menuLiveNotice: "The menu loads from Supabase. Saved products and publication changes will appear on the public website the next time it loads.",
+      menuLoading: "Loading menu from Supabase…",
+      menuLoadFailed: "The menu could not be loaded. Check the connection and permissions, then refresh the page.",
+      menuLoadSucceeded: "Menu loaded from Supabase.",
+      menuNoProducts: "There are no menu products yet",
+      menuNoProductsHelp: "Add a product to show it in the admin panel and public menu.",
       showingProducts: "Showing",
       productSingular: "product",
       productFew: "products",
@@ -376,17 +454,34 @@
       productUnavailable: "Temporarily unavailable",
       editProduct: "Edit",
       deleteProduct: "Delete",
-      productName: "Name",
+      productSlug: "Product slug",
+      productSlugHelp: "Generated from the English name. It stays fixed when editing to avoid breaking cart links.",
+      productNameEnglish: "Name in English",
+      productNameRussian: "Name in Russian",
       productDescriptionRu: "Description in Russian",
       productDescriptionEn: "Description in English",
       productPrice: "Price, USD",
-      productPhotoUrl: "Photo URL",
-      productPhotoHelp: "Enter a direct image link (HTTP or HTTPS).",
+      productPhotoUpload: "Upload photo",
+      productPhotoUploadHelp: "JPEG, PNG, or WebP up to 5 MB. The file will be uploaded to amber-public-media.",
+      productPhotoUrl: "Or HTTPS photo URL",
+      productPhotoHelp: "Leave empty to keep the current image. Choose a file above to upload a new one.",
       productAvailabilityHelp: "Select if customers can order this product.",
       newProductDialogTitle: "Add product",
       editProductDialogTitle: "Edit product",
-      addToPreview: "Add to preview",
-      applyToPreview: "Apply to preview",
+      addToPreview: "Add to menu",
+      applyToPreview: "Save changes",
+      productAdded: "Product added to Supabase.",
+      productUpdated: "Product changes saved to Supabase.",
+      productDeleted: "Product deleted from Supabase.",
+      productDeleteFailed: "The product could not be deleted. Check access permissions and try again.",
+      productSlugTaken: "That slug is already in use. Choose a different slug.",
+      productSavedReloadFailed: "The change was saved, but the list could not be refreshed. Reload the page.",
+      productDeletedReloadFailed: "The product was deleted, but the list could not be refreshed. Reload the page.",
+      productSavedImageCleanupFailed: "The product was saved, but the old Storage image could not be removed.",
+      productDeletedImageCleanupFailed: "The product was deleted, but its Storage image could not be removed.",
+      productSaveFailed: "The product could not be saved. Check slug uniqueness and access permissions.",
+      productImageUploadFailed: "The image could not be uploaded to Storage.",
+      productImageCleanupFailed: "Saving failed and the uploaded image could not be removed. Contact an administrator.",
       closeDialog: "Close dialog",
       cancel: "Cancel",
       confirmDeleteProduct: "Remove “{name}” from this preview? This will not affect the public website.",
@@ -395,9 +490,16 @@
       productDeletedPreview: "Product removed from this preview only. Changes have not been saved.",
       productDescriptionMissing: "No description has been added in this language.",
       productPhotoUnavailable: "Photo unavailable",
-      productNameRequired: "Enter a product name.",
+      productNameRequired: "Enter the product name in English and Russian.",
+      productNameEnglishRequired: "Enter the product name in English.",
+      productNameRussianRequired: "Enter the product name in Russian.",
+      productSlugInvalid: "The slug must use lowercase Latin letters, numbers, and hyphens.",
+      productCategoryInvalid: "Enter a non-empty category using lowercase letters.",
       productDescriptionRequired: "Add a description in at least one language.",
-      invalidProductPhoto: "Enter a valid image URL using HTTP or HTTPS.",
+      productImageRequired: "Enter an HTTPS image URL or upload an image.",
+      productImageChoiceRequired: "Choose either a file upload or an HTTPS URL, not both.",
+      invalidProductPhoto: "Enter a valid HTTPS image URL.",
+      invalidProductImageFile: "Choose a JPEG, PNG, or WebP image no larger than 5 MB.",
       comingLater: "COMING LATER",
       menuManagement: "MENU MANAGEMENT",
       menuInOnePlace: "Your menu, all in one place.",
@@ -558,7 +660,7 @@
       preferencesCopy: "Workspace and notification preferences.",
       yourPeople: "YOUR PEOPLE, YOUR SPACE",
       teamDescription: "A shared workspace for the people who make AMBER.",
-      teamAuthNotice: "Sign-in, invitations, and access controls are unavailable until Supabase Auth and server policies are configured.",
+      teamAuthNotice: "Google sign-in is handled by the protected admin screen. Invitations and role management are not connected yet.",
       teamRole: "Invitee role",
       administratorRole: "Administrator",
       inviteRequiresSupabase: "Invite · Supabase required",
@@ -570,8 +672,8 @@
       ownerPermissions: "Full access, invitations, roles, and settings.",
       adminPermissions: "Manage menu, orders, customers, promotions, and content.",
       googleSignIn: "Google sign-in",
-      googleLoginHelp: "Sign-in requires Supabase Auth and verification of the invited email.",
-      googleLoginUnavailable: "Sign-in is not configured",
+      googleLoginHelp: "Google sign-in happens on the authentication screen. Configure the provider in Supabase Dashboard.",
+      googleLoginUnavailable: "Sign-in is handled at the admin entry screen",
       plannedWithSupabase: "PLANNED WITH SUPABASE",
       growYourTeam: "GROW YOUR TEAM",
       inviteAdministrator: "Invite an administrator",
@@ -586,11 +688,57 @@
       inviteEmail: "Email address",
       noAuthorizedUsers: "Users have not been loaded.",
       previewNoAccess: "This preview does not grant or verify access.",
-      securityNote: "This page is currently public and is not an authentication or access-control system. Supabase Auth and database permissions will be implemented before real admin use."
+      securityNote: "Sign-in and role are verified through Supabase. Invitations and access management are not connected yet."
     }
   };
 
   const shell = document.querySelector(".admin-shell");
+  const authGate = document.querySelector("#auth-gate");
+  const authLoading = document.querySelector("#auth-state-loading");
+  const authLoginPanel = document.querySelector("#auth-state-login");
+  const authDeniedPanel = document.querySelector("#auth-state-denied");
+  const authErrorPanel = document.querySelector("#auth-state-error");
+  const authLoginError = document.querySelector("#auth-login-error");
+  const authErrorMessage = document.querySelector("#auth-error-message");
+  const googleSignInButton = document.querySelector("#google-sign-in");
+  const authRetryButton = document.querySelector("#auth-retry");
+  const authSignOutButtons = [
+    document.querySelector("#auth-denied-sign-out"),
+    document.querySelector("#auth-error-sign-out"),
+    document.querySelector("#admin-sign-out")
+  ];
+  const adminUserName = document.querySelector("#admin-user-name");
+  const adminUserRole = document.querySelector("#admin-user-role");
+  const adminUserAvatar = document.querySelector("#admin-user-avatar");
+  const adminUserProfile = document.querySelector(".profile-chip");
+  const supabaseUrl = document.querySelector('meta[name="supabase-url"]')?.content.trim() ?? "";
+  const supabasePublishableKey = document.querySelector('meta[name="supabase-publishable-key"]')?.content.trim() ?? "";
+  let supabaseClient = null;
+  let authSetupErrorKey = null;
+  if (typeof window.supabase?.createClient !== "function") {
+    authSetupErrorKey = "authClientUnavailable";
+  } else if (
+    !supabaseUrl
+    || !supabasePublishableKey
+    || supabasePublishableKey === "REPLACE_WITH_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  ) {
+    authSetupErrorKey = "authSetupMissing";
+  } else {
+    try {
+      if (new URL(supabaseUrl).protocol !== "https:") {
+        throw new Error("Supabase URL must use HTTPS.");
+      }
+      supabaseClient = window.supabase.createClient(supabaseUrl, supabasePublishableKey, {
+        auth: {
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          persistSession: true
+        }
+      });
+    } catch {
+      authSetupErrorKey = "authInvalidConfig";
+    }
+  }
   const menuToggle = document.querySelector(".menu-toggle");
   const scrim = document.querySelector(".sidebar-scrim");
   const navigation = document.querySelectorAll(".nav-link[data-section]");
@@ -603,9 +751,12 @@
   const productList = document.querySelector("#menu-product-list");
   const productSearch = document.querySelector("#menu-search");
   const productCategoryFilter = document.querySelector("#menu-category");
+  const productCategoryOptions = document.querySelector("#product-category-options");
   const productResults = document.querySelector("#menu-results");
   const productFeedback = document.querySelector("#menu-feedback");
   const productEmptyState = document.querySelector("#menu-empty-state");
+  const productEmptyHeading = document.querySelector("#menu-empty-heading");
+  const productEmptyCopy = document.querySelector("#menu-empty-copy");
   const clearProductFilters = document.querySelector("#clear-menu-filters");
   const addProductButton = document.querySelector("#add-product");
   const productDialog = document.querySelector("#product-dialog");
@@ -614,12 +765,15 @@
   const cancelProductDialog = document.querySelector("#cancel-product-dialog");
   const productDialogTitle = document.querySelector("#product-dialog-title");
   const productFormError = document.querySelector("#product-form-error");
-  const productNameInput = document.querySelector("#product-name");
+  const productSlugInput = document.querySelector("#product-slug");
+  const productNameEnInput = document.querySelector("#product-name-en");
+  const productNameRuInput = document.querySelector("#product-name-ru");
   const productDescriptionRuInput = document.querySelector("#product-description-ru");
   const productDescriptionEnInput = document.querySelector("#product-description-en");
   const productPriceInput = document.querySelector("#product-price");
   const productFormCategory = document.querySelector("#product-form-category");
   const productImageInput = document.querySelector("#product-image");
+  const productImageFileInput = document.querySelector("#product-image-file");
   const productAvailableInput = document.querySelector("#product-available");
   const applyProductButton = document.querySelector("#apply-product");
   const ordersSearch = document.querySelector("#orders-search");
@@ -692,15 +846,23 @@
   const seasonalFormError = document.querySelector("#seasonal-form-error");
   const contentPreviewLocale = document.querySelector("#content-preview-locale");
   const clearContentDraftButton = document.querySelector("#clear-content-draft");
+  const productImageBucket = "amber-public-media";
   const storageKey = "amberCoffeeAdminLanguage";
   const supportedLanguages = Object.keys(translations);
 
-  if (!shell || !menuToggle || !scrim || !navigation.length || !views.length || !languageButtons.length || !descriptionMeta || !greetingElement
+  if (!shell || !authGate || !authLoading || !authLoginPanel || !authDeniedPanel || !authErrorPanel || !authLoginError
+    || !authErrorMessage || !googleSignInButton || !authRetryButton || authSignOutButtons.some((button) => !button)
+    || !adminUserName || !adminUserRole || !adminUserAvatar || !adminUserProfile
+    || !menuToggle || !scrim || !navigation.length || !views.length || !languageButtons.length || !descriptionMeta || !greetingElement
     || !dashboardDate || !dashboardProductCount
-    || !productList || !productSearch || !productCategoryFilter || !productResults || !productFeedback || !productEmptyState
+    || !productList || !productSearch || !productCategoryFilter || !productCategoryOptions
+    || !productResults || !productFeedback || !productEmptyState
+    || !productEmptyHeading || !productEmptyCopy
     || !clearProductFilters || !addProductButton || !productDialog || !productForm || !closeProductDialog || !cancelProductDialog || !productDialogTitle
-    || !productFormError || !productNameInput || !productDescriptionRuInput || !productDescriptionEnInput
-    || !productPriceInput || !productFormCategory || !productImageInput || !productAvailableInput || !applyProductButton
+    || !productFormError || !productSlugInput || !productNameEnInput || !productNameRuInput
+    || !productDescriptionRuInput || !productDescriptionEnInput
+    || !productPriceInput || !productFormCategory || !productImageInput || !productImageFileInput
+    || !productAvailableInput || !applyProductButton
     || !ordersSearch || !ordersStatusFilter || !ordersDateFrom || !ordersDateTo || !ordersTableBody || !ordersEmptyHeading || !ordersEmptyCopy
     || !customersSearch || !customersTableBody || !customersCount || !customersEmptyHeading || !customersEmptyCopy
     || !promotionCodesPanel || !seasonalOffersPanel || !promotionDraftList || !promotionEmptyState || !seasonalDraftList || !seasonalEmptyState
@@ -717,48 +879,9 @@
     throw new Error("Admin dashboard could not be initialized.");
   }
 
-  const originalProducts = [
-    {
-      id: "amber-latte",
-      name: "Amber Latte",
-      description: {
-        en: "Espresso, caramel, sea salt",
-        ru: "Эспрессо, карамель, морская соль"
-      },
-      price: 6.50,
-      category: "coffee",
-      image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=88",
-      available: true
-    },
-    {
-      id: "flat-white",
-      name: "Flat White",
-      description: {
-        en: "Double ristretto, silky milk",
-        ru: "Двойной ристретто, нежная молочная пена"
-      },
-      price: 5.50,
-      category: "coffee",
-      image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=88",
-      available: true
-    },
-    {
-      id: "citrus-cold-brew",
-      name: "Citrus Cold Brew",
-      description: {
-        en: "Cold brew, orange, tonic",
-        ru: "Колд брю, апельсин, тоник"
-      },
-      price: 7.00,
-      category: "cold-brew",
-      image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=88",
-      available: true
-    }
-  ];
-  let products = originalProducts.map((product) => ({
-    ...product,
-    description: { ...product.description }
-  }));
+  let products = [];
+  let productsLoaded = false;
+  let productsLoading = false;
   const orderRecords = [];
   const customerRecords = [];
   let promotionDrafts = [];
@@ -767,11 +890,16 @@
   let editingProductId = null;
   let editingPromotionId = null;
   let editingSeasonalId = null;
-  let nextDraftProductId = 1;
+  let productSlugManuallyEdited = false;
   let currentLanguage = "ru";
   let contentLocale = "ru";
-  // Supabase Auth will supply this from the active session once authentication is connected.
   let authenticatedUser = null;
+  let authenticatedRole = null;
+  let currentSession = null;
+  let authRevision = 0;
+  let authListenerRegistered = false;
+  let currentAuthErrorKey = null;
+  let currentLoginErrorKey = null;
   let productFeedbackKey = null;
   let productFormErrorKey = null;
   let promotionFeedbackKey = null;
@@ -805,6 +933,204 @@
       : dictionary.greeting;
   };
 
+  const renderAdminIdentity = () => {
+    if (!authenticatedUser) {
+      adminUserName.textContent = "";
+      adminUserRole.textContent = "";
+      adminUserAvatar.textContent = "A";
+      adminUserProfile.setAttribute("aria-label", translations[currentLanguage].signedInProfile);
+      return;
+    }
+
+    const name = getAuthenticatedUserName(authenticatedUser)
+      || authenticatedUser.email
+      || translations[currentLanguage].administratorRole;
+    const roleLabel = translations[currentLanguage][authenticatedRole === "owner" ? "ownerRole" : "administratorRole"];
+    adminUserName.textContent = name;
+    adminUserRole.textContent = roleLabel;
+    adminUserAvatar.textContent = Array.from(name.trim())[0]?.toLocaleUpperCase(currentLanguage) || "A";
+    adminUserProfile.setAttribute(
+      "aria-label",
+      `${translations[currentLanguage].signedInProfile}: ${name}, ${roleLabel}`,
+    );
+  };
+
+  const clearAdminSession = () => {
+    currentSession = null;
+    authenticatedUser = null;
+    authenticatedRole = null;
+    products = [];
+    productsLoaded = false;
+    productsLoading = false;
+    productFeedbackKey = null;
+    productFeedback.hidden = true;
+    productList.replaceChildren();
+    shell.hidden = true;
+    renderProducts();
+    renderGreeting();
+    renderAdminIdentity();
+  };
+
+  const showAuthState = (state, messageKey = null, hasSession = Boolean(currentSession)) => {
+    authGate.hidden = false;
+    shell.hidden = true;
+    authLoading.hidden = state !== "checking";
+    authLoginPanel.hidden = state !== "login";
+    authDeniedPanel.hidden = state !== "denied";
+    authErrorPanel.hidden = state !== "error";
+    authLoginError.hidden = true;
+    currentLoginErrorKey = null;
+    authRetryButton.hidden = state !== "error" || !supabaseClient;
+    authSignOutButtons[0].hidden = state !== "denied";
+    authSignOutButtons[1].hidden = state !== "error" || !hasSession;
+    currentAuthErrorKey = messageKey;
+    authErrorMessage.textContent = messageKey ? translations[currentLanguage][messageKey] : "";
+    if (state === "login") {
+      googleSignInButton.disabled = false;
+    }
+  };
+
+  const verifyAdminAccess = async (session, revision) => {
+    if (revision !== authRevision) {
+      return;
+    }
+    if (!session?.user) {
+      clearAdminSession();
+      showAuthState("login");
+      return;
+    }
+
+    currentSession = session;
+    showAuthState("checking");
+    try {
+      const [adminResult, ownerResult] = await Promise.all([
+        supabaseClient.rpc("is_admin"),
+        supabaseClient.rpc("is_owner")
+      ]);
+      if (revision !== authRevision) {
+        return;
+      }
+      if (
+        adminResult.error
+        || ownerResult.error
+        || typeof adminResult.data !== "boolean"
+        || typeof ownerResult.data !== "boolean"
+      ) {
+        clearAdminSession();
+        showAuthState("error", "authAccessCheckFailed", true);
+        return;
+      }
+      if (!adminResult.data) {
+        clearAdminSession();
+        showAuthState("denied", null, true);
+        return;
+      }
+
+      authenticatedUser = session.user;
+      authenticatedRole = ownerResult.data ? "owner" : "admin";
+      authGate.hidden = true;
+      shell.hidden = false;
+      applyLanguage(currentLanguage);
+      void loadProducts();
+    } catch {
+      if (revision === authRevision) {
+        clearAdminSession();
+        showAuthState("error", "authAccessCheckFailed", true);
+      }
+    }
+  };
+
+  const startAuth = async () => {
+    if (authSetupErrorKey || !supabaseClient) {
+      showAuthState("error", authSetupErrorKey || "authClientUnavailable", false);
+      return;
+    }
+
+    if (!authListenerRegistered) {
+      authListenerRegistered = true;
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        const revision = ++authRevision;
+        currentSession = session;
+        if (!session) {
+          clearAdminSession();
+          showAuthState("login");
+          return;
+        }
+        showAuthState("checking");
+        queueMicrotask(() => {
+          void verifyAdminAccess(session, revision);
+        });
+      });
+    }
+
+    showAuthState("checking");
+    try {
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) {
+        showAuthState("error", "authSessionCheckFailed");
+        return;
+      }
+      const revision = ++authRevision;
+      currentSession = data.session;
+      await verifyAdminAccess(data.session, revision);
+    } catch {
+      showAuthState("error", "authSessionCheckFailed");
+    }
+  };
+
+  const signInWithGoogle = async () => {
+    if (!supabaseClient) {
+      showAuthState("error", authSetupErrorKey || "authClientUnavailable", false);
+      return;
+    }
+    googleSignInButton.disabled = true;
+    authLoginError.hidden = true;
+    try {
+      const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}${window.location.pathname}`
+        }
+      });
+      if (error) {
+        currentLoginErrorKey = "authSignInFailed";
+        authLoginError.textContent = translations[currentLanguage].authSignInFailed;
+        authLoginError.hidden = false;
+        googleSignInButton.disabled = false;
+      }
+    } catch {
+      currentLoginErrorKey = "authSignInFailed";
+      authLoginError.textContent = translations[currentLanguage].authSignInFailed;
+      authLoginError.hidden = false;
+      googleSignInButton.disabled = false;
+    }
+  };
+
+  const signOut = async () => {
+    if (!supabaseClient) {
+      showAuthState("error", authSetupErrorKey || "authClientUnavailable", Boolean(currentSession));
+      return;
+    }
+    authSignOutButtons.forEach((button) => {
+      button.disabled = true;
+    });
+    try {
+      const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+      if (error) {
+        showAuthState("error", "authSignOutFailed", Boolean(currentSession));
+        return;
+      }
+      clearAdminSession();
+      showAuthState("login", null, false);
+    } catch {
+      showAuthState("error", "authSignOutFailed", Boolean(currentSession));
+    } finally {
+      authSignOutButtons.forEach((button) => {
+        button.disabled = false;
+      });
+    }
+  };
+
   const getProductCount = (count, dictionary) => {
     let word = dictionary.productPlural;
     if (currentLanguage === "en") {
@@ -823,21 +1149,128 @@
     return `${dictionary.showingProducts} ${count} ${word}`;
   };
 
+  const getProductName = (product) => product.name[currentLanguage] || product.name.en || product.name.ru;
+
+  const mapProductRow = (row) => {
+    const imagePath = row.image_path || null;
+    const image = imagePath
+      ? supabaseClient.storage.from(productImageBucket).getPublicUrl(imagePath).data.publicUrl
+      : row.image_url || "";
+    return {
+      id: row.id,
+      slug: row.slug,
+      name: { en: row.name.en, ru: row.name.ru },
+      description: { en: row.description.en, ru: row.description.ru },
+      price: row.price_cents / 100,
+      category: row.category,
+      image,
+      imagePath,
+      imageUrl: row.image_url || "",
+      imageAlt: { en: row.image_alt.en, ru: row.image_alt.ru },
+      badge: row.badge,
+      sortOrder: row.sort_order,
+      available: row.available
+    };
+  };
+
+  const syncProductCategoryFilterOptions = () => {
+    const selectedCategory = productCategoryFilter.value;
+    productCategoryFilter.querySelectorAll("option[data-dynamic-category]").forEach((option) => option.remove());
+    const availableOptions = new Set(Array.from(productCategoryFilter.options, (option) => option.value));
+    const categories = [...new Set(products.map((product) => product.category))];
+    categories.forEach((category) => {
+      if (availableOptions.has(category)) return;
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      option.dataset.dynamicCategory = "true";
+      productCategoryFilter.append(option);
+      availableOptions.add(category);
+    });
+    productCategoryOptions.replaceChildren();
+    categories.forEach((category) => {
+      const option = document.createElement("option");
+      option.value = category;
+      productCategoryOptions.append(option);
+    });
+    productCategoryFilter.value = availableOptions.has(selectedCategory) ? selectedCategory : "all";
+  };
+
+  const setProductFeedback = (key, tone = "success") => {
+    productFeedbackKey = key;
+    productFeedback.textContent = translations[currentLanguage][key];
+    productFeedback.dataset.tone = tone;
+    productFeedback.hidden = false;
+  };
+
+  const loadProducts = async (revision = authRevision) => {
+    if (!supabaseClient || !authenticatedUser || revision !== authRevision) {
+      return false;
+    }
+    productsLoading = true;
+    setProductFeedback("menuLoading", "info");
+    renderProducts();
+    try {
+      const { data, error } = await supabaseClient
+        .from("products")
+        .select("id, slug, name, description, category, price_cents, image_path, image_url, image_alt, badge, available, sort_order")
+        .order("sort_order", { ascending: true })
+        .order("slug", { ascending: true });
+
+      if (revision !== authRevision || !authenticatedUser) {
+        return false;
+      }
+      if (error) {
+        console.error("Admin menu load failed.", error.code ?? "unknown");
+        productsLoading = false;
+        if (!productsLoaded) products = [];
+        renderProducts();
+        setProductFeedback("menuLoadFailed", "error");
+        return false;
+      }
+
+      products = data.map(mapProductRow);
+      productsLoaded = true;
+      productsLoading = false;
+      syncProductCategoryFilterOptions();
+      renderProducts();
+      productFeedbackKey = null;
+      productFeedback.hidden = true;
+      return true;
+    } catch (error) {
+      if (revision !== authRevision || !authenticatedUser) {
+        return false;
+      }
+      console.error("Admin menu load failed.", error?.name ?? "unknown");
+      productsLoading = false;
+      if (!productsLoaded) products = [];
+      renderProducts();
+      setProductFeedback("menuLoadFailed", "error");
+      return false;
+    }
+  };
+
   function renderProducts() {
     const dictionary = translations[currentLanguage];
     dashboardProductCount.textContent = String(products.length);
     const query = productSearch.value.trim().toLocaleLowerCase(currentLanguage);
     const selectedCategory = productCategoryFilter.value;
     const visibleProducts = products.filter((product) => {
-      const matchesName = product.name.toLocaleLowerCase(currentLanguage).includes(query);
+      const searchableName = `${product.name.en} ${product.name.ru}`.toLocaleLowerCase(currentLanguage);
+      const matchesName = searchableName.includes(query);
       const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
       return matchesName && matchesCategory;
     });
 
     productResults.textContent = getProductCount(visibleProducts.length, dictionary);
     productList.replaceChildren();
+    const hasFilters = Boolean(query) || selectedCategory !== "all";
+    const hasNoProducts = productsLoaded && products.length === 0 && !hasFilters;
+    productEmptyHeading.textContent = dictionary[hasNoProducts ? "menuNoProducts" : "noProductsFound"];
+    productEmptyCopy.textContent = dictionary[hasNoProducts ? "menuNoProductsHelp" : "adjustMenuFilters"];
 
     visibleProducts.forEach((product) => {
+      const productName = getProductName(product);
       const card = document.createElement("article");
       card.className = "panel product-card";
 
@@ -845,17 +1278,21 @@
       photoFrame.className = "product-photo-frame";
       const photo = document.createElement("img");
       photo.className = "product-photo";
-      photo.src = product.image;
-      photo.alt = product.name;
+      photo.alt = product.imageAlt[currentLanguage] || productName;
       photo.loading = "lazy";
       const photoFallback = document.createElement("span");
       photoFallback.className = "product-photo-fallback";
       photoFallback.textContent = dictionary.productPhotoUnavailable;
-      photoFallback.hidden = true;
-      photo.addEventListener("error", () => {
+      photoFallback.hidden = Boolean(product.image);
+      if (product.image) {
+        photo.src = product.image;
+        photo.addEventListener("error", () => {
+          photo.hidden = true;
+          photoFallback.hidden = false;
+        });
+      } else {
         photo.hidden = true;
-        photoFallback.hidden = false;
-      });
+      }
       photoFrame.append(photo, photoFallback);
 
       const cardContent = document.createElement("div");
@@ -865,7 +1302,12 @@
 
       const categoryBadge = document.createElement("span");
       categoryBadge.className = "product-category";
-      categoryBadge.textContent = dictionary[product.category === "cold-brew" ? "categoryColdBrew" : "categoryCoffee"];
+      const categoryKey = product.category === "cold-brew"
+        ? "categoryColdBrew"
+        : product.category === "coffee"
+          ? "categoryCoffee"
+          : null;
+      categoryBadge.textContent = categoryKey ? dictionary[categoryKey] : product.category;
 
       const availability = document.createElement("span");
       availability.className = `product-status ${product.available ? "is-available" : "is-unavailable"}`;
@@ -874,7 +1316,7 @@
 
       const name = document.createElement("h2");
       name.className = "product-card-name";
-      name.textContent = product.name;
+      name.textContent = productName;
 
       const description = document.createElement("p");
       description.className = "product-card-description";
@@ -896,7 +1338,7 @@
       editButton.dataset.productAction = "edit";
       editButton.dataset.productId = product.id;
       editButton.textContent = dictionary.editProduct;
-      editButton.setAttribute("aria-label", `${dictionary.editProduct}: ${product.name}`);
+      editButton.setAttribute("aria-label", `${dictionary.editProduct}: ${productName}`);
 
       const deleteButton = document.createElement("button");
       deleteButton.className = "product-delete-button";
@@ -904,7 +1346,7 @@
       deleteButton.dataset.productAction = "delete";
       deleteButton.dataset.productId = product.id;
       deleteButton.textContent = dictionary.deleteProduct;
-      deleteButton.setAttribute("aria-label", `${dictionary.deleteProduct}: ${product.name}`);
+      deleteButton.setAttribute("aria-label", `${dictionary.deleteProduct}: ${productName}`);
       actions.append(editButton, deleteButton);
 
       cardContent.append(badges, name, description, price, actions);
@@ -912,7 +1354,7 @@
       productList.append(card);
     });
 
-    productEmptyState.hidden = visibleProducts.length > 0;
+    productEmptyState.hidden = productsLoading || !productsLoaded || visibleProducts.length > 0;
   }
 
   const openProductDialog = (product) => {
@@ -923,15 +1365,20 @@
     productDialogTitle.textContent = translations[currentLanguage][product ? "editProductDialogTitle" : "newProductDialogTitle"];
     applyProductButton.textContent = translations[currentLanguage][product ? "applyToPreview" : "addToPreview"];
     productFormErrorKey = null;
-    productNameInput.value = product ? product.name : "";
+    productSlugManuallyEdited = Boolean(product);
+    productSlugInput.disabled = Boolean(product);
+    productSlugInput.value = product ? product.slug : "";
+    productNameEnInput.value = product ? product.name.en : "";
+    productNameRuInput.value = product ? product.name.ru : "";
     productDescriptionRuInput.value = product ? product.description.ru : "";
     productDescriptionEnInput.value = product ? product.description.en : "";
     productPriceInput.value = product ? product.price.toFixed(2) : "";
     productFormCategory.value = product ? product.category : "coffee";
-    productImageInput.value = product ? product.image : "";
+    productImageInput.value = product ? product.imageUrl : "";
+    productImageFileInput.value = "";
     productAvailableInput.checked = product ? product.available : true;
     productDialog.showModal();
-    productNameInput.focus();
+    (product ? productNameEnInput : productSlugInput).focus();
   };
 
   const showProductFormError = (key) => {
@@ -980,7 +1427,10 @@
     descriptionMeta.setAttribute("content", dictionary.documentDescription);
     document.documentElement.lang = language;
     currentLanguage = language;
+    authErrorMessage.textContent = currentAuthErrorKey ? dictionary[currentAuthErrorKey] : "";
+    authLoginError.textContent = currentLoginErrorKey ? dictionary[currentLoginErrorKey] : "";
     renderGreeting();
+    renderAdminIdentity();
     languageButtons.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
@@ -1823,6 +2273,88 @@
   closeProductDialog.addEventListener("click", () => productDialog.close());
   cancelProductDialog.addEventListener("click", () => productDialog.close());
 
+  const slugifyProductName = (name) => name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  productNameEnInput.addEventListener("input", () => {
+    if (!editingProductId && !productSlugManuallyEdited) {
+      productSlugInput.value = slugifyProductName(productNameEnInput.value);
+    }
+  });
+  productSlugInput.addEventListener("input", () => {
+    if (!editingProductId) productSlugManuallyEdited = true;
+  });
+
+  const removeProductImage = async (path) => {
+    try {
+      const { error } = await supabaseClient.storage.from(productImageBucket).remove([path]);
+      if (error) {
+        console.error("Product image cleanup failed.", error.code ?? "unknown");
+        return false;
+      }
+      return true;
+    } catch (error) {
+      console.error("Product image cleanup failed.", error?.name ?? "unknown");
+      return false;
+    }
+  };
+
+  const removeProductImageIfUnused = async (path) => {
+    try {
+      const { data, error } = await supabaseClient
+        .from("products")
+        .select("id")
+        .eq("image_path", path)
+        .limit(1);
+      if (error) {
+        console.error("Product image reference check failed.", error.code ?? "unknown");
+        return false;
+      }
+      return data.length ? true : await removeProductImage(path);
+    } catch (error) {
+      console.error("Product image reference check failed.", error?.name ?? "unknown");
+      return false;
+    }
+  };
+
+  const deleteProduct = async (product, actionButton) => {
+    actionButton.disabled = true;
+    try {
+      const { data, error } = await supabaseClient
+        .from("products")
+        .delete()
+        .eq("id", product.id)
+        .select("id")
+        .maybeSingle();
+
+      if (error || !data) {
+        console.error("Product delete failed.", error?.code ?? "not-found");
+        setProductFeedback("productDeleteFailed", "error");
+        return;
+      }
+
+      const imageRemoved = product.imagePath ? await removeProductImageIfUnused(product.imagePath) : true;
+      const refreshed = await loadProducts();
+      if (!refreshed) {
+        setProductFeedback("productDeletedReloadFailed", "error");
+      } else if (!imageRemoved) {
+        setProductFeedback("productDeletedImageCleanupFailed", "error");
+      } else {
+        setProductFeedback("productDeleted");
+      }
+      addProductButton.focus();
+    } catch (error) {
+      console.error("Product delete failed.", error?.name ?? "unknown");
+      setProductFeedback("productDeleteFailed", "error");
+    } finally {
+      actionButton.disabled = false;
+    }
+  };
+
   productList.addEventListener("click", (event) => {
     const clickedElement = event.target instanceof Element ? event.target : null;
     const actionButton = clickedElement && clickedElement.closest("button[data-product-action]");
@@ -1842,86 +2374,202 @@
 
     if (actionButton.dataset.productAction === "delete") {
       const dictionary = translations[currentLanguage];
-      const confirmation = dictionary.confirmDeleteProduct.replace("{name}", product.name);
+      const confirmation = dictionary.confirmDeleteProduct.replace("{name}", getProductName(product));
       if (!window.confirm(confirmation)) {
         return;
       }
-
-      products = products.filter((item) => item.id !== product.id);
-      renderProducts();
-      productFeedbackKey = "productDeletedPreview";
-      productFeedback.textContent = dictionary[productFeedbackKey];
-      productFeedback.hidden = false;
-      addProductButton.focus();
+      void deleteProduct(product, actionButton);
     }
   });
 
-  productForm.addEventListener("submit", (event) => {
+  productForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!productForm.reportValidity()) {
       return;
     }
 
-    const dictionary = translations[currentLanguage];
-    const name = productNameInput.value.trim();
+    const name = {
+      en: productNameEnInput.value.trim(),
+      ru: productNameRuInput.value.trim()
+    };
     const description = {
       ru: productDescriptionRuInput.value.trim(),
       en: productDescriptionEnInput.value.trim()
     };
-
-    if (!name) {
-      showProductFormError("productNameRequired");
-      productNameInput.focus();
+    const category = productFormCategory.value.trim();
+    const existingProduct = editingProductId
+      ? products.find((product) => product.id === editingProductId)
+      : null;
+    const slug = existingProduct ? existingProduct.slug : productSlugInput.value.trim();
+    if (!name.en) {
+      showProductFormError("productNameEnglishRequired");
+      productNameEnInput.focus();
       return;
     }
+    if (!name.ru) {
+      showProductFormError("productNameRussianRequired");
+      productNameRuInput.focus();
+      return;
+    }
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      showProductFormError("productSlugInvalid");
+      productSlugInput.focus();
+      return;
+    }
+    if (!category || category !== category.toLowerCase()) {
+      showProductFormError("productCategoryInvalid");
+      productFormCategory.focus();
+      return;
+    }
+
     if (!description.ru && !description.en) {
       showProductFormError("productDescriptionRequired");
       productDescriptionRuInput.focus();
       return;
     }
 
-    let photoUrl;
-    try {
-      const parsedPhotoUrl = new URL(productImageInput.value.trim());
-      if (parsedPhotoUrl.protocol !== "http:" && parsedPhotoUrl.protocol !== "https:") {
-        throw new Error("Unsupported image URL protocol.");
+    const imageUrlInput = productImageInput.value.trim();
+    const imageFile = productImageFileInput.files?.[0] ?? null;
+    if (imageFile && imageUrlInput) {
+      showProductFormError("productImageChoiceRequired");
+      productImageFileInput.focus();
+      return;
+    }
+
+    const allowedImageTypes = {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp"
+    };
+    if (imageFile && (
+      !Object.prototype.hasOwnProperty.call(allowedImageTypes, imageFile.type)
+      || imageFile.size > 5 * 1024 * 1024
+    )) {
+      showProductFormError("invalidProductImageFile");
+      productImageFileInput.focus();
+      return;
+    }
+
+    let imageUrl = existingProduct?.imageUrl || null;
+    if (imageUrlInput) {
+      try {
+        const parsedImageUrl = new URL(imageUrlInput);
+        if (parsedImageUrl.protocol !== "https:") {
+          throw new Error("Image URL must use HTTPS.");
+        }
+        imageUrl = parsedImageUrl.href;
+      } catch {
+        showProductFormError("invalidProductPhoto");
+        productImageInput.focus();
+        return;
       }
-      photoUrl = parsedPhotoUrl.href;
-    } catch (error) {
-      showProductFormError("invalidProductPhoto");
+    } else if (!imageFile && !existingProduct?.imagePath && !imageUrl) {
+      showProductFormError("productImageRequired");
       productImageInput.focus();
       return;
     }
 
-    const updatedProduct = {
-      id: editingProductId || `preview-product-${nextDraftProductId++}`,
-      name,
-      description,
-      price: Number(productPriceInput.value),
-      category: productFormCategory.value,
-      image: photoUrl,
-      available: productAvailableInput.checked
-    };
-
-    if (editingProductId) {
-      const productIndex = products.findIndex((product) => product.id === editingProductId);
-      if (productIndex === -1) {
-        throw new Error(`Product "${editingProductId}" could not be found.`);
-      }
-      products[productIndex] = updatedProduct;
-      productFeedbackKey = "productUpdatedPreview";
-    } else {
-      products.push(updatedProduct);
-      productSearch.value = "";
-      productCategoryFilter.value = "all";
-      productFeedbackKey = "productAddedPreview";
+    const price = Number(productPriceInput.value);
+    const priceCents = Math.round(price * 100);
+    if (!Number.isFinite(price) || priceCents < 0 || priceCents > 999999) {
+      showProductFormError("productSaveFailed");
+      productPriceInput.focus();
+      return;
     }
 
+    const imagePath = existingProduct?.imagePath || null;
+    let uploadedImagePath = null;
+    let nextImagePath = imagePath;
+    if (imageFile) {
+      const extension = allowedImageTypes[imageFile.type];
+      nextImagePath = `${slug}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+    } else if (imageUrlInput) {
+      nextImagePath = null;
+    }
+
+    const payload = {
+      slug,
+      name,
+      description,
+      category,
+      price_cents: priceCents,
+      image_path: nextImagePath,
+      image_url: imageFile ? null : imageUrl,
+      image_alt: { en: name.en, ru: name.ru },
+      badge: existingProduct?.badge ?? null,
+      available: productAvailableInput.checked,
+      sort_order: existingProduct?.sortOrder
+        ?? products.reduce((highest, product) => Math.max(highest, product.sortOrder), -1) + 1
+    };
+
+    applyProductButton.disabled = true;
+    productFormError.hidden = true;
     productFormErrorKey = null;
-    productFeedback.textContent = dictionary[productFeedbackKey];
-    productFeedback.hidden = false;
-    productDialog.close();
-    renderProducts();
+    try {
+      if (imageFile) {
+        const { error: uploadError } = await supabaseClient.storage
+          .from(productImageBucket)
+          .upload(nextImagePath, imageFile, {
+            cacheControl: "3600",
+            contentType: imageFile.type,
+            upsert: false
+          });
+        if (uploadError) {
+          console.error("Product image upload failed.", uploadError.code ?? "unknown");
+          showProductFormError("productImageUploadFailed");
+          return;
+        }
+        uploadedImagePath = nextImagePath;
+      }
+
+      const result = existingProduct
+        ? await supabaseClient
+          .from("products")
+          .update(payload)
+          .eq("id", existingProduct.id)
+          .select("id")
+          .maybeSingle()
+        : await supabaseClient
+          .from("products")
+          .insert(payload)
+          .select("id")
+          .single();
+
+      if (result.error || !result.data) {
+        console.error("Product save failed.", result.error?.code ?? "not-found");
+        const cleaned = uploadedImagePath ? await removeProductImage(uploadedImagePath) : true;
+        showProductFormError(!cleaned
+          ? "productImageCleanupFailed"
+          : result.error?.code === "23505"
+            ? "productSlugTaken"
+            : "productSaveFailed");
+        return;
+      }
+
+      const previousImageRemoved = existingProduct?.imagePath
+        && existingProduct.imagePath !== nextImagePath
+        ? await removeProductImageIfUnused(existingProduct.imagePath)
+        : true;
+      productDialog.close();
+      if (existingProduct) {
+        productSearch.value = "";
+        productCategoryFilter.value = "all";
+      }
+      const refreshed = await loadProducts();
+      if (!refreshed) {
+        setProductFeedback("productSavedReloadFailed", "error");
+      } else if (!previousImageRemoved) {
+        setProductFeedback("productSavedImageCleanupFailed", "error");
+      } else {
+        setProductFeedback(existingProduct ? "productUpdated" : "productAdded");
+      }
+    } catch (error) {
+      console.error("Product save failed.", error?.name ?? "unknown");
+      const cleaned = uploadedImagePath ? await removeProductImage(uploadedImagePath) : true;
+      showProductFormError(cleaned ? "productSaveFailed" : "productImageCleanupFailed");
+    } finally {
+      applyProductButton.disabled = false;
+    }
   });
 
   languageButtons.forEach((button) => {
@@ -1956,6 +2604,19 @@
     }
   });
 
+  googleSignInButton.addEventListener("click", () => {
+    void signInWithGoogle();
+  });
+  authRetryButton.addEventListener("click", () => {
+    void startAuth();
+  });
+  authSignOutButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      void signOut();
+    });
+  });
+
   const savedLanguage = window.localStorage.getItem(storageKey);
   applyLanguage(supportedLanguages.includes(savedLanguage) ? savedLanguage : "ru");
+  void startAuth();
 })();

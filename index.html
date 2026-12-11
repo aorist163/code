@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="AMBER COFFEE - thoughtfully sourced coffee, baked daily, and served in a warm Copenhagen-inspired cafe." data-i18n-content="metaDescription">
+    <meta name="supabase-url" content="https://zubsmsuqrpjajfoknigv.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable_r9c18iX3GzQUbeTtd6ms_Q_5ccL3Myj">
     <title>AMBER COFFEE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +36,13 @@
         <button class="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-panel" aria-label="Cart" data-i18n-aria="cartLabel">
           <span data-i18n="cartLabel">Cart</span> <span class="cart-count" aria-label="0 items">0</span>
         </button>
+        <div class="auth-actions">
+          <div class="auth-entry-actions" id="auth-entry-actions">
+            <button class="auth-button auth-button-secondary" id="auth-open-login" type="button" data-auth-open="login" data-i18n="authLogin">Log in</button>
+            <button class="auth-button auth-button-primary" id="auth-open-register" type="button" data-auth-open="register" data-i18n="authRegister">Register</button>
+          </div>
+          <button class="auth-button auth-button-primary auth-profile-button" id="auth-open-profile" type="button" data-i18n="authMyProfile" hidden>My profile</button>
+        </div>
         <a class="header-cta" href="#visit" data-i18n="headerCta">Find a table</a>
         <div class="language-switch" role="group" aria-label="Language" data-i18n-aria="languageSwitcher">
           <button type="button" data-language="en" aria-pressed="true">EN</button>
@@ -73,42 +82,8 @@
           <p data-i18n="menuDescription">Seasonal ingredients, precise brewing, and a little room for indulgence.</p>
         </div>
 
-        <div class="menu-grid">
-          <article class="coffee-card reveal" data-id="amber-latte" data-name="Amber Latte" data-price="6.50">
-            <div class="coffee-image">
-              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=88" alt="Amber latte in a ceramic cup" data-i18n-alt="amberLatteAlt">
-              <span class="tag" data-i18n="houseFavorite">House favorite</span>
-            </div>
-            <div class="coffee-info">
-              <div><h3>Amber Latte</h3><p data-i18n="amberLatteDescription">Espresso, caramel, sea salt</p></div>
-              <strong>$6.50</strong>
-            </div>
-            <button class="add-to-cart" type="button" data-i18n="addToCart">Add to Cart</button>
-          </article>
-
-          <article class="coffee-card reveal" data-id="flat-white" data-name="Flat White" data-price="5.50">
-            <div class="coffee-image">
-              <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=88" alt="Flat white with latte art" data-i18n-alt="flatWhiteAlt">
-            </div>
-            <div class="coffee-info">
-              <div><h3>Flat White</h3><p data-i18n="flatWhiteDescription">Double ristretto, silky milk</p></div>
-              <strong>$5.50</strong>
-            </div>
-            <button class="add-to-cart" type="button" data-i18n="addToCart">Add to Cart</button>
-          </article>
-
-          <article class="coffee-card reveal" data-id="citrus-cold-brew" data-name="Citrus Cold Brew" data-price="7.00">
-            <div class="coffee-image">
-              <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=88" alt="Cold brew coffee with ice in a glass" data-i18n-alt="coldBrewAlt">
-              <span class="tag" data-i18n="seasonal">Seasonal</span>
-            </div>
-            <div class="coffee-info">
-              <div><h3>Citrus Cold Brew</h3><p data-i18n="coldBrewDescription">Cold brew, orange, tonic</p></div>
-              <strong>$7.00</strong>
-            </div>
-            <button class="add-to-cart" type="button" data-i18n="addToCart">Add to Cart</button>
-          </article>
-        </div>
+        <p class="menu-load-status" id="menu-load-status" role="status" aria-live="polite" data-i18n="menuLoading">Loading the menu…</p>
+        <div class="menu-grid" id="public-menu-grid"></div>
       </section>
 
       <section class="rewards-section" id="rewards" aria-labelledby="rewards-title">
@@ -194,6 +169,100 @@
         </div>
       </section>
     </main>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title" aria-describedby="auth-dialog-description">
+      <div class="auth-dialog-content">
+        <button class="auth-dialog-close" id="auth-dialog-close" type="button" aria-label="Close" data-i18n-aria="authClose">×</button>
+        <p class="eyebrow" data-i18n="authAccountEyebrow">AMBER COFFEE ACCOUNT</p>
+        <h2 id="auth-dialog-title">Log in</h2>
+        <p class="auth-dialog-description" id="auth-dialog-description"></p>
+        <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
+
+        <section class="auth-view" data-auth-view="login">
+          <form class="auth-form" id="auth-login-form" novalidate>
+            <label>
+              <span data-i18n="authEmail">Email</span>
+              <input id="auth-login-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label>
+              <span data-i18n="authPassword">Password</span>
+              <input id="auth-login-password" name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="button button-primary auth-submit" type="submit"><span data-i18n="authSignInSubmit">Log in</span></button>
+          </form>
+          <div class="auth-alternate-actions">
+            <button class="auth-text-button" type="button" data-auth-view-target="register" data-i18n="authCreateAccount">Create an account</button>
+            <button class="auth-text-button" type="button" data-auth-view-target="reset" data-i18n="authForgotPassword">Forgot password?</button>
+          </div>
+        </section>
+
+        <section class="auth-view" data-auth-view="register" hidden>
+          <form class="auth-form" id="auth-register-form" novalidate>
+            <label>
+              <span data-i18n="authFullName">Name</span>
+              <input id="auth-register-name" name="fullName" type="text" autocomplete="name" maxlength="160" required>
+            </label>
+            <label>
+              <span data-i18n="authEmail">Email</span>
+              <input id="auth-register-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label>
+              <span data-i18n="authPassword">Password</span>
+              <input id="auth-register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            </label>
+            <label>
+              <span data-i18n="authConfirmPassword">Confirm password</span>
+              <input id="auth-register-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+            </label>
+            <button class="button button-primary auth-submit" type="submit"><span data-i18n="authRegisterSubmit">Create account</span></button>
+          </form>
+          <div class="auth-alternate-actions">
+            <button class="auth-text-button" type="button" data-auth-view-target="login" data-i18n="authAlreadyHaveAccount">Already have an account? Log in</button>
+          </div>
+        </section>
+
+        <section class="auth-view" data-auth-view="reset" hidden>
+          <form class="auth-form" id="auth-reset-form" novalidate>
+            <label>
+              <span data-i18n="authEmail">Email</span>
+              <input id="auth-reset-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <button class="button button-primary auth-submit" type="submit"><span data-i18n="authSendReset">Send reset link</span></button>
+          </form>
+          <div class="auth-alternate-actions">
+            <button class="auth-text-button" type="button" data-auth-view-target="login" data-i18n="authBackToLogin">Back to log in</button>
+          </div>
+        </section>
+
+        <section class="auth-view" data-auth-view="profile" hidden>
+          <dl class="auth-profile-details">
+            <div>
+              <dt data-i18n="authFullName">Name</dt>
+              <dd id="auth-profile-name"></dd>
+            </div>
+            <div>
+              <dt data-i18n="authEmail">Email</dt>
+              <dd id="auth-profile-email"></dd>
+            </div>
+          </dl>
+          <button class="button button-primary auth-submit" id="auth-sign-out" type="button" data-i18n="authSignOut">Sign out</button>
+        </section>
+
+        <section class="auth-view" data-auth-view="update-password" hidden>
+          <form class="auth-form" id="auth-update-password-form" novalidate>
+            <label>
+              <span data-i18n="authNewPassword">New password</span>
+              <input id="auth-new-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            </label>
+            <label>
+              <span data-i18n="authConfirmPassword">Confirm password</span>
+              <input id="auth-confirm-new-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+            </label>
+            <button class="button button-primary auth-submit" type="submit"><span data-i18n="authUpdatePassword">Update password</span></button>
+          </form>
+        </section>
+      </div>
+    </dialog>
 
     <div class="directions-backdrop" aria-hidden="true"></div>
     <section class="directions-modal" id="directions-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="directions-title" aria-describedby="directions-description">
@@ -323,6 +392,7 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="script.js" defer></script>
   </body>
 </html>

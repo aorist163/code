@@ -3,16 +3,65 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta id="page-description" name="description" content="Предпросмотр панели управления AMBER COFFEE.">
+    <meta id="page-description" name="description" content="AMBER COFFEE Admin.">
+    <meta name="supabase-url" content="https://zubsmsuqrpjajfoknigv.supabase.co">
+    <meta name="supabase-publishable-key" content="sb_publishable_r9c18iX3GzQUbeTtd6ms_Q_5ccL3Myj">
     <title>Предпросмотр панели | AMBER COFFEE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="admin.js" defer></script>
   </head>
   <body>
-    <div class="admin-shell">
+    <section class="auth-gate" id="auth-gate" aria-label="AMBER COFFEE Admin access" data-i18n-aria="authGateLabel">
+      <div class="auth-card">
+        <div class="auth-gate-top">
+          <a class="brand" href="index.html" aria-label="Публичный сайт AMBER COFFEE" data-i18n-aria="brandLabel">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span>AMBER <span class="brand-light">COFFEE</span></span>
+          </a>
+          <div class="language-switch" role="group" aria-label="Язык интерфейса" data-i18n-aria="languageLabel">
+            <button type="button" data-language="ru" aria-label="Русский" data-i18n-aria="russian" aria-pressed="true">RU</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" data-language="en" aria-label="Английский" data-i18n-aria="english" aria-pressed="false">EN</button>
+          </div>
+        </div>
+
+        <div class="auth-state" id="auth-state-loading" role="status" aria-live="polite">
+          <span class="auth-spinner" aria-hidden="true"></span>
+          <p data-i18n="authCheckingSession">Проверяем сессию...</p>
+        </div>
+
+        <div class="auth-state" id="auth-state-login" hidden>
+          <p class="eyebrow" data-i18n="adminPreview">AMBER COFFEE ADMIN</p>
+          <h1 id="auth-title" data-i18n="authLoginTitle">Вход в панель управления</h1>
+          <p class="auth-description" data-i18n="authLoginDescription">Продолжите через Google. Доступ будет открыт только после проверки административной роли.</p>
+          <button class="primary-button auth-login-button" id="google-sign-in" type="button" data-i18n="authSignInGoogle">Продолжить через Google</button>
+          <p class="auth-error" id="auth-login-error" role="alert" hidden></p>
+        </div>
+
+        <div class="auth-state" id="auth-state-denied" role="alert" hidden>
+          <p class="eyebrow" data-i18n="authAccessDeniedEyebrow">ДОСТУП ОГРАНИЧЕН</p>
+          <h1 data-i18n="authAccessDeniedTitle">Нет доступа к панели</h1>
+          <p class="auth-description" data-i18n="authAccessDeniedMessage">Этот Google-аккаунт не зарегистрирован как активный администратор.</p>
+          <button class="quiet-button" id="auth-denied-sign-out" type="button" data-i18n="authSignOut">Выйти</button>
+        </div>
+
+        <div class="auth-state" id="auth-state-error" role="alert" hidden>
+          <p class="eyebrow" data-i18n="authErrorEyebrow">НЕ УДАЛОСЬ ПРОВЕРИТЬ ДОСТУП</p>
+          <h1 data-i18n="authErrorTitle">Панель временно недоступна</h1>
+          <p class="auth-error" id="auth-error-message"></p>
+          <div class="auth-error-actions">
+            <button class="primary-button" id="auth-retry" type="button" data-i18n="authRetry">Повторить</button>
+            <button class="quiet-button" id="auth-error-sign-out" type="button" data-i18n="authSignOut" hidden>Выйти</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="admin-shell" hidden>
       <aside class="sidebar" id="admin-sidebar" aria-label="Боковая панель администратора" data-i18n-aria="sidebarLabel">
         <a class="brand" href="index.html" aria-label="Публичный сайт AMBER COFFEE" data-i18n-aria="brandLabel">
           <span class="brand-mark" aria-hidden="true">A</span>
@@ -71,10 +120,14 @@
             <button type="button" data-language="en" aria-label="Английский" data-i18n-aria="english" aria-pressed="false">EN</button>
           </div>
           <a class="topbar-public-link" href="index.html"><span data-i18n="viewWebsite">Сайт</span> <span aria-hidden="true">↗</span></a>
-          <div class="profile-chip" aria-label="Предпросмотр профиля владельца" data-i18n-aria="ownerProfile">
-            <span class="profile-avatar" aria-hidden="true">A</span>
-            <span class="profile-name" data-i18n="owner">Владелец</span>
+          <div class="profile-chip" aria-label="Профиль администратора" data-i18n-aria="signedInProfile">
+            <span class="profile-avatar" id="admin-user-avatar" aria-hidden="true">A</span>
+            <span class="profile-identity">
+              <span class="profile-name" id="admin-user-name"></span>
+              <span class="profile-role" id="admin-user-role"></span>
+            </span>
           </div>
+          <button class="sign-out-button" id="admin-sign-out" type="button" data-i18n="authSignOut">Выйти</button>
         </header>
 
         <main class="main-content">
@@ -152,7 +205,7 @@
           <section class="view" id="view-menu" data-view="menu" aria-labelledby="heading-menu" hidden>
             <div class="page-heading">
               <div><p class="eyebrow" data-i18n="theGoodThings">ВСЁ САМОЕ ВКУСНОЕ</p><h1 id="heading-menu" data-i18n="menu">Меню</h1><p class="page-description" data-i18n="menuDescription">Просматривайте и редактируйте позиции меню.</p></div>
-              <span class="section-tag" data-i18n="menuPreviewTag">ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР</span>
+              <span class="section-tag" data-i18n="liveMenuTag">МЕНЮ ИЗ SUPABASE</span>
             </div>
 
             <div class="panel menu-toolbar">
@@ -175,15 +228,15 @@
 
             <p class="menu-demo-notice" role="note">
               <span class="notice-mark" aria-hidden="true">i</span>
-              <span data-i18n="menuDemoNotice">Изменения доступны только в этом просмотре. Они не сохраняются и не меняют публичный сайт; после обновления исходное меню восстановится.</span>
+              <span data-i18n="menuLiveNotice">Меню загружается из Supabase. Сохранённые товары и публикация будут видны на публичном сайте при следующей загрузке.</span>
             </p>
             <p class="menu-feedback" id="menu-feedback" role="status" aria-live="polite" hidden></p>
             <p class="menu-results" id="menu-results" aria-live="polite"></p>
             <div class="menu-product-grid" id="menu-product-list" aria-label="Товары меню" data-i18n-aria="menuProductList"></div>
             <article class="panel menu-empty-state" id="menu-empty-state" hidden>
               <span class="empty-illustration" aria-hidden="true">⌕</span>
-              <h2 data-i18n="noProductsFound">Ничего не найдено</h2>
-              <p data-i18n="adjustMenuFilters">Измените запрос или выберите другую категорию.</p>
+              <h2 id="menu-empty-heading" data-i18n="noProductsFound">Ничего не найдено</h2>
+              <p id="menu-empty-copy" data-i18n="adjustMenuFilters">Измените запрос или выберите другую категорию.</p>
               <button class="quiet-button" id="clear-menu-filters" type="button" data-i18n="clearFilters">Сбросить фильтры</button>
             </article>
 
@@ -197,9 +250,18 @@
                   <button class="dialog-close" type="button" id="close-product-dialog" aria-label="Закрыть" data-i18n-aria="closeDialog">×</button>
                 </div>
                 <div class="product-form-grid">
-                  <label class="menu-field product-form-wide" for="product-name">
-                    <span data-i18n="productName">Название</span>
-                    <input id="product-name" name="name" type="text" maxlength="80" required>
+                  <label class="menu-field product-form-wide" for="product-slug">
+                    <span data-i18n="productSlug">Slug товара</span>
+                    <input id="product-slug" name="slug" type="text" maxlength="120" pattern="[a-z0-9]+(-[a-z0-9]+)*" autocomplete="off" required>
+                    <small data-i18n="productSlugHelp">Автоматически создаётся из английского названия. При редактировании не меняется, чтобы не ломать ссылки в корзине.</small>
+                  </label>
+                  <label class="menu-field" for="product-name-en">
+                    <span data-i18n="productNameEnglish">Название на английском</span>
+                    <input id="product-name-en" name="nameEn" type="text" maxlength="80" required>
+                  </label>
+                  <label class="menu-field" for="product-name-ru">
+                    <span data-i18n="productNameRussian">Название на русском</span>
+                    <input id="product-name-ru" name="nameRu" type="text" maxlength="80" required>
                   </label>
                   <label class="menu-field" for="product-description-ru">
                     <span data-i18n="productDescriptionRu">Описание на русском</span>
@@ -211,19 +273,22 @@
                   </label>
                   <label class="menu-field" for="product-price">
                     <span data-i18n="productPrice">Цена, USD</span>
-                    <input id="product-price" name="price" type="number" min="0.01" max="9999.99" step="0.01" inputmode="decimal" required>
+                    <input id="product-price" name="price" type="number" min="0" max="9999.99" step="0.01" inputmode="decimal" required>
                   </label>
                   <label class="menu-field" for="product-form-category">
                     <span data-i18n="menuCategory">Категория</span>
-                    <select id="product-form-category" name="category" required>
-                      <option value="coffee" data-i18n="categoryCoffee">Кофе</option>
-                      <option value="cold-brew" data-i18n="categoryColdBrew">Колд брю</option>
-                    </select>
+                    <input id="product-form-category" name="category" type="text" list="product-category-options" maxlength="60" required>
+                    <datalist id="product-category-options"></datalist>
+                  </label>
+                  <label class="menu-field product-form-wide" for="product-image-file">
+                    <span data-i18n="productPhotoUpload">Загрузить фотографию</span>
+                    <input id="product-image-file" name="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+                    <small data-i18n="productPhotoUploadHelp">JPEG, PNG или WebP, не более 5 МБ. Файл будет загружен в amber-public-media.</small>
                   </label>
                   <label class="menu-field product-form-wide" for="product-image">
-                    <span data-i18n="productPhotoUrl">Ссылка на фотографию</span>
-                    <input id="product-image" name="image" type="url" inputmode="url" maxlength="2048" required>
-                    <small data-i18n="productPhotoHelp">Укажите прямую ссылку на изображение (HTTP или HTTPS).</small>
+                    <span data-i18n="productPhotoUrl">Или HTTPS-ссылка на фотографию</span>
+                    <input id="product-image" name="imageUrl" type="url" inputmode="url" maxlength="2048">
+                    <small data-i18n="productPhotoHelp">Оставьте пустым, чтобы сохранить текущее изображение. Для загрузки выберите файл выше.</small>
                   </label>
                   <label class="availability-field product-form-wide" for="product-available">
                     <input id="product-available" name="available" type="checkbox">

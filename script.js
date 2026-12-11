@@ -15,6 +15,67 @@ const translations = {
     navGallery: "Gallery",
     navVisit: "Visit",
     cartLabel: "Cart",
+    authLogin: "Log in",
+    authRegister: "Register",
+    authMyProfile: "My profile",
+    authAccountEyebrow: "AMBER COFFEE ACCOUNT",
+    authClose: "Close account window",
+    authEmail: "Email",
+    authPassword: "Password",
+    authFullName: "Name",
+    authConfirmPassword: "Confirm password",
+    authSignInSubmit: "Log in",
+    authCreateAccount: "Create an account",
+    authForgotPassword: "Forgot password?",
+    authRegisterSubmit: "Create account",
+    authAlreadyHaveAccount: "Already have an account? Log in",
+    authSendReset: "Send reset link",
+    authBackToLogin: "Back to log in",
+    authSignOut: "Sign out",
+    authNewPassword: "New password",
+    authUpdatePassword: "Update password",
+    authLoginTitle: "Welcome back.",
+    authLoginDescription: "Log in to your AMBER COFFEE account.",
+    authRegisterTitle: "Create your account.",
+    authRegisterDescription: "Join AMBER COFFEE with your name, email, and a password.",
+    authResetTitle: "Reset your password.",
+    authResetDescription: "Enter your email and we'll send a secure password reset link.",
+    authProfileTitle: "My profile",
+    authProfileDescription: "Your account details.",
+    authPasswordUpdateTitle: "Choose a new password.",
+    authPasswordUpdateDescription: "Set a new password for your AMBER COFFEE account.",
+    authNameRequired: "Enter your name.",
+    authNameInvalid: "Use a name with no more than 160 characters.",
+    authEmailRequired: "Enter your email address.",
+    authEmailInvalid: "Enter a valid email address.",
+    authPasswordRequired: "Enter your password.",
+    authPasswordTooShort: "Use a password with at least 8 characters.",
+    authPasswordsMismatch: "The passwords do not match.",
+    authSigningIn: "Signing in…",
+    authCreatingAccount: "Creating your account…",
+    authSendingReset: "Sending reset instructions…",
+    authUpdatingPassword: "Updating your password…",
+    authSigningOut: "Signing out…",
+    authSignedIn: "You are signed in.",
+    authAccountCreated: "Your account is ready.",
+    authConfirmEmailSent: "Check {{email}} for a confirmation link before signing in.",
+    authResetEmailSent: "If an account exists for this email, we'll send a password reset link.",
+    authPasswordRecoveryReady: "Choose a new password to finish resetting your account.",
+    authPasswordUpdated: "Your password has been updated.",
+    authInvalidCredentials: "Email or password is incorrect.",
+    authEmailNotConfirmed: "Confirm your email using the link we sent, then try again.",
+    authEmailAlreadyRegistered: "An account with this email may already exist. Try logging in.",
+    authWeakPassword: "Choose a stronger password that meets the configured requirements.",
+    authRateLimited: "Too many attempts. Please wait a while and try again.",
+    authSessionCheckFailed: "We couldn't restore your session. Please try again.",
+    authClientUnavailable: "The sign-in service couldn't be loaded. Check your connection and try again.",
+    authSetupMissing: "Account access isn't configured yet. Please try again later.",
+    authInvalidConfig: "Account access is temporarily unavailable.",
+    authSignInFailed: "We couldn't sign you in. Please try again.",
+    authRegistrationFailed: "We couldn't create your account. Please try again.",
+    authResetFailed: "We couldn't send reset instructions. Please try again.",
+    authPasswordUpdateFailed: "We couldn't update your password. Please try again.",
+    authSignOutFailed: "We couldn't sign you out. Please try again.",
     headerCta: "Find a table",
     languageSwitcher: "Language",
     demoNotice: "DEMO WEBSITE — Test order submission only; no payment is processed.",
@@ -29,6 +90,9 @@ const translations = {
     menuTitleFirst: "The daily",
     menuTitleLast: "favorites.",
     menuDescription: "Seasonal ingredients, precise brewing, and a little room for indulgence.",
+    menuLoading: "Loading the menu…",
+    menuUnavailable: "The menu is temporarily unavailable. Please try again later.",
+    menuEmpty: "There are no menu items available right now.",
     amberLatteAlt: "Amber latte in a ceramic cup",
     houseFavorite: "House favorite",
     amberLatteDescription: "Espresso, caramel, sea salt",
@@ -142,6 +206,67 @@ const translations = {
     navGallery: "Галерея",
     navVisit: "Как нас найти",
     cartLabel: "Корзина",
+    authLogin: "Войти",
+    authRegister: "Регистрация",
+    authMyProfile: "Мой профиль",
+    authAccountEyebrow: "АККАУНТ AMBER COFFEE",
+    authClose: "Закрыть окно аккаунта",
+    authEmail: "Электронная почта",
+    authPassword: "Пароль",
+    authFullName: "Имя",
+    authConfirmPassword: "Повторите пароль",
+    authSignInSubmit: "Войти",
+    authCreateAccount: "Создать аккаунт",
+    authForgotPassword: "Забыли пароль?",
+    authRegisterSubmit: "Создать аккаунт",
+    authAlreadyHaveAccount: "Уже есть аккаунт? Войти",
+    authSendReset: "Отправить ссылку",
+    authBackToLogin: "Вернуться ко входу",
+    authSignOut: "Выйти",
+    authNewPassword: "Новый пароль",
+    authUpdatePassword: "Сохранить новый пароль",
+    authLoginTitle: "С возвращением.",
+    authLoginDescription: "Войдите в аккаунт AMBER COFFEE.",
+    authRegisterTitle: "Создайте аккаунт.",
+    authRegisterDescription: "Укажите имя, почту и пароль, чтобы зарегистрироваться в AMBER COFFEE.",
+    authResetTitle: "Восстановление пароля.",
+    authResetDescription: "Укажите почту, и мы отправим защищённую ссылку для смены пароля.",
+    authProfileTitle: "Мой профиль",
+    authProfileDescription: "Данные вашего аккаунта.",
+    authPasswordUpdateTitle: "Задайте новый пароль.",
+    authPasswordUpdateDescription: "Установите новый пароль для аккаунта AMBER COFFEE.",
+    authNameRequired: "Введите имя.",
+    authNameInvalid: "Имя не должно превышать 160 символов.",
+    authEmailRequired: "Введите адрес электронной почты.",
+    authEmailInvalid: "Введите корректный адрес электронной почты.",
+    authPasswordRequired: "Введите пароль.",
+    authPasswordTooShort: "Пароль должен содержать не менее 8 символов.",
+    authPasswordsMismatch: "Пароли не совпадают.",
+    authSigningIn: "Выполняется вход…",
+    authCreatingAccount: "Создаём аккаунт…",
+    authSendingReset: "Отправляем инструкции…",
+    authUpdatingPassword: "Обновляем пароль…",
+    authSigningOut: "Выполняется выход…",
+    authSignedIn: "Вы вошли в аккаунт.",
+    authAccountCreated: "Аккаунт создан.",
+    authConfirmEmailSent: "Перейдите по ссылке из письма, отправленного на {{email}}, чтобы подтвердить почту.",
+    authResetEmailSent: "Если аккаунт с таким адресом существует, мы отправим ссылку для смены пароля.",
+    authPasswordRecoveryReady: "Задайте новый пароль, чтобы завершить восстановление аккаунта.",
+    authPasswordUpdated: "Пароль обновлён.",
+    authInvalidCredentials: "Неверная почта или пароль.",
+    authEmailNotConfirmed: "Подтвердите почту по ссылке из письма и попробуйте войти снова.",
+    authEmailAlreadyRegistered: "Возможно, аккаунт с такой почтой уже существует. Попробуйте войти.",
+    authWeakPassword: "Выберите более надёжный пароль с учётом настроек проекта.",
+    authRateLimited: "Слишком много попыток. Подождите и попробуйте снова.",
+    authSessionCheckFailed: "Не удалось восстановить сессию. Попробуйте ещё раз.",
+    authClientUnavailable: "Не удалось загрузить сервис входа. Проверьте подключение и попробуйте снова.",
+    authSetupMissing: "Вход пока не настроен. Попробуйте позже.",
+    authInvalidConfig: "Вход временно недоступен.",
+    authSignInFailed: "Не удалось выполнить вход. Попробуйте снова.",
+    authRegistrationFailed: "Не удалось создать аккаунт. Попробуйте снова.",
+    authResetFailed: "Не удалось отправить инструкции. Попробуйте снова.",
+    authPasswordUpdateFailed: "Не удалось обновить пароль. Попробуйте снова.",
+    authSignOutFailed: "Не удалось выйти из аккаунта. Попробуйте снова.",
     headerCta: "Найти столик",
     languageSwitcher: "Выбор языка",
     demoNotice: "ДЕМО-ВЕРСИЯ — отправка тестового заказа; оплата не производится.",
@@ -156,6 +281,9 @@ const translations = {
     menuTitleFirst: "Любимое на каждый",
     menuTitleLast: "день.",
     menuDescription: "Сезонные ингредиенты, точность приготовления и немного места для удовольствия.",
+    menuLoading: "Загружаем меню…",
+    menuUnavailable: "Меню временно недоступно. Попробуйте позже.",
+    menuEmpty: "Сейчас нет доступных позиций меню.",
     amberLatteAlt: "Латте Amber в керамической чашке",
     houseFavorite: "Любимый напиток",
     amberLatteDescription: "Эспрессо, карамель, морская соль",
@@ -319,12 +447,599 @@ document.querySelectorAll("[data-language]").forEach((button) => {
       // The selected language still applies for this page view if storage is unavailable.
     }
     applyStaticTranslations();
+    renderPublicMenu();
     renderCart();
     renderRewards();
     renderOrderSummary();
     renderOrderConfirmation();
+    renderAuthDialog();
   });
 });
+
+const authDialog = document.querySelector("#auth-dialog");
+const authEntryActions = document.querySelector("#auth-entry-actions");
+const authOpenLoginButton = document.querySelector("#auth-open-login");
+const authOpenProfileButton = document.querySelector("#auth-open-profile");
+const authDialogCloseButton = document.querySelector("#auth-dialog-close");
+const authDialogTitle = document.querySelector("#auth-dialog-title");
+const authDialogDescription = document.querySelector("#auth-dialog-description");
+const authFeedback = document.querySelector("#auth-feedback");
+const authProfileName = document.querySelector("#auth-profile-name");
+const authProfileEmail = document.querySelector("#auth-profile-email");
+const authSignOutButton = document.querySelector("#auth-sign-out");
+const authLoginForm = document.querySelector("#auth-login-form");
+const authRegisterForm = document.querySelector("#auth-register-form");
+const authResetForm = document.querySelector("#auth-reset-form");
+const authUpdatePasswordForm = document.querySelector("#auth-update-password-form");
+const authViews = document.querySelectorAll("[data-auth-view]");
+const authForms = [authLoginForm, authRegisterForm, authResetForm, authUpdatePasswordForm];
+const supabaseUrl = document.querySelector('meta[name="supabase-url"]')?.content.trim() ?? "";
+const supabasePublishableKey =
+  document.querySelector('meta[name="supabase-publishable-key"]')?.content.trim() ?? "";
+
+const authViewCopy = {
+  login: { title: "authLoginTitle", description: "authLoginDescription" },
+  register: { title: "authRegisterTitle", description: "authRegisterDescription" },
+  reset: { title: "authResetTitle", description: "authResetDescription" },
+  profile: { title: "authProfileTitle", description: "authProfileDescription" },
+  "update-password": {
+    title: "authPasswordUpdateTitle",
+    description: "authPasswordUpdateDescription"
+  }
+};
+
+let supabaseClient = null;
+let authSession = null;
+let authReady = false;
+let authStateReceived = false;
+let authSetupErrorKey = null;
+let authInitializationErrorKey = null;
+let authFeedbackKey = null;
+let authFeedbackTone = "error";
+let authFeedbackValues = {};
+let activeAuthView = "login";
+
+function setAuthFeedback(key, tone = "error", values = {}) {
+  authFeedbackKey = key;
+  authFeedbackTone = tone;
+  authFeedbackValues = values;
+  renderAuthFeedback();
+}
+
+function renderAuthFeedback() {
+  authFeedback.hidden = !authFeedbackKey;
+  authFeedback.dataset.tone = authFeedbackTone;
+  authFeedback.textContent = authFeedbackKey ? t(authFeedbackKey, authFeedbackValues) : "";
+}
+
+function renderAuthProfile() {
+  const user = authSession?.user;
+  if (!user) return;
+
+  const metadataName = user.user_metadata?.full_name;
+  authProfileName.textContent =
+    typeof metadataName === "string" && metadataName.trim()
+      ? metadataName.trim()
+      : user.email ?? "";
+  authProfileEmail.textContent = user.email ?? "";
+}
+
+function renderAuthHeader() {
+  const isSignedIn = Boolean(authSession?.user);
+  authEntryActions.hidden = isSignedIn;
+  authOpenProfileButton.hidden = !isSignedIn;
+  authOpenProfileButton.setAttribute("aria-busy", String(!authReady));
+  if (isSignedIn) renderAuthProfile();
+}
+
+function renderAuthDialog() {
+  const copy = authViewCopy[activeAuthView];
+  if (!copy) return;
+
+  authDialogTitle.textContent = t(copy.title);
+  authDialogDescription.textContent = t(copy.description);
+  authViews.forEach((view) => {
+    view.hidden = view.dataset.authView !== activeAuthView;
+  });
+  if (activeAuthView === "profile") renderAuthProfile();
+  renderAuthFeedback();
+}
+
+function setAuthView(view, feedbackKey = null, tone = "error", values = {}) {
+  if (!authViewCopy[view]) return;
+  activeAuthView = view;
+  setAuthFeedback(
+    feedbackKey ?? authSetupErrorKey ?? authInitializationErrorKey,
+    feedbackKey ? tone : "error",
+    values
+  );
+  renderAuthDialog();
+}
+
+function openAuthDialog(view) {
+  if (!authDialog.open) authDialog.showModal();
+  setAuthView(view);
+  const focusTarget = authDialog.querySelector(`[data-auth-view="${view}"] input`)
+    ?? authDialogCloseButton;
+  focusTarget.focus();
+}
+
+function getAuthRedirectUrl() {
+  const redirectUrl = new URL(window.location.href);
+  redirectUrl.search = "";
+  redirectUrl.hash = "";
+  return redirectUrl.toString();
+}
+
+function getAuthErrorKey(error, operation) {
+  const code = typeof error?.code === "string" ? error.code : "";
+  if (code === "invalid_credentials") return "authInvalidCredentials";
+  if (code === "email_not_confirmed") return "authEmailNotConfirmed";
+  if (code === "user_already_exists" || code === "email_exists") {
+    return "authEmailAlreadyRegistered";
+  }
+  if (code === "weak_password") return "authWeakPassword";
+  if (
+    code === "over_email_send_rate_limit"
+    || code === "email_rate_limit_exceeded"
+    || code === "rate_limit_exceeded"
+  ) {
+    return "authRateLimited";
+  }
+  if (operation === "login") return "authSignInFailed";
+  if (operation === "register") return "authRegistrationFailed";
+  if (operation === "reset") return "authResetFailed";
+  if (operation === "update-password") return "authPasswordUpdateFailed";
+  return "authSignOutFailed";
+}
+
+function showAuthFailure(error, operation) {
+  const code = typeof error?.code === "string" ? error.code : "unknown";
+  console.error("Supabase authentication request failed.", { operation, code });
+  setAuthFeedback(getAuthErrorKey(error, operation), "error");
+}
+
+function ensureAuthClient() {
+  if (supabaseClient) return true;
+  setAuthFeedback(authSetupErrorKey ?? "authClientUnavailable", "error");
+  return false;
+}
+
+async function submitAuthRequest(form, operation, progressKey, request) {
+  if (!ensureAuthClient()) return;
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  setAuthFeedback(progressKey, "info");
+  try {
+    await request();
+  } catch (error) {
+    showAuthFailure(error, operation);
+  } finally {
+    submitButton.disabled = false;
+  }
+}
+
+function isValidAuthEmail(input) {
+  const email = input.value.trim();
+  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+document.querySelectorAll("[data-auth-open]").forEach((button) => {
+  button.addEventListener("click", () => openAuthDialog(button.dataset.authOpen));
+});
+
+authOpenProfileButton.addEventListener("click", () => openAuthDialog("profile"));
+
+document.querySelectorAll("[data-auth-view-target]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const view = button.dataset.authViewTarget;
+    setAuthView(view);
+    authDialog.querySelector(`[data-auth-view="${view}"] input`)?.focus();
+  });
+});
+
+authDialogCloseButton.addEventListener("click", () => authDialog.close());
+authDialog.addEventListener("click", (event) => {
+  if (event.target === authDialog) authDialog.close();
+});
+authDialog.addEventListener("close", () => {
+  authForms.forEach((form) => form.reset());
+  activeAuthView = "login";
+  setAuthFeedback(null);
+});
+
+authLoginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const emailInput = authLoginForm.elements.email;
+  const passwordInput = authLoginForm.elements.password;
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email) {
+    setAuthFeedback("authEmailRequired");
+    emailInput.focus();
+    return;
+  }
+  if (!isValidAuthEmail(emailInput)) {
+    setAuthFeedback("authEmailInvalid");
+    emailInput.focus();
+    return;
+  }
+  if (!password) {
+    setAuthFeedback("authPasswordRequired");
+    passwordInput.focus();
+    return;
+  }
+
+  await submitAuthRequest(authLoginForm, "login", "authSigningIn", async () => {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) {
+      showAuthFailure(error, "login");
+      return;
+    }
+
+    authSession = data.session;
+    authReady = true;
+    renderAuthHeader();
+    setAuthView("profile", "authSignedIn", "success");
+  });
+});
+
+authRegisterForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const nameInput = authRegisterForm.elements.fullName;
+  const emailInput = authRegisterForm.elements.email;
+  const passwordInput = authRegisterForm.elements.password;
+  const confirmPasswordInput = authRegisterForm.elements.confirmPassword;
+  const fullName = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!fullName) {
+    setAuthFeedback("authNameRequired");
+    nameInput.focus();
+    return;
+  }
+  if (fullName.length > 160) {
+    setAuthFeedback("authNameInvalid");
+    nameInput.focus();
+    return;
+  }
+  if (!email) {
+    setAuthFeedback("authEmailRequired");
+    emailInput.focus();
+    return;
+  }
+  if (!isValidAuthEmail(emailInput)) {
+    setAuthFeedback("authEmailInvalid");
+    emailInput.focus();
+    return;
+  }
+  if (!password) {
+    setAuthFeedback("authPasswordRequired");
+    passwordInput.focus();
+    return;
+  }
+  if (password.length < 8) {
+    setAuthFeedback("authPasswordTooShort");
+    passwordInput.focus();
+    return;
+  }
+  if (password !== confirmPasswordInput.value) {
+    setAuthFeedback("authPasswordsMismatch");
+    confirmPasswordInput.focus();
+    return;
+  }
+
+  await submitAuthRequest(authRegisterForm, "register", "authCreatingAccount", async () => {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: fullName },
+        emailRedirectTo: getAuthRedirectUrl()
+      }
+    });
+    if (error) {
+      showAuthFailure(error, "register");
+      return;
+    }
+
+    if (data.session) {
+      authSession = data.session;
+      authReady = true;
+      renderAuthHeader();
+      setAuthView("profile", "authAccountCreated", "success");
+    } else {
+      setAuthFeedback("authConfirmEmailSent", "success", { email });
+    }
+  });
+});
+
+authResetForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const emailInput = authResetForm.elements.email;
+  const email = emailInput.value.trim();
+  if (!email) {
+    setAuthFeedback("authEmailRequired");
+    emailInput.focus();
+    return;
+  }
+  if (!isValidAuthEmail(emailInput)) {
+    setAuthFeedback("authEmailInvalid");
+    emailInput.focus();
+    return;
+  }
+
+  await submitAuthRequest(authResetForm, "reset", "authSendingReset", async () => {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: getAuthRedirectUrl()
+    });
+    if (error) {
+      showAuthFailure(error, "reset");
+      return;
+    }
+    setAuthFeedback("authResetEmailSent", "success");
+  });
+});
+
+authUpdatePasswordForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const passwordInput = authUpdatePasswordForm.elements.password;
+  const confirmPasswordInput = authUpdatePasswordForm.elements.confirmPassword;
+  const password = passwordInput.value;
+  if (!password) {
+    setAuthFeedback("authPasswordRequired");
+    passwordInput.focus();
+    return;
+  }
+  if (password.length < 8) {
+    setAuthFeedback("authPasswordTooShort");
+    passwordInput.focus();
+    return;
+  }
+  if (password !== confirmPasswordInput.value) {
+    setAuthFeedback("authPasswordsMismatch");
+    confirmPasswordInput.focus();
+    return;
+  }
+
+  await submitAuthRequest(
+    authUpdatePasswordForm,
+    "update-password",
+    "authUpdatingPassword",
+    async () => {
+      const { data, error } = await supabaseClient.auth.updateUser({ password });
+      if (error) {
+        showAuthFailure(error, "update-password");
+        return;
+      }
+      if (data.user) renderAuthHeader();
+      setAuthView("profile", "authPasswordUpdated", "success");
+    }
+  );
+});
+
+authSignOutButton.addEventListener("click", async () => {
+  if (!ensureAuthClient()) return;
+  authSignOutButton.disabled = true;
+  setAuthFeedback("authSigningOut", "info");
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+      showAuthFailure(error, "sign-out");
+      return;
+    }
+    authSession = null;
+    authReady = true;
+    renderAuthHeader();
+    if (authDialog.open) authDialog.close();
+    authOpenLoginButton.focus();
+  } catch (error) {
+    showAuthFailure(error, "sign-out");
+  } finally {
+    authSignOutButton.disabled = false;
+  }
+});
+
+function initializeSupabaseAuth() {
+  if (typeof window.supabase?.createClient !== "function") {
+    authSetupErrorKey = "authClientUnavailable";
+    authReady = true;
+    renderAuthHeader();
+    return;
+  }
+  if (
+    !supabaseUrl
+    || !supabasePublishableKey
+    || supabasePublishableKey === "REPLACE_WITH_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  ) {
+    authSetupErrorKey = "authSetupMissing";
+    authReady = true;
+    renderAuthHeader();
+    return;
+  }
+
+  try {
+    if (new URL(supabaseUrl).protocol !== "https:") {
+      throw new Error("Supabase URL must use HTTPS.");
+    }
+    supabaseClient = window.supabase.createClient(supabaseUrl, supabasePublishableKey, {
+      auth: {
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        persistSession: true
+      }
+    });
+    authSetupErrorKey = null;
+  } catch (error) {
+    console.error("Supabase client configuration is invalid.", error?.name ?? "unknown");
+    authSetupErrorKey = "authInvalidConfig";
+    authReady = true;
+    renderAuthHeader();
+    return;
+  }
+
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    authStateReceived = true;
+    authSession = session;
+    authReady = true;
+    authInitializationErrorKey = null;
+    renderAuthHeader();
+
+    if (event === "PASSWORD_RECOVERY") {
+      openAuthDialog("update-password");
+      setAuthFeedback("authPasswordRecoveryReady", "success");
+    } else if (!session && activeAuthView === "profile" && authDialog.open) {
+      authDialog.close();
+      authOpenLoginButton.focus();
+    }
+  });
+
+  supabaseClient.auth.getSession()
+    .then(({ data, error }) => {
+      authReady = true;
+      if (error) {
+        if (!authSession) {
+          authInitializationErrorKey = "authSessionCheckFailed";
+          console.error("Supabase session restore failed.", error.code ?? "unknown");
+        }
+      } else {
+        authInitializationErrorKey = null;
+        if (!authStateReceived) authSession = data.session;
+      }
+      renderAuthHeader();
+    })
+    .catch((error) => {
+      authReady = true;
+      if (!authSession) {
+        authInitializationErrorKey = "authSessionCheckFailed";
+        console.error("Supabase session restore failed.", error?.name ?? "unknown");
+      }
+      renderAuthHeader();
+    });
+}
+
+initializeSupabaseAuth();
+
+const publicMenuGrid = document.querySelector("#public-menu-grid");
+const publicMenuStatus = document.querySelector("#menu-load-status");
+let publicMenuProducts = [];
+let publicMenuState = "loading";
+
+function getLocalizedProductText(value) {
+  if (typeof value === "string") return value;
+  if (!value || typeof value !== "object") return "";
+  return value[language] || value.en || value.ru || "";
+}
+
+function renderPublicMenu() {
+  publicMenuGrid.replaceChildren();
+  publicMenuStatus.dataset.state = publicMenuState;
+
+  if (publicMenuState === "loaded") {
+    publicMenuProducts.forEach((product) => {
+      const name = getLocalizedProductText(product.name);
+      const description = getLocalizedProductText(product.description);
+      const imageAlt = getLocalizedProductText(product.image_alt) || name;
+      const badge = getLocalizedProductText(product.badge);
+      const imageUrl = product.image_path
+        ? supabaseClient.storage.from("amber-public-media").getPublicUrl(product.image_path).data.publicUrl
+        : product.image_url;
+
+      const card = document.createElement("article");
+      card.className = "coffee-card reveal visible";
+      card.dataset.id = product.slug;
+      card.dataset.name = name;
+      card.dataset.price = String(Number(product.price_cents) / 100);
+
+      const imageFrame = document.createElement("div");
+      imageFrame.className = "coffee-image";
+      if (imageUrl) {
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = imageAlt;
+        image.loading = "lazy";
+        imageFrame.append(image);
+      }
+      if (badge) {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = badge;
+        imageFrame.append(tag);
+      }
+
+      const info = document.createElement("div");
+      info.className = "coffee-info";
+      const text = document.createElement("div");
+      const heading = document.createElement("h3");
+      heading.textContent = name;
+      const details = document.createElement("p");
+      details.textContent = description;
+      text.append(heading, details);
+      const price = document.createElement("strong");
+      price.textContent = formatPrice(Number(product.price_cents) / 100);
+      info.append(text, price);
+
+      const addButton = document.createElement("button");
+      addButton.className = "add-to-cart";
+      addButton.type = "button";
+      addButton.textContent = t("addToCart");
+
+      card.append(imageFrame, info, addButton);
+      publicMenuGrid.append(card);
+    });
+  }
+
+  publicMenuStatus.hidden = publicMenuState === "loaded" && publicMenuProducts.length > 0;
+  if (!publicMenuStatus.hidden) {
+    const statusKey = publicMenuState === "loading"
+      ? "menuLoading"
+      : publicMenuState === "loaded"
+        ? "menuEmpty"
+        : "menuUnavailable";
+    publicMenuStatus.textContent = t(statusKey);
+  }
+}
+
+async function loadPublicMenu() {
+  if (!supabaseClient) {
+    publicMenuState = "error";
+    renderPublicMenu();
+    return;
+  }
+
+  publicMenuState = "loading";
+  renderPublicMenu();
+  try {
+    const { data, error } = await supabaseClient
+      .from("products")
+      .select("slug, name, description, price_cents, image_path, image_url, image_alt, badge, available, sort_order")
+      .eq("available", true)
+      .order("sort_order", { ascending: true })
+      .order("slug", { ascending: true });
+
+    if (error) {
+      console.error("Public menu load failed.", error.code ?? "unknown");
+      publicMenuProducts = [];
+      publicMenuState = "error";
+      renderPublicMenu();
+      return;
+    }
+
+    publicMenuProducts = data;
+    publicMenuState = "loaded";
+    renderPublicMenu();
+  } catch (error) {
+    console.error("Public menu load failed.", error?.name ?? "unknown");
+    publicMenuProducts = [];
+    publicMenuState = "error";
+    renderPublicMenu();
+  }
+}
+
+void loadPublicMenu();
 
 const directionsTrigger = document.querySelector(".get-directions");
 const directionsModal = document.querySelector(".directions-modal");
@@ -664,26 +1379,29 @@ function renderCart() {
   }).join("");
 }
 
-document.querySelectorAll(".add-to-cart").forEach((button) => {
-  button.addEventListener("click", () => {
-    const card = button.closest(".coffee-card");
-    const id = card.dataset.id;
+publicMenuGrid.addEventListener("click", (event) => {
+  const clickedElement = event.target instanceof Element ? event.target : null;
+  const button = clickedElement?.closest(".add-to-cart");
+  if (!button) return;
 
-    if (cart[id]) {
-      cart[id].quantity += 1;
-    } else {
-      cart[id] = {
-        id,
-        name: card.dataset.name,
-        price: Number(card.dataset.price),
-        quantity: 1
-      };
-    }
+  const card = button.closest(".coffee-card");
+  if (!card) return;
+  const id = card.dataset.id;
 
-    saveCart();
-    renderCart();
-    openCart();
-  });
+  if (cart[id]) {
+    cart[id].quantity += 1;
+  } else {
+    cart[id] = {
+      id,
+      name: card.dataset.name,
+      price: Number(card.dataset.price),
+      quantity: 1
+    };
+  }
+
+  saveCart();
+  renderCart();
+  openCart();
 });
 
 cartItemsContainer.addEventListener("click", (event) => {
