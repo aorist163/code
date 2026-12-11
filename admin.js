@@ -34,13 +34,16 @@
       authGateLabel: "Вход в админ-панель AMBER COFFEE",
       authCheckingSession: "Проверяем сессию...",
       authLoginTitle: "Вход в панель управления",
-      authLoginDescription: "Продолжите через Google. Доступ откроется только после проверки активной административной роли.",
-      authSignInGoogle: "Продолжить через Google",
+      authLoginDescription: "Войдите с административной почтой и паролем.",
+      authEmail: "Электронная почта",
+      authPassword: "Пароль",
+      authSignIn: "Войти",
       authSignOut: "Выйти",
+      authBackToLogin: "Вернуться ко входу",
       authRetry: "Повторить",
       authAccessDeniedEyebrow: "ДОСТУП ОГРАНИЧЕН",
       authAccessDeniedTitle: "Нет доступа к панели",
-      authAccessDeniedMessage: "Этот Google-аккаунт не зарегистрирован как активный администратор. Сам вход через Google не предоставляет права.",
+      authAccessDeniedMessage: "Для этой учётной записи нет активных административных прав. Сессия завершена.",
       authErrorEyebrow: "НЕ УДАЛОСЬ ПРОВЕРИТЬ ДОСТУП",
       authErrorTitle: "Панель временно недоступна",
       authSetupMissing: "Supabase не настроен. Укажите публичный publishable/anon key в конфигурации страницы.",
@@ -48,7 +51,9 @@
       authInvalidConfig: "URL Supabase или публичный ключ настроены некорректно.",
       authSessionCheckFailed: "Не удалось восстановить сессию. Проверьте настройки Supabase и повторите попытку.",
       authAccessCheckFailed: "Не удалось проверить административную роль. Проверьте Supabase Auth и RLS, затем повторите попытку.",
-      authSignInFailed: "Не удалось начать вход через Google. Проверьте настройки провайдера и попробуйте ещё раз.",
+      authSignInFailed: "Не удалось выполнить вход. Проверьте подключение и попробуйте ещё раз.",
+      authInvalidCredentials: "Неверная почта или пароль.",
+      authEmailNotConfirmed: "Подтвердите адрес электронной почты перед входом.",
       authSignOutFailed: "Не удалось завершить сессию. Попробуйте ещё раз.",
       dashboardEyebrow: "ВАША КОФЕЙНЯ СЕГОДНЯ",
       greeting: "Доброе утро!",
@@ -315,7 +320,7 @@
       preferencesCopy: "Параметры рабочего пространства и уведомлений.",
       yourPeople: "ВАША КОМАНДА",
       teamDescription: "Общее пространство для людей, которые создают AMBER.",
-      teamAuthNotice: "Вход через Google выполняется на защищённом экране админки. Приглашения и управление ролями пока не подключены.",
+      teamAuthNotice: "Вход выполняется по почте и паролю. Доступ к панели выдаётся отдельно и проверяется через Supabase.",
       teamRole: "Роль приглашённого",
       administratorRole: "Администратор",
       inviteRequiresSupabase: "Пригласить · требуется Supabase",
@@ -326,13 +331,12 @@
       ownerRole: "Владелец",
       ownerPermissions: "Полный доступ, приглашения, роли и настройки.",
       adminPermissions: "Работа с меню, заказами, покупателями, акциями и контентом.",
-      googleSignIn: "Вход через Google",
-      googleLoginHelp: "Google-вход выполняется на экране авторизации. Настройки провайдера задаются в Supabase Dashboard.",
-      googleLoginUnavailable: "Вход выполняется на экране админки",
+      emailPasswordAuth: "Вход по почте и паролю",
+      emailPasswordAuthHelp: "Вход выполняется через Supabase Auth. Административные права предоставляются отдельно и проверяются серверными политиками.",
       plannedWithSupabase: "ЗАПЛАНИРОВАНО С SUPABASE",
       growYourTeam: "РАСШИРЯЙТЕ КОМАНДУ",
       inviteAdministrator: "Пригласить администратора",
-      inviteDescription: "Пригласите коллегу по электронной почте. После настройки доступа он сможет войти через свой аккаунт Google.",
+      inviteDescription: "После выдачи доступа администратор сможет войти по электронной почте и паролю.",
       emailPlaceholder: "имя@example.com",
       invitationsComingLater: "Приглашения появятся позже",
       inviteNote: "Приглашения станут доступны после настройки Supabase Auth.",
@@ -379,13 +383,16 @@
       authGateLabel: "AMBER COFFEE admin sign-in",
       authCheckingSession: "Checking your session...",
       authLoginTitle: "Sign in to the admin panel",
-      authLoginDescription: "Continue with Google. Access is granted only after an active administrator role is verified.",
-      authSignInGoogle: "Continue with Google",
+      authLoginDescription: "Sign in with your administrator email and password.",
+      authEmail: "Email address",
+      authPassword: "Password",
+      authSignIn: "Sign in",
       authSignOut: "Sign out",
+      authBackToLogin: "Back to sign in",
       authRetry: "Try again",
       authAccessDeniedEyebrow: "ACCESS RESTRICTED",
       authAccessDeniedTitle: "You don't have admin access",
-      authAccessDeniedMessage: "This Google account is not registered as an active administrator. Google sign-in alone does not grant access.",
+      authAccessDeniedMessage: "This account does not have active administrator privileges. The session has been ended.",
       authErrorEyebrow: "ACCESS COULD NOT BE VERIFIED",
       authErrorTitle: "The admin panel is temporarily unavailable",
       authSetupMissing: "Supabase is not configured. Add the public publishable/anon key to the page configuration.",
@@ -393,7 +400,9 @@
       authInvalidConfig: "The Supabase URL or public key is invalid.",
       authSessionCheckFailed: "The session could not be restored. Check Supabase configuration and try again.",
       authAccessCheckFailed: "The administrator role could not be verified. Check Supabase Auth and RLS, then try again.",
-      authSignInFailed: "Google sign-in could not be started. Check provider settings and try again.",
+      authSignInFailed: "Sign-in failed. Check your connection and try again.",
+      authInvalidCredentials: "Email or password is incorrect.",
+      authEmailNotConfirmed: "Confirm your email address before signing in.",
       authSignOutFailed: "The session could not be ended. Please try again.",
       dashboardEyebrow: "YOUR CAFE AT A GLANCE",
       greeting: "Good morning!",
@@ -660,7 +669,7 @@
       preferencesCopy: "Workspace and notification preferences.",
       yourPeople: "YOUR PEOPLE, YOUR SPACE",
       teamDescription: "A shared workspace for the people who make AMBER.",
-      teamAuthNotice: "Google sign-in is handled by the protected admin screen. Invitations and role management are not connected yet.",
+      teamAuthNotice: "Sign in with email and password. Admin access is granted separately and verified through Supabase.",
       teamRole: "Invitee role",
       administratorRole: "Administrator",
       inviteRequiresSupabase: "Invite · Supabase required",
@@ -671,13 +680,12 @@
       ownerRole: "Owner",
       ownerPermissions: "Full access, invitations, roles, and settings.",
       adminPermissions: "Manage menu, orders, customers, promotions, and content.",
-      googleSignIn: "Google sign-in",
-      googleLoginHelp: "Google sign-in happens on the authentication screen. Configure the provider in Supabase Dashboard.",
-      googleLoginUnavailable: "Sign-in is handled at the admin entry screen",
+      emailPasswordAuth: "Email and password sign-in",
+      emailPasswordAuthHelp: "Sign-in uses Supabase Auth. Administrator privileges are granted separately and enforced by server policies.",
       plannedWithSupabase: "PLANNED WITH SUPABASE",
       growYourTeam: "GROW YOUR TEAM",
       inviteAdministrator: "Invite an administrator",
-      inviteDescription: "Invite a teammate by email. They’ll use their own Google account when access is set up.",
+      inviteDescription: "Once access is granted, administrators can sign in with their email and password.",
       emailPlaceholder: "name@example.com",
       invitationsComingLater: "Invitations coming later",
       inviteNote: "Invitations will be available after Supabase authentication is configured.",
@@ -699,11 +707,14 @@
   const authDeniedPanel = document.querySelector("#auth-state-denied");
   const authErrorPanel = document.querySelector("#auth-state-error");
   const authLoginError = document.querySelector("#auth-login-error");
+  const authLoginForm = document.querySelector("#admin-login-form");
+  const authLoginEmailInput = document.querySelector("#admin-login-email");
+  const authLoginPasswordInput = document.querySelector("#admin-login-password");
+  const authLoginSubmitButton = document.querySelector("#admin-login-submit");
   const authErrorMessage = document.querySelector("#auth-error-message");
-  const googleSignInButton = document.querySelector("#google-sign-in");
+  const authDeniedBackButton = document.querySelector("#auth-denied-back");
   const authRetryButton = document.querySelector("#auth-retry");
   const authSignOutButtons = [
-    document.querySelector("#auth-denied-sign-out"),
     document.querySelector("#auth-error-sign-out"),
     document.querySelector("#admin-sign-out")
   ];
@@ -851,7 +862,8 @@
   const supportedLanguages = Object.keys(translations);
 
   if (!shell || !authGate || !authLoading || !authLoginPanel || !authDeniedPanel || !authErrorPanel || !authLoginError
-    || !authErrorMessage || !googleSignInButton || !authRetryButton || authSignOutButtons.some((button) => !button)
+    || !authLoginForm || !authLoginEmailInput || !authLoginPasswordInput || !authLoginSubmitButton
+    || !authErrorMessage || !authDeniedBackButton || !authRetryButton || authSignOutButtons.some((button) => !button)
     || !adminUserName || !adminUserRole || !adminUserAvatar || !adminUserProfile
     || !menuToggle || !scrim || !navigation.length || !views.length || !languageButtons.length || !descriptionMeta || !greetingElement
     || !dashboardDate || !dashboardProductCount
@@ -898,6 +910,7 @@
   let currentSession = null;
   let authRevision = 0;
   let authListenerRegistered = false;
+  let autoSigningOutDeniedUser = false;
   let currentAuthErrorKey = null;
   let currentLoginErrorKey = null;
   let productFeedbackKey = null;
@@ -959,6 +972,7 @@
     currentSession = null;
     authenticatedUser = null;
     authenticatedRole = null;
+    authLoginForm.reset();
     products = [];
     productsLoaded = false;
     productsLoading = false;
@@ -981,12 +995,12 @@
     authLoginError.hidden = true;
     currentLoginErrorKey = null;
     authRetryButton.hidden = state !== "error" || !supabaseClient;
-    authSignOutButtons[0].hidden = state !== "denied";
-    authSignOutButtons[1].hidden = state !== "error" || !hasSession;
+    authDeniedBackButton.hidden = state !== "denied";
+    authSignOutButtons[0].hidden = state !== "error" || !hasSession;
     currentAuthErrorKey = messageKey;
     authErrorMessage.textContent = messageKey ? translations[currentLanguage][messageKey] : "";
     if (state === "login") {
-      googleSignInButton.disabled = false;
+      authLoginSubmitButton.disabled = false;
     }
   };
 
@@ -1022,7 +1036,19 @@
       }
       if (!adminResult.data) {
         clearAdminSession();
-        showAuthState("denied", null, true);
+        autoSigningOutDeniedUser = true;
+        try {
+          const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+          if (error) {
+            autoSigningOutDeniedUser = false;
+            showAuthState("error", "authSignOutFailed", true);
+            return;
+          }
+          showAuthState("denied", null, false);
+        } catch {
+          autoSigningOutDeniedUser = false;
+          showAuthState("error", "authSignOutFailed", true);
+        }
         return;
       }
 
@@ -1052,10 +1078,13 @@
         const revision = ++authRevision;
         currentSession = session;
         if (!session) {
+          const wasDenied = autoSigningOutDeniedUser;
+          autoSigningOutDeniedUser = false;
           clearAdminSession();
-          showAuthState("login");
+          showAuthState(wasDenied ? "denied" : "login", null, false);
           return;
         }
+        autoSigningOutDeniedUser = false;
         showAuthState("checking");
         queueMicrotask(() => {
           void verifyAdminAccess(session, revision);
@@ -1078,31 +1107,48 @@
     }
   };
 
-  const signInWithGoogle = async () => {
+  const signInWithPassword = async (event) => {
+    event.preventDefault();
     if (!supabaseClient) {
       showAuthState("error", authSetupErrorKey || "authClientUnavailable", false);
       return;
     }
-    googleSignInButton.disabled = true;
+    if (!authLoginForm.reportValidity()) {
+      return;
+    }
+
+    authLoginSubmitButton.disabled = true;
     authLoginError.hidden = true;
+    currentLoginErrorKey = null;
     try {
-      const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}${window.location.pathname}`
-        }
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: authLoginEmailInput.value.trim(),
+        password: authLoginPasswordInput.value
       });
       if (error) {
+        currentLoginErrorKey = error.code === "invalid_credentials"
+          ? "authInvalidCredentials"
+          : error.code === "email_not_confirmed"
+            ? "authEmailNotConfirmed"
+            : "authSignInFailed";
+        authLoginError.textContent = translations[currentLanguage][currentLoginErrorKey];
+        authLoginError.hidden = false;
+        return;
+      }
+      if (!data.session) {
         currentLoginErrorKey = "authSignInFailed";
         authLoginError.textContent = translations[currentLanguage].authSignInFailed;
         authLoginError.hidden = false;
-        googleSignInButton.disabled = false;
+        return;
       }
+      authLoginForm.reset();
+      showAuthState("checking");
     } catch {
       currentLoginErrorKey = "authSignInFailed";
       authLoginError.textContent = translations[currentLanguage].authSignInFailed;
       authLoginError.hidden = false;
-      googleSignInButton.disabled = false;
+    } finally {
+      authLoginSubmitButton.disabled = false;
     }
   };
 
@@ -2604,8 +2650,11 @@
     }
   });
 
-  googleSignInButton.addEventListener("click", () => {
-    void signInWithGoogle();
+  authLoginForm.addEventListener("submit", (event) => {
+    void signInWithPassword(event);
+  });
+  authDeniedBackButton.addEventListener("click", () => {
+    showAuthState("login", null, false);
   });
   authRetryButton.addEventListener("click", () => {
     void startAuth();

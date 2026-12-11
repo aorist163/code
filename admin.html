@@ -37,16 +37,28 @@
         <div class="auth-state" id="auth-state-login" hidden>
           <p class="eyebrow" data-i18n="adminPreview">AMBER COFFEE ADMIN</p>
           <h1 id="auth-title" data-i18n="authLoginTitle">Вход в панель управления</h1>
-          <p class="auth-description" data-i18n="authLoginDescription">Продолжите через Google. Доступ будет открыт только после проверки административной роли.</p>
-          <button class="primary-button auth-login-button" id="google-sign-in" type="button" data-i18n="authSignInGoogle">Продолжить через Google</button>
+          <p class="auth-description" data-i18n="authLoginDescription">Войдите с административной почтой и паролем.</p>
+          <form id="admin-login-form">
+            <div class="product-form-grid">
+              <label class="menu-field product-form-wide" for="admin-login-email">
+                <span data-i18n="authEmail">Электронная почта</span>
+                <input id="admin-login-email" name="email" type="email" autocomplete="username" required>
+              </label>
+              <label class="menu-field product-form-wide" for="admin-login-password">
+                <span data-i18n="authPassword">Пароль</span>
+                <input id="admin-login-password" name="password" type="password" autocomplete="current-password" required>
+              </label>
+            </div>
+            <button class="primary-button auth-login-button" id="admin-login-submit" type="submit" data-i18n="authSignIn">Войти</button>
+          </form>
           <p class="auth-error" id="auth-login-error" role="alert" hidden></p>
         </div>
 
         <div class="auth-state" id="auth-state-denied" role="alert" hidden>
           <p class="eyebrow" data-i18n="authAccessDeniedEyebrow">ДОСТУП ОГРАНИЧЕН</p>
           <h1 data-i18n="authAccessDeniedTitle">Нет доступа к панели</h1>
-          <p class="auth-description" data-i18n="authAccessDeniedMessage">Этот Google-аккаунт не зарегистрирован как активный администратор.</p>
-          <button class="quiet-button" id="auth-denied-sign-out" type="button" data-i18n="authSignOut">Выйти</button>
+          <p class="auth-description" data-i18n="authAccessDeniedMessage">У этой учётной записи нет активного административного доступа.</p>
+          <button class="quiet-button" id="auth-denied-back" type="button" data-i18n="authBackToLogin">Вернуться ко входу</button>
         </div>
 
         <div class="auth-state" id="auth-state-error" role="alert" hidden>
@@ -567,14 +579,14 @@
 
           <section class="view" id="view-team-access" data-view="team-access" aria-labelledby="heading-team-access" hidden>
             <div class="page-heading">
-              <div><p class="eyebrow" data-i18n="yourPeople">ВАША КОМАНДА</p><h1 id="heading-team-access" data-i18n="teamAccess">Команда и доступ</h1><p class="page-description" data-i18n="teamDescription">Администраторы, роли и доступ через Google.</p></div>
+              <div><p class="eyebrow" data-i18n="yourPeople">ВАША КОМАНДА</p><h1 id="heading-team-access" data-i18n="teamAccess">Команда и доступ</h1><p class="page-description" data-i18n="teamDescription">Администраторы, роли и доступ.</p></div>
               <span class="section-tag" data-i18n="requiresSupabase">ТРЕБУЕТСЯ SUPABASE</span>
             </div>
             <p class="data-connection-note" role="note"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="teamAuthNotice">Вход, приглашения и управление доступом не работают до настройки Supabase Auth и серверных политик.</span></p>
             <div class="team-grid">
               <article class="panel invite-panel">
                 <p class="eyebrow" data-i18n="growYourTeam">УПРАВЛЕНИЕ ДОСТУПОМ</p><h2 data-i18n="inviteAdministrator">Пригласить администратора</h2>
-                <p data-i18n="inviteDescription">Приглашённые администраторы будут входить через собственные Google-аккаунты.</p>
+                <p data-i18n="inviteDescription">После выдачи доступа администраторы смогут войти по электронной почте и паролю.</p>
                 <form id="team-invite-form">
                   <label for="invite-email" data-i18n="inviteEmail">Электронная почта</label>
                   <div class="invite-controls">
@@ -599,11 +611,10 @@
                 <div class="role-row"><strong data-i18n="ownerRole">Владелец</strong><span data-i18n="ownerPermissions">Полный доступ, приглашения, роли и настройки.</span></div>
                 <div class="role-row"><strong data-i18n="administratorRole">Администратор</strong><span data-i18n="adminPermissions">Работа с меню, заказами, покупателями, акциями и контентом.</span></div>
               </article>
-              <article class="panel google-login-panel">
-                <p class="eyebrow" data-i18n="plannedWithSupabase">GOOGLE LOGIN</p><h2 data-i18n="googleSignIn">Вход через Google</h2>
-                <p data-i18n="googleLoginHelp">Пользователь сможет войти только после настройки Supabase Auth и проверки приглашённого email.</p>
-                <button class="quiet-button" type="button" disabled aria-describedby="google-login-note" data-i18n="googleLoginUnavailable">Вход пока не настроен</button>
-                <p class="field-note" id="google-login-note" data-i18n="securityNote">Эта страница не защищена авторизацией.</p>
+              <article class="panel roles-panel">
+                <p class="eyebrow" data-i18n="plannedWithSupabase">ДОСТУП В АДМИН-ПАНЕЛЬ</p><h2 data-i18n="emailPasswordAuth">Вход по почте и паролю</h2>
+                <p data-i18n="emailPasswordAuthHelp">Вход выполняется через Supabase Auth. Административные права предоставляются отдельно и проверяются серверными политиками.</p>
+                <p class="field-note" data-i18n="securityNote">Вход сам по себе не предоставляет административные права.</p>
               </article>
             </div>
             <p class="security-note"><span aria-hidden="true">i</span> <span data-i18n="securityNote">Предпросмотр не предоставляет и не отзывает доступ. Для отзыва потребуется защищённая операция с Supabase.</span></p>
