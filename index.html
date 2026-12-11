@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div class="demo-notice" role="note" data-i18n="demoNotice">DEMO WEBSITE — This is a test project. Orders are not accepted.</div>
+    <div class="demo-notice" role="note" data-i18n="demoNotice">DEMO WEBSITE — Test order submission only; no payment is processed.</div>
     <header class="site-header" id="top">
       <a class="brand" href="#top" aria-label="AMBER COFFEE home" data-i18n-aria="brandHome">
         <span class="brand-mark">A</span>
@@ -254,8 +254,8 @@
               <span class="field-error" data-i18n="phoneError">Please enter your phone number.</span>
             </label>
             <label>
-              <span><span data-i18n="email">Email</span> <small data-i18n="optional">(optional)</small></span>
-              <input type="email" name="email" autocomplete="email">
+              <span data-i18n="email">Email</span>
+              <input type="email" name="email" autocomplete="email" required>
               <span class="field-error" data-i18n="emailError">Please enter a valid email.</span>
             </label>
             <fieldset>
@@ -269,6 +269,7 @@
               </label>
             </fieldset>
             <button class="place-order-button" type="submit" data-i18n="placeOrder">Place Order</button>
+            <p class="checkout-status" role="alert" aria-live="polite" hidden></p>
           </form>
         </section>
         <aside class="order-summary" aria-label="Order summary" data-i18n-aria="orderSummary">

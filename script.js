@@ -17,7 +17,7 @@ const translations = {
     cartLabel: "Cart",
     headerCta: "Find a table",
     languageSwitcher: "Language",
-    demoNotice: "DEMO WEBSITE — This is a test project. Orders are not accepted.",
+    demoNotice: "DEMO WEBSITE — Test order submission only; no payment is processed.",
     heroEyebrow: "Specialty coffee · Copenhagen inspired",
     heroTitleFirst: "Coffee for slow",
     heroTitleLast: "mornings.",
@@ -108,6 +108,11 @@ const translations = {
     email: "Email",
     optional: "(optional)",
     emailError: "Please enter a valid email.",
+    checkoutSending: "Submitting your order…",
+    checkoutUnavailable: "We couldn't submit your order. Please try again.",
+    checkoutRateLimited: "Too many attempts. Please wait a few minutes and try again.",
+    checkoutRejected: "Please check your details and cart, then try again.",
+    checkoutRewardUnsupported: "Remove the local reward from your cart before placing this order.",
     pickup: "Pickup",
     pickupAtCafe: "Pickup at AMBER COFFEE",
     pickupTime: "Kosino Park Shopping Center · 1A Svyatoozerskaya Street, Moscow, Russia, 111675 · Ready in 15–20 min",
@@ -139,7 +144,7 @@ const translations = {
     cartLabel: "Корзина",
     headerCta: "Найти столик",
     languageSwitcher: "Выбор языка",
-    demoNotice: "ДЕМОНСТРАЦИОННАЯ ВЕРСИЯ САЙТА — это тестовый проект. Заказы не принимаются.",
+    demoNotice: "ДЕМО-ВЕРСИЯ — отправка тестового заказа; оплата не производится.",
     heroEyebrow: "Спешелти-кофе · вдохновлено Копенгагеном",
     heroTitleFirst: "Кофе для неспешного",
     heroTitleLast: "утра.",
@@ -231,6 +236,11 @@ const translations = {
     email: "Электронная почта",
     optional: "(необязательно)",
     emailError: "Укажите корректный адрес электронной почты.",
+    checkoutSending: "Отправляем заказ…",
+    checkoutUnavailable: "Не удалось отправить заказ. Попробуйте ещё раз.",
+    checkoutRateLimited: "Слишком много попыток. Подождите несколько минут и попробуйте снова.",
+    checkoutRejected: "Проверьте данные и состав корзины, затем попробуйте ещё раз.",
+    checkoutRewardUnsupported: "Удалите локальную награду из корзины перед оформлением заказа.",
     pickup: "Самовывоз",
     pickupAtCafe: "Самовывоз из AMBER COFFEE",
     pickupTime: "ТЦ «Косино Парк», Россия, Москва, улица Святоозёрская, 1А, 111675 · Будет готово через 15–20 минут",
@@ -735,8 +745,24 @@ const orderItems = document.querySelector(".order-items");
 const orderTotal = document.querySelector(".order-total strong");
 const confirmation = document.querySelector(".order-confirmation");
 const checkoutLayout = document.querySelector(".checkout-layout");
+const checkoutStatus = document.querySelector(".checkout-status");
+const placeOrderButton = checkoutForm.querySelector(".place-order-button");
+const CHECKOUT_ENDPOINT = "https://zubsmsuqrpjajfoknigv.supabase.co/functions/v1/guest-checkout";
 let latestOrderNumber = "";
 let latestPointsEarned = 0;
+let isSubmittingOrder = false;
+
+function showCheckoutStatus(messageKey) {
+  checkoutStatus.dataset.i18n = messageKey;
+  checkoutStatus.textContent = t(messageKey);
+  checkoutStatus.hidden = false;
+}
+
+function clearCheckoutStatus() {
+  checkoutStatus.hidden = true;
+  checkoutStatus.textContent = "";
+  checkoutStatus.removeAttribute("data-i18n");
+}
 
 function renderOrderSummary() {
   const items = Object.values(cart);
@@ -774,6 +800,7 @@ function openCheckout() {
   const items = Object.values(cart);
   if (!items.length) return;
 
+  clearCheckoutStatus();
   renderOrderSummary();
 
   checkoutLayout.hidden = false;
@@ -795,20 +822,14 @@ function closeCheckout() {
   cartToggle.focus();
 }
 
-function createOrderNumber() {
-  const datePart = new Date().toISOString().slice(2, 10).replaceAll("-", "");
-  const randomPart = Math.random().toString(36).slice(2, 6);
-  return `AMBER-${datePart}-${randomPart.toUpperCase()}`;
-}
-
 checkoutClose.addEventListener("click", closeCheckout);
 checkoutBackdrop.addEventListener("click", closeCheckout);
 document.querySelector(".confirmation-close").addEventListener("click", closeCheckout);
 
-checkoutForm.addEventListener("submit", (event) => {
+checkoutForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  if (!Object.keys(cart).length) return;
+  if (!Object.keys(cart).length || isSubmittingOrder) return;
 
   let isValid = true;
   const fullName = checkoutForm.elements.fullName;
@@ -823,7 +844,7 @@ checkoutForm.addEventListener("submit", (event) => {
   });
 
   const emailLabel = email.closest("label");
-  const emailInvalid = email.value.trim() && !email.validity.valid;
+  const emailInvalid = !email.value.trim() || !email.validity.valid;
   emailLabel.classList.toggle("invalid", Boolean(emailInvalid));
   if (emailInvalid) isValid = false;
 
@@ -832,39 +853,96 @@ checkoutForm.addEventListener("submit", (event) => {
     return;
   }
 
-  const orderNumber = createOrderNumber();
-  const orderTotalBeforeClear = Object.values(cart).reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
-  const earnedPoints = Math.floor(orderTotalBeforeClear * 10);
-
-  if (!creditedOrders.includes(orderNumber)) {
-    rewardsBalance += earnedPoints;
-    creditedOrders.push(orderNumber);
-    saveRewards();
-    renderRewards();
+  if (Object.values(cart).some((item) => item.isReward || item.id === "flat-white-free-reward")) {
+    showCheckoutStatus("checkoutRewardUnsupported");
+    return;
   }
 
-  if (pendingFlatWhiteReward) {
-    pendingFlatWhiteReward = false;
-    rewardsMessageKey = "rewardUsed";
-    saveRewards();
-    renderRewards();
+  isSubmittingOrder = true;
+  placeOrderButton.disabled = true;
+  showCheckoutStatus("checkoutSending");
+
+  try {
+    let response;
+    try {
+      response = await fetch(CHECKOUT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: fullName.value.trim(),
+          email: email.value.trim(),
+          phone: phone.value.trim() || null,
+          items: Object.values(cart).map((item) => ({
+            product_slug: item.id,
+            quantity: item.quantity
+          })),
+          promotion_code: null
+        })
+      });
+    } catch (error) {
+      console.error("Guest checkout request failed.", error);
+      showCheckoutStatus("checkoutUnavailable");
+      return;
+    }
+
+    let result;
+    try {
+      result = await response.json();
+    } catch (error) {
+      console.error("Guest checkout returned invalid JSON.", error);
+      showCheckoutStatus("checkoutUnavailable");
+      return;
+    }
+
+    if (!response.ok) {
+      showCheckoutStatus(response.status === 429
+        ? "checkoutRateLimited"
+        : [400, 415, 422].includes(response.status)
+          ? "checkoutRejected"
+          : "checkoutUnavailable");
+      return;
+    }
+
+    const order = result && typeof result === "object" && !Array.isArray(result)
+      ? result.order
+      : null;
+    if (
+      !order
+      || typeof order !== "object"
+      || typeof order.order_number !== "string"
+      || !Number.isSafeInteger(order.total_cents)
+      || order.total_cents < 0
+    ) {
+      console.error("Guest checkout returned an unexpected order response.");
+      showCheckoutStatus("checkoutUnavailable");
+      return;
+    }
+
+    const earnedPoints = Math.floor(order.total_cents / 10);
+    if (!creditedOrders.includes(order.order_number)) {
+      rewardsBalance += earnedPoints;
+      creditedOrders.push(order.order_number);
+      saveRewards();
+      renderRewards();
+    }
+
+    latestOrderNumber = order.order_number;
+    latestPointsEarned = earnedPoints;
+    renderOrderConfirmation();
+    clearCheckoutStatus();
+    checkoutLayout.hidden = true;
+    confirmation.hidden = false;
+
+    cart = {};
+    saveCart();
+    renderCart();
+    checkoutForm.reset();
+    checkoutForm.querySelectorAll(".invalid").forEach((label) => label.classList.remove("invalid"));
+    document.querySelector(".confirmation-close").focus();
+  } finally {
+    isSubmittingOrder = false;
+    placeOrderButton.disabled = false;
   }
-
-  latestOrderNumber = orderNumber;
-  latestPointsEarned = earnedPoints;
-  renderOrderConfirmation();
-  checkoutLayout.hidden = true;
-  confirmation.hidden = false;
-
-  cart = {};
-  saveCart();
-  renderCart();
-  checkoutForm.reset();
-  checkoutForm.querySelectorAll(".invalid").forEach((label) => label.classList.remove("invalid"));
-  document.querySelector(".confirmation-close").focus();
 });
 
 checkoutForm.querySelectorAll("input").forEach((input) => {

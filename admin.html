@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta id="page-description" name="description" content="Предпросмотр панели управления AMBER COFFEE.">
+    <title>Предпросмотр панели | AMBER COFFEE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="sidebar" id="admin-sidebar" aria-label="Боковая панель администратора" data-i18n-aria="sidebarLabel">
+        <a class="brand" href="index.html" aria-label="Публичный сайт AMBER COFFEE" data-i18n-aria="brandLabel">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>AMBER <span class="brand-light">COFFEE</span></span>
+        </a>
+
+        <div class="sidebar-label" data-i18n="workspace">РАБОЧАЯ ОБЛАСТЬ</div>
+        <nav class="side-nav" aria-label="Разделы панели" data-i18n-aria="adminSectionsLabel">
+          <button class="nav-link is-active" type="button" data-section="dashboard" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">⌂</span><span data-i18n="dashboard">Главная панель</span>
+          </button>
+          <button class="nav-link" type="button" data-section="menu">
+            <span class="nav-icon" aria-hidden="true">▤</span><span data-i18n="menu">Меню</span>
+          </button>
+          <button class="nav-link" type="button" data-section="orders">
+            <span class="nav-icon" aria-hidden="true">↗</span><span data-i18n="orders">Заказы</span>
+          </button>
+          <button class="nav-link" type="button" data-section="customers">
+            <span class="nav-icon" aria-hidden="true">♧</span><span data-i18n="customers">Клиенты</span>
+          </button>
+          <button class="nav-link" type="button" data-section="promotions">
+            <span class="nav-icon" aria-hidden="true">✳</span><span data-i18n="promotions">Акции</span>
+          </button>
+          <button class="nav-link" type="button" data-section="website-content">
+            <span class="nav-icon" aria-hidden="true">▧</span><span data-i18n="websiteContent">Контент сайта</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-label sidebar-label-lower" data-i18n="preferences">НАСТРОЙКИ</div>
+        <nav class="side-nav" aria-label="Настройки" data-i18n-aria="preferencesLabel">
+          <button class="nav-link" type="button" data-section="settings">
+            <span class="nav-icon" aria-hidden="true">⚙</span><span data-i18n="settings">Настройки</span>
+          </button>
+          <button class="nav-link" type="button" data-section="team-access">
+            <span class="nav-icon" aria-hidden="true">♙</span><span data-i18n="teamAccess">Команда и доступ</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a class="back-link" href="index.html"><span aria-hidden="true">←</span><span data-i18n="backToWebsite">На сайт</span></a>
+          <p>AMBER COFFEE<br><span data-i18n="brandTagline">С заботой о каждом дне.</span></p>
+        </div>
+      </aside>
+
+      <button class="sidebar-scrim" type="button" aria-label="Закрыть меню" data-i18n-aria="closeNavigation" tabindex="-1"></button>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button class="menu-toggle" type="button" aria-label="Открыть меню" data-i18n-aria="openNavigation" aria-expanded="false" aria-controls="admin-sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="topbar-note"><span class="status-dot" aria-hidden="true"></span><span data-i18n="adminPreview">Предпросмотр</span></div>
+          <div class="language-switch" role="group" aria-label="Язык интерфейса" data-i18n-aria="languageLabel">
+            <button type="button" data-language="ru" aria-label="Русский" data-i18n-aria="russian" aria-pressed="true">RU</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" data-language="en" aria-label="Английский" data-i18n-aria="english" aria-pressed="false">EN</button>
+          </div>
+          <a class="topbar-public-link" href="index.html"><span data-i18n="viewWebsite">Сайт</span> <span aria-hidden="true">↗</span></a>
+          <div class="profile-chip" aria-label="Предпросмотр профиля владельца" data-i18n-aria="ownerProfile">
+            <span class="profile-avatar" aria-hidden="true">A</span>
+            <span class="profile-name" data-i18n="owner">Владелец</span>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <div class="preview-notice" role="note">
+            <span class="notice-mark" aria-hidden="true">i</span>
+            <p><strong data-i18n="previewOnly">Только предпросмотр.</strong> <span data-i18n="previewNotice">Панель пока не защищена. Вход, приглашения и управление доступом будут добавлены при подключении Supabase.</span></p>
+          </div>
+
+          <section class="view is-visible" id="view-dashboard" data-view="dashboard" aria-labelledby="heading-dashboard">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow" data-i18n="dashboardEyebrow">ВАША КОФЕЙНЯ СЕГОДНЯ</p>
+                <h1 id="heading-dashboard"><span id="dashboard-greeting">Доброе утро!</span> <span class="heading-icon" aria-hidden="true">☀</span></h1>
+                <p class="page-description" data-i18n="dashboardDescription">Коротко о том, что сегодня происходит в AMBER.</p>
+              </div>
+              <span class="date-pill"><span aria-hidden="true">◷</span> <span id="dashboard-current-date"></span></span>
+            </div>
+
+            <p class="data-connection-note" role="note"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="dashboardDataNotice">Supabase не подключён: заказы, клиенты и акции пока недоступны. Показаны пустые состояния, без демонстрационных показателей.</span></p>
+            <div class="stats-grid dashboard-metrics">
+              <article class="stat-card">
+                <div class="stat-top"><span data-i18n="totalOrders">Всего заказов</span><span class="stat-icon" aria-hidden="true">↗</span></div>
+                <p class="stat-value" id="dashboard-orders-count">—</p><p class="stat-foot" data-i18n="requiresSupabase">Требуется подключение Supabase</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span data-i18n="customers">Клиенты</span><span class="stat-icon" aria-hidden="true">♧</span></div>
+                <p class="stat-value" id="dashboard-customers-count">—</p><p class="stat-foot" data-i18n="requiresSupabase">Требуется подключение Supabase</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span data-i18n="menuProducts">Товары меню</span><span class="stat-icon" aria-hidden="true">▤</span></div>
+                <p class="stat-value" id="dashboard-products-count">3</p><p class="stat-foot" data-i18n="menuPreviewCount">Позиции из текущего меню сайта</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span data-i18n="activePromotions">Активные акции</span><span class="stat-icon" aria-hidden="true">✳</span></div>
+                <p class="stat-value" id="dashboard-promotions-count">—</p><p class="stat-foot" data-i18n="requiresSupabase">Требуется подключение Supabase</p>
+              </article>
+            </div>
+
+            <div class="dashboard-data-grid">
+              <article class="panel dashboard-data-panel">
+                <div class="panel-heading"><div><p class="eyebrow" data-i18n="freshFromCounter">СВЕЖЕЕ У КАССЫ</p><h2 data-i18n="recentOrders">Последние заказы</h2></div><button class="text-button" type="button" data-go-to="orders" data-i18n="viewAll">Все заказы</button></div>
+                <div class="dashboard-empty"><span aria-hidden="true">◷</span><p data-i18n="noRecentOrders">Нет данных о заказах. Подключите Supabase, чтобы увидеть реальные записи.</p></div>
+              </article>
+              <article class="panel dashboard-data-panel">
+                <div class="panel-heading"><div><p class="eyebrow" data-i18n="popularProduct">ПОПУЛЯРНЫЕ ТОВАРЫ</p><h2 data-i18n="popularProducts">Популярные товары</h2></div></div>
+                <div class="dashboard-empty"><span aria-hidden="true">✳</span><p data-i18n="noPopularProducts">Популярность можно определить после появления реальных заказов.</p></div>
+              </article>
+              <article class="panel dashboard-data-panel">
+                <div class="panel-heading"><div><p class="eyebrow" data-i18n="somethingExtra">АКЦИИ</p><h2 data-i18n="activePromotions">Активные акции</h2></div><button class="text-button" type="button" data-go-to="promotions" data-i18n="viewPromotions">К акциям</button></div>
+                <div class="dashboard-empty"><span aria-hidden="true">◇</span><p data-i18n="noActivePromotions">Активные акции не загружены.</p></div>
+              </article>
+              <article class="panel dashboard-data-panel">
+                <div class="panel-heading"><div><p class="eyebrow" data-i18n="notifications">УВЕДОМЛЕНИЯ</p><h2 data-i18n="systemStatus">Состояние системы</h2></div></div>
+                <div class="system-notification"><span class="status-dot" aria-hidden="true"></span><p data-i18n="supabaseNotConnected">Нет подключения к Supabase. Данные не загружаются и не сохраняются.</p></div>
+              </article>
+            </div>
+            <div class="dashboard-grid">
+              <article class="panel welcome-panel">
+                <div class="panel-heading">
+                  <div><p class="eyebrow" data-i18n="noteForToday">МЫСЛЬ НА СЕГОДНЯ</p><h2 data-i18n="slowerMoment">Найдите время для спокойной паузы.</h2></div>
+                  <span class="welcome-sun" aria-hidden="true">✳</span>
+                </div>
+                <p data-i18n="welcomeCopy">Хороший кофе, тёплая компания и время насладиться и тем, и другим. Ради этого мы здесь.</p>
+                <a class="text-link" href="index.html"><span data-i18n="visitPublicWebsite">Открыть публичный сайт</span> <span aria-hidden="true">↗</span></a>
+              </article>
+              <article class="panel quick-panel">
+                <p class="eyebrow" data-i18n="workspace">РАБОЧАЯ ОБЛАСТЬ</p>
+                <h2 data-i18n="makeYourselfAtHome">Добро пожаловать.</h2>
+                <p data-i18n="workspaceCopy">Здесь появятся инструменты управления. Пока можно посмотреть, что будет в каждом разделе.</p>
+                <button class="quiet-button" type="button" data-go-to="menu"><span data-i18n="exploreMenu">Перейти к разделу меню</span> <span aria-hidden="true">→</span></button>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-menu" data-view="menu" aria-labelledby="heading-menu" hidden>
+            <div class="page-heading">
+              <div><p class="eyebrow" data-i18n="theGoodThings">ВСЁ САМОЕ ВКУСНОЕ</p><h1 id="heading-menu" data-i18n="menu">Меню</h1><p class="page-description" data-i18n="menuDescription">Просматривайте и редактируйте позиции меню.</p></div>
+              <span class="section-tag" data-i18n="menuPreviewTag">ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР</span>
+            </div>
+
+            <div class="panel menu-toolbar">
+              <label class="menu-field" for="menu-search">
+                <span data-i18n="menuSearch">Поиск по названию</span>
+                <input id="menu-search" type="search" autocomplete="off" data-i18n-placeholder="menuSearchPlaceholder" placeholder="Например, Amber Latte">
+              </label>
+              <label class="menu-field" for="menu-category">
+                <span data-i18n="menuCategory">Категория</span>
+                <select id="menu-category">
+                  <option value="all" data-i18n="allCategories">Все категории</option>
+                  <option value="coffee" data-i18n="categoryCoffee">Кофе</option>
+                  <option value="cold-brew" data-i18n="categoryColdBrew">Колд брю</option>
+                </select>
+              </label>
+              <button class="primary-button" id="add-product" type="button">
+                <span aria-hidden="true">+</span><span data-i18n="addProduct">Добавить товар</span>
+              </button>
+            </div>
+
+            <p class="menu-demo-notice" role="note">
+              <span class="notice-mark" aria-hidden="true">i</span>
+              <span data-i18n="menuDemoNotice">Изменения доступны только в этом просмотре. Они не сохраняются и не меняют публичный сайт; после обновления исходное меню восстановится.</span>
+            </p>
+            <p class="menu-feedback" id="menu-feedback" role="status" aria-live="polite" hidden></p>
+            <p class="menu-results" id="menu-results" aria-live="polite"></p>
+            <div class="menu-product-grid" id="menu-product-list" aria-label="Товары меню" data-i18n-aria="menuProductList"></div>
+            <article class="panel menu-empty-state" id="menu-empty-state" hidden>
+              <span class="empty-illustration" aria-hidden="true">⌕</span>
+              <h2 data-i18n="noProductsFound">Ничего не найдено</h2>
+              <p data-i18n="adjustMenuFilters">Измените запрос или выберите другую категорию.</p>
+              <button class="quiet-button" id="clear-menu-filters" type="button" data-i18n="clearFilters">Сбросить фильтры</button>
+            </article>
+
+            <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+              <form class="product-form" id="product-form">
+                <div class="product-dialog-heading">
+                  <div>
+                    <p class="eyebrow" data-i18n="menuManagement">УПРАВЛЕНИЕ МЕНЮ</p>
+                    <h2 id="product-dialog-title">Добавить товар</h2>
+                  </div>
+                  <button class="dialog-close" type="button" id="close-product-dialog" aria-label="Закрыть" data-i18n-aria="closeDialog">×</button>
+                </div>
+                <div class="product-form-grid">
+                  <label class="menu-field product-form-wide" for="product-name">
+                    <span data-i18n="productName">Название</span>
+                    <input id="product-name" name="name" type="text" maxlength="80" required>
+                  </label>
+                  <label class="menu-field" for="product-description-ru">
+                    <span data-i18n="productDescriptionRu">Описание на русском</span>
+                    <textarea id="product-description-ru" name="descriptionRu" rows="3" maxlength="240"></textarea>
+                  </label>
+                  <label class="menu-field" for="product-description-en">
+                    <span data-i18n="productDescriptionEn">Описание на английском</span>
+                    <textarea id="product-description-en" name="descriptionEn" rows="3" maxlength="240"></textarea>
+                  </label>
+                  <label class="menu-field" for="product-price">
+                    <span data-i18n="productPrice">Цена, USD</span>
+                    <input id="product-price" name="price" type="number" min="0.01" max="9999.99" step="0.01" inputmode="decimal" required>
+                  </label>
+                  <label class="menu-field" for="product-form-category">
+                    <span data-i18n="menuCategory">Категория</span>
+                    <select id="product-form-category" name="category" required>
+                      <option value="coffee" data-i18n="categoryCoffee">Кофе</option>
+                      <option value="cold-brew" data-i18n="categoryColdBrew">Колд брю</option>
+                    </select>
+                  </label>
+                  <label class="menu-field product-form-wide" for="product-image">
+                    <span data-i18n="productPhotoUrl">Ссылка на фотографию</span>
+                    <input id="product-image" name="image" type="url" inputmode="url" maxlength="2048" required>
+                    <small data-i18n="productPhotoHelp">Укажите прямую ссылку на изображение (HTTP или HTTPS).</small>
+                  </label>
+                  <label class="availability-field product-form-wide" for="product-available">
+                    <input id="product-available" name="available" type="checkbox">
+                    <span><strong data-i18n="productAvailable">Доступен</strong><small data-i18n="productAvailabilityHelp">Отметьте, если товар можно заказать.</small></span>
+                  </label>
+                </div>
+                <p class="product-form-error" id="product-form-error" role="alert" hidden></p>
+                <div class="product-form-actions">
+                  <button class="quiet-button" id="cancel-product-dialog" type="button" data-i18n="cancel">Отмена</button>
+                  <button class="primary-button" id="apply-product" type="submit">Добавить в предпросмотр</button>
+                </div>
+              </form>
+            </dialog>
+          </section>
+
+          <section class="view" id="view-orders" data-view="orders" aria-labelledby="heading-orders" hidden>
+            <div class="page-heading">
+              <div><p class="eyebrow" data-i18n="freshFromCounter">СВЕЖЕЕ У КАССЫ</p><h1 id="heading-orders" data-i18n="orders">Заказы</h1><p class="page-description" data-i18n="ordersDescription">Просматривайте заказы и их историю.</p></div>
+              <span class="section-tag" data-i18n="requiresSupabase">ТРЕБУЕТСЯ SUPABASE</span>
+            </div>
+            <p class="data-connection-note" role="note"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="ordersDataNotice">Список пуст: реальные заказы появятся после подключения базы. Демонстрационные заказы не создаются.</span></p>
+            <div class="panel filter-toolbar">
+              <label class="menu-field filter-search" for="orders-search"><span data-i18n="searchOrders">Поиск по номеру или покупателю</span><input id="orders-search" type="search" data-i18n-placeholder="searchOrdersPlaceholder" placeholder="Номер заказа, имя или email"></label>
+              <label class="menu-field" for="orders-status-filter"><span data-i18n="filterByStatus">Статус</span>
+                <select id="orders-status-filter">
+                  <option value="all" data-i18n="allStatuses">Все статусы</option>
+                  <option value="new" data-i18n="statusNew">Новый</option>
+                  <option value="confirmed" data-i18n="statusConfirmed">Подтверждён</option>
+                  <option value="preparing" data-i18n="statusPreparing">Готовится</option>
+                  <option value="ready" data-i18n="statusReady">Готов</option>
+                  <option value="completed" data-i18n="statusCompleted">Завершён</option>
+                  <option value="cancelled" data-i18n="statusCancelled">Отменён</option>
+                </select>
+              </label>
+              <label class="menu-field" for="orders-date-from"><span data-i18n="dateFrom">С даты</span><input id="orders-date-from" type="date"></label>
+              <label class="menu-field" for="orders-date-to"><span data-i18n="dateTo">По дату</span><input id="orders-date-to" type="date"></label>
+              <button class="quiet-button filter-reset" id="orders-clear-filters" type="button" data-i18n="clearFilters">Сбросить фильтры</button>
+            </div>
+            <div class="panel table-panel">
+              <div class="table-scroll">
+                <table class="admin-table">
+                  <thead><tr><th data-i18n="orderNumber">Заказ</th><th data-i18n="customer">Покупатель</th><th data-i18n="createdAt">Дата</th><th data-i18n="filterByStatus">Статус</th><th data-i18n="orderTotal">Сумма, USD</th><th><span class="visually-hidden" data-i18n="actions">Действия</span></th></tr></thead>
+                  <tbody id="orders-table-body"></tbody>
+                </table>
+              </div>
+              <div class="table-empty-state" id="orders-empty-state">
+                <span class="empty-illustration" aria-hidden="true">◷</span>
+                <h2 id="orders-empty-heading" data-i18n="noOrders">Заказов пока нет</h2>
+                <p id="orders-empty-copy" data-i18n="noOrdersHelp">Нет подключённых данных заказов. Фильтры готовы к работе после подключения Supabase.</p>
+              </div>
+            </div>
+            <dialog class="admin-dialog" id="order-details-dialog" aria-labelledby="order-details-heading">
+              <div class="admin-dialog-content">
+                <div class="dialog-heading"><div><p class="eyebrow" data-i18n="orderDetails">ДЕТАЛИ ЗАКАЗА</p><h2 id="order-details-heading"></h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть" data-i18n-aria="closeDialog">×</button></div>
+                <div class="detail-grid">
+                  <div><span data-i18n="customer">Покупатель</span><strong id="order-detail-customer"></strong></div>
+                  <div><span data-i18n="emailAddress">Email</span><strong id="order-detail-email"></strong></div>
+                  <div><span data-i18n="phone">Телефон</span><strong id="order-detail-phone"></strong></div>
+                  <div><span data-i18n="orderTotal">Сумма, USD</span><strong id="order-detail-total"></strong></div>
+                </div>
+                <h3 data-i18n="orderItems">Состав заказа</h3>
+                <div id="order-detail-items" class="detail-empty" data-i18n="noOrderItems">Позиции заказа появятся вместе с данными.</div>
+                <label class="menu-field" for="order-detail-status"><span data-i18n="changeStatus">Изменить статус</span>
+                  <select id="order-detail-status" disabled>
+                    <option value="new" data-i18n="statusNew">Новый</option><option value="confirmed" data-i18n="statusConfirmed">Подтверждён</option><option value="preparing" data-i18n="statusPreparing">Готовится</option><option value="ready" data-i18n="statusReady">Готов</option><option value="completed" data-i18n="statusCompleted">Завершён</option><option value="cancelled" data-i18n="statusCancelled">Отменён</option>
+                  </select>
+                </label>
+                <button class="primary-button" type="button" disabled data-i18n="statusUpdateNeedsBackend">Обновление статуса требует подключения</button>
+                <h3 data-i18n="statusHistory">История статусов</h3>
+                <p class="detail-empty" data-i18n="noStatusHistory">История появится после подключения данных заказов.</p>
+              </div>
+            </dialog>
+          </section>
+
+          <section class="view" id="view-customers" data-view="customers" aria-labelledby="heading-customers" hidden>
+            <div class="page-heading">
+              <div><p class="eyebrow" data-i18n="peopleBehindRituals">ЛЮДИ, КОТОРЫЕ ВЫБИРАЮТ AMBER</p><h1 id="heading-customers" data-i18n="customers">Покупатели</h1><p class="page-description" data-i18n="customersDescription">Профили и история заказов из общей базы.</p></div>
+              <span class="section-tag" data-i18n="requiresSupabase">ТРЕБУЕТСЯ SUPABASE</span>
+            </div>
+            <p class="data-connection-note" role="note"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="customersDataNotice">Здесь будут только реальные покупатели, оформившие заказ. Сейчас база не подключена.</span></p>
+            <div class="panel filter-toolbar customer-filter-toolbar">
+              <label class="menu-field filter-search" for="customers-search"><span data-i18n="searchCustomers">Поиск по имени или email</span><input id="customers-search" type="search" data-i18n-placeholder="searchCustomersPlaceholder" placeholder="Имя или email покупателя"></label>
+              <span class="customer-count" id="customers-count" data-i18n="noCustomerRecords">Нет записей</span>
+            </div>
+            <div class="panel table-panel">
+              <div class="table-scroll">
+                <table class="admin-table">
+                  <thead><tr><th data-i18n="customer">Покупатель</th><th data-i18n="emailAddress">Email</th><th data-i18n="orderCount">Заказы</th><th data-i18n="customerTotal">Всего, USD</th><th><span class="visually-hidden" data-i18n="actions">Действия</span></th></tr></thead>
+                  <tbody id="customers-table-body"></tbody>
+                </table>
+              </div>
+              <div class="table-empty-state" id="customers-empty-state">
+                <span class="empty-illustration" aria-hidden="true">♧</span>
+                <h2 id="customers-empty-heading" data-i18n="noCustomerRecords">Покупателей пока нет</h2>
+                <p id="customers-empty-copy" data-i18n="noCustomerRecordsHelp">Список, профили и история заказов появятся после подключения Supabase.</p>
+              </div>
+            </div>
+            <dialog class="admin-dialog" id="customer-profile-dialog" aria-labelledby="customer-profile-heading">
+              <div class="admin-dialog-content">
+                <div class="dialog-heading"><div><p class="eyebrow" data-i18n="customerProfile">ПРОФИЛЬ ПОКУПАТЕЛЯ</p><h2 id="customer-profile-heading"></h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть" data-i18n-aria="closeDialog">×</button></div>
+                <div class="detail-grid">
+                  <div><span data-i18n="emailAddress">Email</span><strong id="customer-detail-email"></strong></div>
+                  <div><span data-i18n="phone">Телефон</span><strong id="customer-detail-phone"></strong></div>
+                  <div><span data-i18n="orderCount">Количество заказов</span><strong id="customer-detail-orders"></strong></div>
+                  <div><span data-i18n="customerTotal">Общая сумма</span><strong id="customer-detail-total"></strong></div>
+                </div>
+                <h3 data-i18n="customerOrderHistory">История заказов</h3>
+                <div class="detail-empty" data-i18n="noCustomerOrders">История заказов появится после подключения данных.</div>
+              </div>
+            </dialog>
+          </section>
+
+          <section class="view" id="view-promotions" data-view="promotions" aria-labelledby="heading-promotions" hidden>
+            <div class="page-heading">
+              <div><p class="eyebrow" data-i18n="somethingExtra">НЕБОЛЬШОЙ ПОВОД ПОРАДОВАТЬСЯ</p><h1 id="heading-promotions" data-i18n="promotions">Акции</h1><p class="page-description" data-i18n="promotionsDescription">Промокоды и отдельные сезонные предложения.</p></div>
+              <span class="section-tag" data-i18n="previewOnlyTag">ТОЛЬКО ПРЕДПРОСМОТР</span>
+            </div>
+            <p class="data-connection-note" role="note"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="promotionDraftNotice">Формы создают только временный предпросмотр в этой вкладке. Промокоды не активируются и не сохраняются без Supabase.</span></p>
+            <div class="tab-bar" role="tablist" aria-label="Тип акции" data-i18n-aria="promotionTabs">
+              <button class="section-tab is-active" type="button" role="tab" id="promotion-codes-tab" aria-selected="true" aria-controls="promotion-codes-panel" data-promotion-tab="codes" data-i18n="discountCodes">Промокоды</button>
+              <button class="section-tab" type="button" role="tab" id="seasonal-offers-tab" aria-selected="false" aria-controls="seasonal-offers-panel" data-promotion-tab="seasonal" data-i18n="seasonalOffers">Сезонные предложения</button>
+            </div>
+            <section class="promotion-pane" id="promotion-codes-panel" role="tabpanel" aria-labelledby="promotion-codes-tab">
+              <div class="panel section-toolbar">
+                <div><p class="eyebrow" data-i18n="discountCodes">ПРОМОКОДЫ</p><h2 data-i18n="codePromotions">Скидки по коду</h2></div>
+                <button class="primary-button" id="add-promotion" type="button"><span aria-hidden="true">+</span><span data-i18n="createPromotion">Создать промокод</span></button>
+              </div>
+              <div class="promotion-draft-grid" id="promotion-draft-list"></div>
+              <article class="panel table-empty-state" id="promotion-empty-state">
+                <span class="empty-illustration" aria-hidden="true">◇</span>
+                <h2 data-i18n="noPromotions">Промокодов пока нет</h2>
+                <p data-i18n="noPromotionsHelp">Создайте черновик для предпросмотра. Он не будет применяться к заказам и исчезнет после обновления.</p>
+              </article>
+            </section>
+            <section class="promotion-pane" id="seasonal-offers-panel" role="tabpanel" aria-labelledby="seasonal-offers-tab" hidden>
+              <div class="panel section-toolbar">
+                <div><p class="eyebrow" data-i18n="seasonalOffers">СЕЗОННЫЕ ПРЕДЛОЖЕНИЯ</p><h2 data-i18n="seasonalOfferHeading">Контентные предложения</h2></div>
+                <button class="primary-button" id="add-seasonal-offer" type="button"><span aria-hidden="true">+</span><span data-i18n="createSeasonalOffer">Создать предложение</span></button>
+              </div>
+              <p class="field-note schema-note" data-i18n="seasonalSchemaNote">В текущей SQL-схеме нет отдельной таблицы сезонных предложений. Черновики ниже существуют только в предпросмотре.</p>
+              <div class="seasonal-draft-grid" id="seasonal-draft-list"></div>
+              <article class="panel table-empty-state" id="seasonal-empty-state">
+                <span class="empty-illustration" aria-hidden="true">✳</span>
+                <h2 data-i18n="noSeasonalOffers">Сезонных предложений пока нет</h2>
+                <p data-i18n="noSeasonalOffersHelp">Добавьте временный черновик, чтобы проверить его внешний вид.</p>
+              </article>
+            </section>
+            <p class="section-feedback" id="promotion-feedback" role="status" aria-live="polite" hidden></p>
+
+            <dialog class="admin-dialog" id="promotion-dialog" aria-labelledby="promotion-dialog-title">
+              <form class="admin-dialog-content" id="promotion-form">
+                <div class="dialog-heading"><div><p class="eyebrow" data-i18n="discountCodes">ПРОМОКОДЫ</p><h2 id="promotion-dialog-title">Создать промокод</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть" data-i18n-aria="closeDialog">×</button></div>
+                <div class="form-grid">
+                  <label class="menu-field" for="promotion-code"><span data-i18n="promotionCode">Код</span><input id="promotion-code" name="code" type="text" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{1,39}" required autocapitalize="characters"></label>
+                  <label class="menu-field" for="promotion-type"><span data-i18n="discountType">Тип скидки</span><select id="promotion-type" name="type"><option value="percent" data-i18n="percentDiscount">Процентная</option><option value="fixed" data-i18n="fixedDiscount">Фиксированная, USD</option></select></label>
+                  <label class="menu-field" for="promotion-value"><span data-i18n="discountValue">Размер скидки</span><input id="promotion-value" name="value" type="number" min="0.01" step="0.01" required></label>
+                  <label class="menu-field" for="promotion-starts"><span data-i18n="startsAt">Начало действия</span><input id="promotion-starts" name="starts" type="datetime-local" required></label>
+                  <label class="menu-field" for="promotion-expires"><span data-i18n="expiresAt">Окончание действия</span><input id="promotion-expires" name="expires" type="datetime-local"></label>
+                  <label class="menu-field" for="promotion-limit"><span data-i18n="usageLimit">Лимит использований</span><input id="promotion-limit" name="limit" type="number" min="1" step="1" placeholder="∞" data-i18n-placeholder="unlimited"></label>
+                  <label class="availability-field form-grid-wide" for="promotion-active"><input id="promotion-active" name="active" type="checkbox" checked><span><strong data-i18n="promotionEnabled">Акция включена в черновике</strong><small data-i18n="previewToggleOnly">Переключатель меняет только этот предпросмотр.</small></span></label>
+                </div>
+                <p class="form-error" id="promotion-form-error" role="alert" hidden></p>
+                <div class="dialog-actions"><button class="quiet-button" type="button" data-close-dialog data-i18n="cancel">Отмена</button><button class="primary-button" id="promotion-submit" type="submit" data-i18n="previewDraft">Предпросмотр черновика</button></div>
+              </form>
+            </dialog>
+
+            <dialog class="admin-dialog" id="seasonal-dialog" aria-labelledby="seasonal-dialog-title">
+              <form class="admin-dialog-content" id="seasonal-form">
+                <div class="dialog-heading"><div><p class="eyebrow" data-i18n="seasonalOffers">СЕЗОННЫЕ ПРЕДЛОЖЕНИЯ</p><h2 id="seasonal-dialog-title">Создать предложение</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть" data-i18n-aria="closeDialog">×</button></div>
+                <div class="form-grid">
+                  <label class="menu-field form-grid-wide" for="seasonal-title"><span data-i18n="offerTitle">Заголовок</span><input id="seasonal-title" name="title" type="text" maxlength="120" required></label>
+                  <label class="menu-field form-grid-wide" for="seasonal-description"><span data-i18n="offerDescription">Описание</span><textarea id="seasonal-description" name="description" rows="3" maxlength="500" required></textarea></label>
+                  <label class="menu-field" for="seasonal-starts"><span data-i18n="startsAt">Начало действия</span><input id="seasonal-starts" name="starts" type="date"></label>
+                  <label class="menu-field" for="seasonal-expires"><span data-i18n="expiresAt">Окончание действия</span><input id="seasonal-expires" name="expires" type="date"></label>
+                  <label class="menu-field form-grid-wide" for="seasonal-image"><span data-i18n="bannerImageUrl">Ссылка на изображение</span><input id="seasonal-image" name="image" type="url" maxlength="2048"></label>
+                  <label class="availability-field form-grid-wide" for="seasonal-active"><input id="seasonal-active" name="active" type="checkbox" checked><span><strong data-i18n="promotionEnabled">Акция включена в черновике</strong><small data-i18n="previewToggleOnly">Переключатель меняет только этот предпросмотр.</small></span></label>
+                </div>
+                <p class="form-error" id="seasonal-form-error" role="alert" hidden></p>
+                <div class="dialog-actions"><button class="quiet-button" type="button" data-close-dialog data-i18n="cancel">Отмена</button><button class="primary-button" id="seasonal-submit" type="submit" data-i18n="previewDraft">Предпросмотр черновика</button></div>
+              </form>
+            </dialog>
+          </section>
+
+          <section class="view" id="view-website-content" data-view="website-content" aria-labelledby="heading-website-content" hidden>
+            <div class="page-heading">
+              <div><p class="eyebrow" data-i18n="yourCafeYourStory">ВАША КОФЕЙНЯ — ВАША ИСТОРИЯ</p><h1 id="heading-website-content" data-i18n="websiteContent">Контент сайта</h1><p class="page-description" data-i18n="websiteContentDescription">Редактируйте тексты на русском и английском независимо.</p></div>
+              <span class="section-tag" data-i18n="previewOnlyTag">ТОЛЬКО ПРЕДПРОСМОТР</span>
+            </div>
+            <p class="data-connection-note" role="note"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="contentDraftNotice">Предпросмотр не публикует и не сохраняет изменения. Для публикации потребуется Supabase.</span></p>
+            <div class="content-editor-layout">
+              <section class="panel content-editor-panel" aria-labelledby="content-editor-heading">
+                <div class="panel-heading"><div><p class="eyebrow" data-i18n="publicWebsite">ПУБЛИЧНЫЙ САЙТ</p><h2 id="content-editor-heading" data-i18n="heroContent">Главный экран</h2></div></div>
+                <div class="tab-bar locale-tabs" role="tablist" aria-label="Язык контента" data-i18n-aria="contentLanguages">
+                  <button class="section-tab is-active" type="button" role="tab" data-content-locale="ru" aria-selected="true" data-i18n="russian">Русский</button>
+                  <button class="section-tab" type="button" role="tab" data-content-locale="en" aria-selected="false" data-i18n="english">Английский</button>
+                </div>
+                <form id="website-content-form">
+                  <label class="menu-field" for="content-title"><span data-i18n="heroHeadline">Главный заголовок</span><input id="content-title" name="title" type="text" maxlength="160" data-i18n-placeholder="enterHeadline" placeholder="Введите заголовок"></label>
+                  <label class="menu-field content-form-field" for="content-subtitle"><span data-i18n="heroSubtitle">Подзаголовок</span><textarea id="content-subtitle" name="subtitle" rows="2" maxlength="300"></textarea></label>
+                  <label class="menu-field content-form-field" for="content-description"><span data-i18n="heroDescriptionLabel">Описание</span><textarea id="content-description" name="description" rows="4" maxlength="800"></textarea></label>
+                  <label class="menu-field content-form-field" for="content-button"><span data-i18n="buttonText">Текст кнопки</span><input id="content-button" name="button" type="text" maxlength="80"></label>
+                  <label class="menu-field content-form-field" for="content-banner"><span data-i18n="bannerImageUrl">Ссылка на изображение</span><input id="content-banner" name="image" type="url" maxlength="2048"></label>
+                  <p class="form-error" id="content-form-error" role="alert" hidden></p>
+                  <div class="dialog-actions">
+                    <button class="quiet-button" id="clear-content-draft" type="button" data-i18n="clearDraft">Очистить черновик</button>
+                    <button class="primary-button" type="submit" data-i18n="previewContent">Предпросмотр</button>
+                  </div>
+                </form>
+              </section>
+              <aside class="panel content-preview-panel" aria-live="polite">
+                <p class="eyebrow" data-i18n="previewOnly">ПРЕДПРОСМОТР</p>
+                <div class="content-preview-empty" id="content-preview-empty"><span class="empty-illustration" aria-hidden="true">▧</span><p data-i18n="contentPreviewEmpty">Заполните поля и нажмите «Предпросмотр».</p></div>
+                <div class="content-preview-result" id="content-preview-result" hidden>
+                  <img id="content-preview-image" alt="" hidden>
+                  <p class="eyebrow" id="content-preview-locale"></p>
+                  <h2 id="content-preview-title"></h2>
+                  <p class="content-preview-subtitle" id="content-preview-subtitle"></p>
+                  <p class="content-preview-description" id="content-preview-description"></p>
+                  <span class="content-preview-cta" id="content-preview-button"></span>
+                </div>
+              </aside>
+            </div>
+            <p class="section-feedback" id="content-feedback" role="status" aria-live="polite" hidden></p>
+          </section>
+
+          <section class="view" id="view-settings" data-view="settings" aria-labelledby="heading-settings" hidden>
+            <div class="page-heading">
+              <div><p class="eyebrow" data-i18n="theDetails">ДЕТАЛИ</p><h1 id="heading-settings" data-i18n="settings">Настройки</h1><p class="page-description" data-i18n="settingsDescription">Контактные данные и часы работы кофейни.</p></div>
+              <span class="section-tag" data-i18n="previewOnlyTag">ТОЛЬКО ПРЕДПРОСМОТР</span>
+            </div>
+            <p class="data-connection-note" role="note"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="settingsDraftNotice">Настройки не загружены из базы. Предпросмотр остаётся в этой вкладке и не меняет публичный сайт.</span></p>
+            <div class="settings-layout">
+              <form class="panel settings-form" id="settings-form">
+                <h2 data-i18n="cafeDetails">Данные кофейни</h2>
+                <div class="form-grid">
+                  <label class="menu-field form-grid-wide" for="setting-name"><span data-i18n="cafeName">Название кофейни</span><input id="setting-name" name="name" type="text" value="AMBER COFFEE" maxlength="120" required></label>
+                  <label class="menu-field" for="setting-address-ru"><span data-i18n="addressRussian">Адрес (RU)</span><textarea id="setting-address-ru" name="addressRu" rows="2"></textarea></label>
+                  <label class="menu-field" for="setting-address-en"><span data-i18n="addressEnglish">Address (EN)</span><textarea id="setting-address-en" name="addressEn" rows="2"></textarea></label>
+                  <label class="menu-field" for="setting-phone"><span data-i18n="phone">Телефон</span><input id="setting-phone" name="phone" type="tel" autocomplete="tel"></label>
+                  <label class="menu-field" for="setting-email"><span data-i18n="emailAddress">Email</span><input id="setting-email" name="email" type="email" autocomplete="email"></label>
+                  <label class="menu-field" for="setting-pinterest"><span>Pinterest</span><input id="setting-pinterest" name="pinterest" type="url" inputmode="url"></label>
+                  <label class="menu-field" for="setting-rutube"><span>RUTUBE</span><input id="setting-rutube" name="rutube" type="url" inputmode="url"></label>
+                  <label class="menu-field" for="setting-vk"><span>VK</span><input id="setting-vk" name="vk" type="url" inputmode="url"></label>
+                  <label class="menu-field" for="setting-currency"><span data-i18n="currency">Валюта</span><select id="setting-currency" disabled><option value="USD" data-i18n="currencyUsd">USD · Доллар США</option></select></label>
+                </div>
+                <fieldset class="hours-fieldset">
+                  <legend data-i18n="openingHours">Часы работы</legend>
+                  <div class="hours-list">
+                    <div class="hours-row"><span data-i18n="monday">Понедельник</span><label><span data-i18n="opens">Открытие</span><input name="mondayOpen" type="time"></label><label><span data-i18n="closes">Закрытие</span><input name="mondayClose" type="time"></label><label class="hours-closed"><input name="mondayClosed" type="checkbox"><span data-i18n="closedLabel">Закрыто</span></label></div>
+                    <div class="hours-row"><span data-i18n="tuesday">Вторник</span><label><span data-i18n="opens">Открытие</span><input name="tuesdayOpen" type="time"></label><label><span data-i18n="closes">Закрытие</span><input name="tuesdayClose" type="time"></label><label class="hours-closed"><input name="tuesdayClosed" type="checkbox"><span data-i18n="closedLabel">Закрыто</span></label></div>
+                    <div class="hours-row"><span data-i18n="wednesday">Среда</span><label><span data-i18n="opens">Открытие</span><input name="wednesdayOpen" type="time"></label><label><span data-i18n="closes">Закрытие</span><input name="wednesdayClose" type="time"></label><label class="hours-closed"><input name="wednesdayClosed" type="checkbox"><span data-i18n="closedLabel">Закрыто</span></label></div>
+                    <div class="hours-row"><span data-i18n="thursday">Четверг</span><label><span data-i18n="opens">Открытие</span><input name="thursdayOpen" type="time"></label><label><span data-i18n="closes">Закрытие</span><input name="thursdayClose" type="time"></label><label class="hours-closed"><input name="thursdayClosed" type="checkbox"><span data-i18n="closedLabel">Закрыто</span></label></div>
+                    <div class="hours-row"><span data-i18n="friday">Пятница</span><label><span data-i18n="opens">Открытие</span><input name="fridayOpen" type="time"></label><label><span data-i18n="closes">Закрытие</span><input name="fridayClose" type="time"></label><label class="hours-closed"><input name="fridayClosed" type="checkbox"><span data-i18n="closedLabel">Закрыто</span></label></div>
+                    <div class="hours-row"><span data-i18n="saturday">Суббота</span><label><span data-i18n="opens">Открытие</span><input name="saturdayOpen" type="time"></label><label><span data-i18n="closes">Закрытие</span><input name="saturdayClose" type="time"></label><label class="hours-closed"><input name="saturdayClosed" type="checkbox"><span data-i18n="closedLabel">Закрыто</span></label></div>
+                    <div class="hours-row"><span data-i18n="sunday">Воскресенье</span><label><span data-i18n="opens">Открытие</span><input name="sundayOpen" type="time"></label><label><span data-i18n="closes">Закрытие</span><input name="sundayClose" type="time"></label><label class="hours-closed"><input name="sundayClosed" type="checkbox"><span data-i18n="closedLabel">Закрыто</span></label></div>
+                  </div>
+                </fieldset>
+                <div class="form-actions"><button class="primary-button" type="submit" data-i18n="previewSettings">Предпросмотр настроек</button></div>
+              </form>
+              <aside class="panel settings-preview">
+                <p class="eyebrow" data-i18n="previewOnly">ПРЕДПРОСМОТР</p>
+                <div id="settings-preview-empty" class="dashboard-empty"><span aria-hidden="true">⌖</span><p data-i18n="settingsPreviewEmpty">Заполните данные и выберите предпросмотр.</p></div>
+                <div id="settings-preview-content" hidden>
+                  <h2 id="settings-preview-name"></h2>
+                  <p id="settings-preview-address"></p>
+                  <p id="settings-preview-hours"></p>
+                  <p id="settings-preview-phone"></p>
+                  <p id="settings-preview-email"></p>
+                  <div id="settings-preview-social" class="settings-preview-social"></div>
+                  <span class="currency-badge">USD</span>
+                </div>
+              </aside>
+            </div>
+            <p class="section-feedback" id="settings-feedback" role="status" aria-live="polite" hidden></p>
+          </section>
+
+          <section class="view" id="view-team-access" data-view="team-access" aria-labelledby="heading-team-access" hidden>
+            <div class="page-heading">
+              <div><p class="eyebrow" data-i18n="yourPeople">ВАША КОМАНДА</p><h1 id="heading-team-access" data-i18n="teamAccess">Команда и доступ</h1><p class="page-description" data-i18n="teamDescription">Администраторы, роли и доступ через Google.</p></div>
+              <span class="section-tag" data-i18n="requiresSupabase">ТРЕБУЕТСЯ SUPABASE</span>
+            </div>
+            <p class="data-connection-note" role="note"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="teamAuthNotice">Вход, приглашения и управление доступом не работают до настройки Supabase Auth и серверных политик.</span></p>
+            <div class="team-grid">
+              <article class="panel invite-panel">
+                <p class="eyebrow" data-i18n="growYourTeam">УПРАВЛЕНИЕ ДОСТУПОМ</p><h2 data-i18n="inviteAdministrator">Пригласить администратора</h2>
+                <p data-i18n="inviteDescription">Приглашённые администраторы будут входить через собственные Google-аккаунты.</p>
+                <form id="team-invite-form">
+                  <label for="invite-email" data-i18n="inviteEmail">Электронная почта</label>
+                  <div class="invite-controls">
+                    <input id="invite-email" type="email" placeholder="name@example.com" data-i18n-placeholder="emailPlaceholder" autocomplete="email" aria-describedby="invite-note">
+                    <select id="invite-role" aria-label="Роль" data-i18n-aria="teamRole" disabled><option value="admin" data-i18n="administratorRole">Администратор</option></select>
+                    <button class="invite-button" type="button" disabled aria-describedby="invite-note" data-i18n="inviteRequiresSupabase">Пригласить · требуется Supabase</button>
+                  </div>
+                </form>
+                <p class="field-note" id="invite-note" data-i18n="inviteNote">Кнопка станет доступна после настройки серверного потока приглашений.</p>
+              </article>
+              <article class="panel access-panel">
+                <div class="panel-heading access-heading"><div><p class="eyebrow" data-i18n="authorizedUsers">АДМИНИСТРАТОРЫ</p><h2 data-i18n="whoHasAccess">Пользователи с доступом</h2></div><span class="user-count" aria-label="Число пользователей не загружено" data-i18n-aria="authorizedCount">—</span></div>
+                <div class="table-scroll">
+                  <table class="admin-table"><thead><tr><th data-i18n="emailAddress">Email</th><th data-i18n="role">Роль</th><th data-i18n="accessStatus">Доступ</th><th><span class="visually-hidden" data-i18n="actions">Действия</span></th></tr></thead><tbody id="admin-users-table-body"></tbody></table>
+                </div>
+                <div class="access-empty"><span aria-hidden="true">♙</span><p data-i18n="noAuthorizedUsers">Нет загруженных пользователей.</p><span data-i18n="previewNoAccess">Список станет доступен после настройки Supabase Auth.</span><button class="quiet-button" type="button" disabled data-i18n="revokeAccess">Отозвать доступ</button></div>
+              </article>
+            </div>
+            <div class="team-lower-grid">
+              <article class="panel roles-panel">
+                <p class="eyebrow" data-i18n="rolePermissions">РОЛИ И ПРАВА</p><h2 data-i18n="accessRoles">Уровни доступа</h2>
+                <div class="role-row"><strong data-i18n="ownerRole">Владелец</strong><span data-i18n="ownerPermissions">Полный доступ, приглашения, роли и настройки.</span></div>
+                <div class="role-row"><strong data-i18n="administratorRole">Администратор</strong><span data-i18n="adminPermissions">Работа с меню, заказами, покупателями, акциями и контентом.</span></div>
+              </article>
+              <article class="panel google-login-panel">
+                <p class="eyebrow" data-i18n="plannedWithSupabase">GOOGLE LOGIN</p><h2 data-i18n="googleSignIn">Вход через Google</h2>
+                <p data-i18n="googleLoginHelp">Пользователь сможет войти только после настройки Supabase Auth и проверки приглашённого email.</p>
+                <button class="quiet-button" type="button" disabled aria-describedby="google-login-note" data-i18n="googleLoginUnavailable">Вход пока не настроен</button>
+                <p class="field-note" id="google-login-note" data-i18n="securityNote">Эта страница не защищена авторизацией.</p>
+              </article>
+            </div>
+            <p class="security-note"><span aria-hidden="true">i</span> <span data-i18n="securityNote">Предпросмотр не предоставляет и не отзывает доступ. Для отзыва потребуется защищённая операция с Supabase.</span></p>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

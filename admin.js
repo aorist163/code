@@ -1,0 +1,1961 @@
+(() => {
+  const translations = {
+    ru: {
+      documentTitle: "Предпросмотр панели | AMBER COFFEE",
+      documentDescription: "Предпросмотр панели управления AMBER COFFEE.",
+      sidebarLabel: "Боковая панель администратора",
+      brandLabel: "Публичный сайт AMBER COFFEE",
+      workspace: "РАБОЧАЯ ОБЛАСТЬ",
+      dashboard: "Главная панель",
+      menu: "Меню",
+      orders: "Заказы",
+      customers: "Клиенты",
+      promotions: "Акции",
+      websiteContent: "Контент сайта",
+      preferences: "Настройки",
+      settings: "Настройки",
+      teamAccess: "Команда и доступ",
+      adminSectionsLabel: "Разделы панели",
+      preferencesLabel: "Настройки",
+      backToWebsite: "На сайт",
+      brandTagline: "С заботой о каждом дне.",
+      closeNavigation: "Закрыть меню",
+      openNavigation: "Открыть меню",
+      adminPreview: "Предпросмотр",
+      languageLabel: "Язык интерфейса",
+      russian: "Русский",
+      english: "Английский",
+      viewWebsite: "Сайт",
+      ownerProfile: "Предпросмотр профиля владельца",
+      owner: "Владелец",
+      previewOnly: "Только предпросмотр.",
+      previewNotice: "Панель пока не защищена. Вход, приглашения и управление доступом будут добавлены при подключении Supabase.",
+      dashboardEyebrow: "ВАША КОФЕЙНЯ СЕГОДНЯ",
+      greeting: "Доброе утро!",
+      greetingWithName: "Доброе утро, {name}!",
+      dashboardDescription: "Коротко о том, что сегодня происходит в AMBER.",
+      dashboardDataNotice: "Supabase не подключён: заказы, клиенты и акции пока недоступны. Показаны пустые состояния, без демонстрационных показателей.",
+      requiresSupabase: "Требуется подключение Supabase",
+      menuProducts: "Товары меню",
+      menuPreviewCount: "Позиции из текущего меню сайта",
+      viewAll: "Все заказы",
+      noRecentOrders: "Нет данных о заказах. Подключите Supabase, чтобы увидеть реальные записи.",
+      viewDetails: "Подробнее",
+      popularProducts: "Популярные товары",
+      noPopularProducts: "Популярность можно определить после появления реальных заказов.",
+      activePromotions: "Активные акции",
+      viewPromotions: "К акциям",
+      noActivePromotions: "Активные акции не загружены.",
+      notifications: "УВЕДОМЛЕНИЯ",
+      systemStatus: "Состояние системы",
+      supabaseNotConnected: "Нет подключения к Supabase. Данные не загружаются и не сохраняются.",
+      totalOrders: "Всего заказов",
+      popularProduct: "Популярный напиток",
+      noteForToday: "МЫСЛЬ НА СЕГОДНЯ",
+      slowerMoment: "Найдите время для спокойной паузы.",
+      welcomeCopy: "Хороший кофе, тёплая компания и время насладиться и тем, и другим. Ради этого мы здесь.",
+      visitPublicWebsite: "Открыть публичный сайт",
+      makeYourselfAtHome: "Добро пожаловать.",
+      workspaceCopy: "Здесь появятся инструменты управления. Пока можно посмотреть, что будет в каждом разделе.",
+      exploreMenu: "Перейти к разделу меню",
+      theGoodThings: "ВСЁ САМОЕ ВКУСНОЕ",
+      menuDescription: "Просматривайте и редактируйте позиции меню.",
+      menuPreviewTag: "ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР",
+      menuSearch: "Поиск по названию",
+      menuSearchPlaceholder: "Например, Amber Latte",
+      menuCategory: "Категория",
+      allCategories: "Все категории",
+      categoryCoffee: "Кофе",
+      categoryColdBrew: "Колд брю",
+      addProduct: "Добавить товар",
+      menuProductList: "Товары меню",
+      menuDemoNotice: "Изменения доступны только в этом просмотре. Они не сохраняются и не меняют публичный сайт; после обновления исходное меню восстановится.",
+      showingProducts: "Показано",
+      productSingular: "товар",
+      productFew: "товара",
+      productPlural: "товаров",
+      noProductsFound: "Ничего не найдено",
+      adjustMenuFilters: "Измените запрос или выберите другую категорию.",
+      clearFilters: "Сбросить фильтры",
+      productPriceLabel: "Цена",
+      productAvailable: "Доступен",
+      productUnavailable: "Временно недоступен",
+      editProduct: "Изменить",
+      deleteProduct: "Удалить",
+      productName: "Название",
+      productDescriptionRu: "Описание на русском",
+      productDescriptionEn: "Описание на английском",
+      productPrice: "Цена, USD",
+      productPhotoUrl: "Ссылка на фотографию",
+      productPhotoHelp: "Укажите прямую ссылку на изображение (HTTP или HTTPS).",
+      productAvailabilityHelp: "Отметьте, если товар можно заказать.",
+      newProductDialogTitle: "Добавить товар",
+      editProductDialogTitle: "Изменить товар",
+      addToPreview: "Добавить в предпросмотр",
+      applyToPreview: "Применить в предпросмотре",
+      closeDialog: "Закрыть окно",
+      cancel: "Отмена",
+      confirmDeleteProduct: "Удалить «{name}» из текущего предпросмотра? Изменение не затронет публичный сайт.",
+      productAddedPreview: "Товар добавлен только в этот предпросмотр. Изменения не сохранены.",
+      productUpdatedPreview: "Изменения применены только в этом предпросмотре. Они не сохранены.",
+      productDeletedPreview: "Товар удалён только из этого предпросмотра. Изменения не сохранены.",
+      productDescriptionMissing: "Описание для этого языка не добавлено.",
+      productPhotoUnavailable: "Фотография недоступна",
+      productNameRequired: "Введите название товара.",
+      productDescriptionRequired: "Добавьте описание хотя бы на одном языке.",
+      invalidProductPhoto: "Укажите корректную ссылку на изображение с адресом HTTP или HTTPS.",
+      comingLater: "СКОРО",
+      menuManagement: "УПРАВЛЕНИЕ МЕНЮ",
+      menuInOnePlace: "Всё меню — в одном месте.",
+      menuPlaceholder: "В будущем здесь можно будет управлять товарами, ценами и наличием.",
+      freshFromCounter: "СВЕЖЕЕ У КАССЫ",
+      ordersDescription: "Просматривайте заказы и их историю.",
+      ordersDataNotice: "Список пуст: реальные заказы появятся после подключения базы. Демонстрационные заказы не создаются.",
+      searchOrders: "Поиск по номеру или покупателю",
+      searchOrdersPlaceholder: "Номер заказа, имя или email",
+      filterByStatus: "Статус",
+      allStatuses: "Все статусы",
+      statusNew: "Новый",
+      statusConfirmed: "Подтверждён",
+      statusPreparing: "Готовится",
+      statusReady: "Готов",
+      statusCompleted: "Завершён",
+      statusCancelled: "Отменён",
+      dateFrom: "С даты",
+      dateTo: "По дату",
+      orderNumber: "Заказ",
+      customer: "Покупатель",
+      createdAt: "Дата",
+      orderTotal: "Сумма, USD",
+      actions: "Действия",
+      noOrders: "Заказов пока нет",
+      noOrdersHelp: "Нет подключённых данных заказов. Фильтры готовы к работе после подключения Supabase.",
+      noMatchingOrders: "Заказы не найдены",
+      noMatchingOrdersHelp: "Измените фильтры. Данные не подключены.",
+      orderDetails: "ДЕТАЛИ ЗАКАЗА",
+      phone: "Телефон",
+      orderItems: "Состав заказа",
+      noOrderItems: "Позиции заказа появятся вместе с данными.",
+      changeStatus: "Изменить статус",
+      statusUpdateNeedsBackend: "Обновление статуса требует подключения",
+      statusHistory: "История статусов",
+      noStatusHistory: "История появится после подключения данных заказов.",
+      orderOverview: "Обзор заказов",
+      orderOverviewCopy: "Здесь будут статусы заказов и сводка за день.",
+      recentOrders: "Последние заказы",
+      recentOrdersCopy: "Здесь будет удобно смотреть новые и прошлые заказы.",
+      peopleBehindRituals: "ЛЮДИ, КОТОРЫЕ ВЫБИРАЮТ AMBER",
+      customersDescription: "Знакомьтесь с людьми, благодаря которым живёт ваша кофейня.",
+      customersDataNotice: "Здесь будут только реальные покупатели, оформившие заказ. Сейчас база не подключена.",
+      searchCustomers: "Поиск по имени или email",
+      searchCustomersPlaceholder: "Имя или email покупателя",
+      noCustomerRecords: "Покупателей пока нет",
+      noCustomerRecordsHelp: "Список, профили и история заказов появятся после подключения Supabase.",
+      noMatchingCustomers: "Покупатели не найдены",
+      noMatchingCustomersHelp: "Измените поисковый запрос. Данные не подключены.",
+      customerCountLoaded: "Загружено покупателей: {count}",
+      viewProfile: "Профиль",
+      emailAddress: "Email",
+      orderCount: "Заказы",
+      customerTotal: "Всего, USD",
+      customerProfile: "ПРОФИЛЬ ПОКУПАТЕЛЯ",
+      customerOrderHistory: "История заказов",
+      noCustomerOrders: "История заказов появится после подключения данных.",
+      customerDirectory: "СПИСОК КЛИЕНТОВ",
+      regularsRemembered: "Ваших постоянных гостей будут помнить.",
+      customerDirectoryCopy: "Профили клиентов и история визитов появятся после подключения данных кофейни.",
+      somethingExtra: "НЕБОЛЬШОЙ ПОВОД ПОРАДОВАТЬСЯ",
+      promotionsDescription: "В будущем здесь будут сезонные предложения и особые поводы.",
+      previewOnlyTag: "ТОЛЬКО ПРЕДПРОСМОТР",
+      promotionDraftNotice: "Формы создают только временный предпросмотр в этой вкладке. Промокоды не активируются и не сохраняются без Supabase.",
+      promotionTabs: "Тип акции",
+      codePromotions: "Скидки по коду",
+      createPromotion: "Создать промокод",
+      noPromotions: "Промокодов пока нет",
+      noPromotionsHelp: "Создайте черновик для предпросмотра. Он не будет применяться к заказам и исчезнет после обновления.",
+      seasonalOfferHeading: "Контентные предложения",
+      createSeasonalOffer: "Создать предложение",
+      seasonalSchemaNote: "В текущей SQL-схеме нет отдельной таблицы сезонных предложений. Черновики ниже существуют только в предпросмотре.",
+      noSeasonalOffers: "Сезонных предложений пока нет",
+      noSeasonalOffersHelp: "Добавьте временный черновик, чтобы проверить его внешний вид.",
+      promotionCode: "Код",
+      discountType: "Тип скидки",
+      percentDiscount: "Процентная",
+      fixedDiscount: "Фиксированная, USD",
+      discountValue: "Размер скидки",
+      startsAt: "Начало действия",
+      expiresAt: "Окончание действия",
+      usageLimit: "Лимит использований",
+      unlimited: "Без лимита",
+      promotionEnabled: "Акция включена в черновике",
+      previewToggleOnly: "Переключатель меняет только этот предпросмотр.",
+      previewDraft: "Предпросмотр черновика",
+      offerTitle: "Заголовок",
+      offerDescription: "Описание",
+      bannerImageUrl: "Ссылка на изображение",
+      promotionInvalidRange: "Дата окончания должна быть позже даты начала.",
+      promotionInvalidValue: "Проверьте размер скидки и лимит использований.",
+      promotionInvalidCode: "Используйте 2–40 латинских букв, цифр, дефисов или подчёркиваний.",
+      invalidImageUrl: "Укажите корректную ссылку на изображение (HTTP или HTTPS).",
+      invalidWebsiteUrl: "Укажите корректную ссылку сайта (HTTP или HTTPS).",
+      draftAddedNotice: "Черновик добавлен только в предпросмотр. Ничего не сохранено.",
+      draftUpdatedNotice: "Черновик обновлён только в предпросмотре. Ничего не сохранено.",
+      draftDeletedNotice: "Черновик удалён из предпросмотра. Ничего не сохранено.",
+      editDraft: "Изменить черновик",
+      deleteDraft: "Удалить черновик",
+      activateDraft: "Включить в предпросмотр",
+      deactivateDraft: "Отключить в предпросмотр",
+      activeLabel: "Активна в предпросмотре",
+      inactiveLabel: "Отключена в предпросмотре",
+      confirmDeleteDraft: "Удалить этот черновик из текущего предпросмотра?",
+      seasonalOffers: "Сезонные предложения",
+      seasonalOffersCopy: "Планируйте акции кофейни с ограниченным сроком действия.",
+      discountCodes: "Промокоды",
+      discountCodesCopy: "Здесь будут собраны промокоды и условия их действия.",
+      yourCafeYourStory: "ВАША КОФЕЙНЯ — ВАША ИСТОРИЯ",
+      websiteContentDescription: "Редактируйте тексты на русском и английском независимо.",
+      contentDraftNotice: "Предпросмотр не публикует и не сохраняет изменения. Для публикации потребуется Supabase.",
+      contentLanguages: "Язык контента",
+      heroContent: "Главный экран",
+      heroHeadline: "Главный заголовок",
+      enterHeadline: "Введите заголовок",
+      heroSubtitle: "Подзаголовок",
+      heroDescriptionLabel: "Описание",
+      buttonText: "Текст кнопки",
+      clearDraft: "Очистить черновик",
+      previewContent: "Предпросмотр",
+      contentPreviewEmpty: "Заполните поля и нажмите «Предпросмотр».",
+      contentPreviewReady: "Черновик показан только в предпросмотре. Публичный сайт не изменён.",
+      contentImageAlt: "Изображение предпросмотра",
+      contentTitleRequired: "Добавьте главный заголовок перед предпросмотром.",
+      publicWebsite: "ПУБЛИЧНЫЙ САЙТ",
+      tellYourStory: "Расскажите свою историю.",
+      websiteContentPlaceholder: "В будущем здесь можно будет управлять текстами, изображениями и данными кофейни.",
+      viewCurrentWebsite: "Открыть текущую версию сайта",
+      theDetails: "ДЕТАЛИ",
+      settingsDescription: "Контактные данные и часы работы кофейни.",
+      settingsDraftNotice: "Настройки не загружены из базы. Предпросмотр остаётся в этой вкладке и не меняет публичный сайт.",
+      cafeDetails: "Данные кофейни",
+      cafeName: "Название кофейни",
+      addressRussian: "Адрес (RU)",
+      addressEnglish: "Адрес (EN)",
+      currency: "Валюта",
+      currencyUsd: "USD · Доллар США",
+      opens: "Открытие",
+      closes: "Закрытие",
+      monday: "Понедельник",
+      tuesday: "Вторник",
+      wednesday: "Среда",
+      thursday: "Четверг",
+      friday: "Пятница",
+      saturday: "Суббота",
+      sunday: "Воскресенье",
+      previewSettings: "Предпросмотр настроек",
+      settingsPreviewEmpty: "Заполните данные и выберите предпросмотр.",
+      settingsPreviewReady: "Показан черновик настроек. Он не сохранён и не опубликован.",
+      previewHours: "Часы работы",
+      openingHours: "Часы работы",
+      closedLabel: "Закрыто",
+      noHoursSet: "Не указано",
+      noAddressSet: "Адрес не указан",
+      noContactSet: "Не указано",
+      invalidHoursRange: "Для каждого рабочего дня время закрытия должно быть позже времени открытия.",
+      cafeDetailsCopy: "Адрес, часы работы и контактная информация.",
+      preferencesCopy: "Параметры рабочего пространства и уведомлений.",
+      yourPeople: "ВАША КОМАНДА",
+      teamDescription: "Общее пространство для людей, которые создают AMBER.",
+      teamAuthNotice: "Вход, приглашения и управление доступом не работают до настройки Supabase Auth и серверных политик.",
+      teamRole: "Роль приглашённого",
+      administratorRole: "Администратор",
+      inviteRequiresSupabase: "Пригласить · требуется Supabase",
+      role: "Роль",
+      accessStatus: "Доступ",
+      rolePermissions: "РОЛИ И ПРАВА",
+      accessRoles: "Уровни доступа",
+      ownerRole: "Владелец",
+      ownerPermissions: "Полный доступ, приглашения, роли и настройки.",
+      adminPermissions: "Работа с меню, заказами, покупателями, акциями и контентом.",
+      googleSignIn: "Вход через Google",
+      googleLoginHelp: "Вход появится после настройки Supabase Auth и проверки приглашённого email.",
+      googleLoginUnavailable: "Вход пока не настроен",
+      plannedWithSupabase: "ЗАПЛАНИРОВАНО С SUPABASE",
+      growYourTeam: "РАСШИРЯЙТЕ КОМАНДУ",
+      inviteAdministrator: "Пригласить администратора",
+      inviteDescription: "Пригласите коллегу по электронной почте. После настройки доступа он сможет войти через свой аккаунт Google.",
+      emailPlaceholder: "имя@example.com",
+      invitationsComingLater: "Приглашения появятся позже",
+      inviteNote: "Приглашения станут доступны после настройки Supabase Auth.",
+      authorizedUsers: "ПОЛЬЗОВАТЕЛИ С ДОСТУПОМ",
+      whoHasAccess: "У кого есть доступ",
+      authorizedCount: "Число пользователей не загружено",
+      revokeAccess: "Отозвать доступ",
+      inviteEmail: "Электронная почта",
+      noAuthorizedUsers: "Пользователи не загружены.",
+      previewNoAccess: "Предпросмотр не предоставляет доступ и не проверяет его.",
+      securityNote: "Сейчас эта страница общедоступна и не обеспечивает вход или контроль доступа. До реального использования админки будут настроены Supabase Auth и права базы данных."
+    },
+    en: {
+      documentTitle: "Admin preview | AMBER COFFEE",
+      documentDescription: "AMBER COFFEE admin dashboard preview.",
+      sidebarLabel: "Admin sidebar",
+      brandLabel: "AMBER COFFEE public website",
+      workspace: "WORKSPACE",
+      dashboard: "Dashboard",
+      menu: "Menu",
+      orders: "Orders",
+      customers: "Customers",
+      promotions: "Promotions",
+      websiteContent: "Website Content",
+      preferences: "Preferences",
+      settings: "Settings",
+      teamAccess: "Team & Access",
+      adminSectionsLabel: "Admin sections",
+      preferencesLabel: "Preferences",
+      backToWebsite: "Back to website",
+      brandTagline: "Thoughtfully made, every day.",
+      closeNavigation: "Close navigation",
+      openNavigation: "Open navigation",
+      adminPreview: "Admin preview",
+      languageLabel: "Interface language",
+      russian: "Russian",
+      english: "English",
+      viewWebsite: "View website",
+      ownerProfile: "Owner profile preview",
+      owner: "Owner",
+      previewOnly: "Preview only.",
+      previewNotice: "This admin page is not protected yet. Sign-in, invitations, and access controls will be added with Supabase.",
+      dashboardEyebrow: "YOUR CAFE AT A GLANCE",
+      greeting: "Good morning!",
+      greetingWithName: "Good morning, {name}!",
+      dashboardDescription: "A little overview of what’s happening at AMBER today.",
+      dashboardDataNotice: "Supabase is not connected: orders, customers, and promotions are unavailable. Empty states are shown instead of demo metrics.",
+      requiresSupabase: "Supabase connection required",
+      menuProducts: "Menu products",
+      menuPreviewCount: "Items from the current public menu",
+      viewAll: "All orders",
+      noRecentOrders: "No order data is available. Connect Supabase to see real records.",
+      viewDetails: "Details",
+      popularProducts: "Popular products",
+      noPopularProducts: "Popularity can be measured once real orders are available.",
+      activePromotions: "Active promotions",
+      viewPromotions: "View promotions",
+      noActivePromotions: "No active promotions are loaded.",
+      notifications: "NOTIFICATIONS",
+      systemStatus: "System status",
+      supabaseNotConnected: "Supabase is not connected. Data is not being loaded or saved.",
+      totalOrders: "Total orders",
+      popularProduct: "Popular product",
+      noteForToday: "A NOTE FOR TODAY",
+      slowerMoment: "Make room for a slower moment.",
+      welcomeCopy: "Good coffee, warm company, and a little time to enjoy both. That’s what we’re here for.",
+      visitPublicWebsite: "Visit the public website",
+      makeYourselfAtHome: "Make yourself at home.",
+      workspaceCopy: "Your management tools will live here. For now, explore the sections to see what’s planned.",
+      exploreMenu: "Explore the menu section",
+      theGoodThings: "THE GOOD THINGS",
+      menuDescription: "Browse and preview the items on your cafe menu.",
+      menuPreviewTag: "LOCAL PREVIEW",
+      menuSearch: "Search by name",
+      menuSearchPlaceholder: "For example, Amber Latte",
+      menuCategory: "Category",
+      allCategories: "All categories",
+      categoryCoffee: "Coffee",
+      categoryColdBrew: "Cold brew",
+      addProduct: "Add product",
+      menuProductList: "Menu products",
+      menuDemoNotice: "Changes are only shown in this preview. They are not saved or synced to the public website; refreshing restores the original menu.",
+      showingProducts: "Showing",
+      productSingular: "product",
+      productFew: "products",
+      productPlural: "products",
+      noProductsFound: "No products found",
+      adjustMenuFilters: "Try a different search or category.",
+      clearFilters: "Clear filters",
+      productPriceLabel: "Price",
+      productAvailable: "Available",
+      productUnavailable: "Temporarily unavailable",
+      editProduct: "Edit",
+      deleteProduct: "Delete",
+      productName: "Name",
+      productDescriptionRu: "Description in Russian",
+      productDescriptionEn: "Description in English",
+      productPrice: "Price, USD",
+      productPhotoUrl: "Photo URL",
+      productPhotoHelp: "Enter a direct image link (HTTP or HTTPS).",
+      productAvailabilityHelp: "Select if customers can order this product.",
+      newProductDialogTitle: "Add product",
+      editProductDialogTitle: "Edit product",
+      addToPreview: "Add to preview",
+      applyToPreview: "Apply to preview",
+      closeDialog: "Close dialog",
+      cancel: "Cancel",
+      confirmDeleteProduct: "Remove “{name}” from this preview? This will not affect the public website.",
+      productAddedPreview: "Product added to this preview only. Changes have not been saved.",
+      productUpdatedPreview: "Changes applied to this preview only. They have not been saved.",
+      productDeletedPreview: "Product removed from this preview only. Changes have not been saved.",
+      productDescriptionMissing: "No description has been added in this language.",
+      productPhotoUnavailable: "Photo unavailable",
+      productNameRequired: "Enter a product name.",
+      productDescriptionRequired: "Add a description in at least one language.",
+      invalidProductPhoto: "Enter a valid image URL using HTTP or HTTPS.",
+      comingLater: "COMING LATER",
+      menuManagement: "MENU MANAGEMENT",
+      menuInOnePlace: "Your menu, all in one place.",
+      menuPlaceholder: "Product details, prices, and availability will be managed here in a future version.",
+      freshFromCounter: "FRESH FROM THE COUNTER",
+      ordersDescription: "Review orders and their status history.",
+      ordersDataNotice: "No order records are loaded. Real orders will appear after the database is connected; none are fabricated.",
+      searchOrders: "Search by order number or customer",
+      searchOrdersPlaceholder: "Order number, name, or email",
+      filterByStatus: "Status",
+      allStatuses: "All statuses",
+      statusNew: "New",
+      statusConfirmed: "Confirmed",
+      statusPreparing: "Preparing",
+      statusReady: "Ready",
+      statusCompleted: "Completed",
+      statusCancelled: "Cancelled",
+      dateFrom: "From date",
+      dateTo: "To date",
+      orderNumber: "Order",
+      customer: "Customer",
+      createdAt: "Date",
+      orderTotal: "Total, USD",
+      actions: "Actions",
+      noOrders: "No orders yet",
+      noOrdersHelp: "Order data is not connected. Search and filters will work when Supabase is configured.",
+      noMatchingOrders: "No matching orders",
+      noMatchingOrdersHelp: "Adjust the filters. Order data is not connected.",
+      orderDetails: "ORDER DETAILS",
+      phone: "Phone",
+      orderItems: "Order items",
+      noOrderItems: "Order items will appear with connected data.",
+      changeStatus: "Change status",
+      statusUpdateNeedsBackend: "Status updates require a backend",
+      statusHistory: "Status history",
+      noStatusHistory: "Status history will appear when order data is connected.",
+      orderOverview: "Order overview",
+      orderOverviewCopy: "Order status and daily summaries will appear here.",
+      recentOrders: "Recent orders",
+      recentOrdersCopy: "New and past orders will be easy to find here.",
+      peopleBehindRituals: "THE PEOPLE BEHIND THE RITUALS",
+      customersDescription: "A thoughtful way to get to know your cafe community.",
+      customersDataNotice: "This list will contain only real customers who placed an order. The database is not connected yet.",
+      searchCustomers: "Search by name or email",
+      searchCustomersPlaceholder: "Customer name or email",
+      noCustomerRecords: "No customers yet",
+      noCustomerRecordsHelp: "Customer profiles and order history will appear after Supabase is connected.",
+      noMatchingCustomers: "No matching customers",
+      noMatchingCustomersHelp: "Adjust the search. Customer data is not connected.",
+      customerCountLoaded: "Customers loaded: {count}",
+      viewProfile: "Profile",
+      emailAddress: "Email",
+      orderCount: "Orders",
+      customerTotal: "Total, USD",
+      customerProfile: "CUSTOMER PROFILE",
+      customerOrderHistory: "Order history",
+      noCustomerOrders: "Order history will appear when connected data is available.",
+      customerDirectory: "CUSTOMER DIRECTORY",
+      regularsRemembered: "Your regulars, remembered.",
+      customerDirectoryCopy: "Customer profiles and visit history will appear here when connected to your cafe data.",
+      somethingExtra: "A LITTLE SOMETHING EXTRA",
+      promotionsDescription: "A future home for seasonal offers and special moments.",
+      previewOnlyTag: "PREVIEW ONLY",
+      promotionDraftNotice: "Forms create temporary previews in this tab only. Promo codes are not activated or saved without Supabase.",
+      promotionTabs: "Promotion type",
+      codePromotions: "Discount codes",
+      createPromotion: "Create promo code",
+      noPromotions: "No promo codes yet",
+      noPromotionsHelp: "Create a preview draft. It will not apply to orders and will disappear after refresh.",
+      seasonalOfferHeading: "Seasonal content offers",
+      createSeasonalOffer: "Create offer",
+      seasonalSchemaNote: "The current SQL schema has no separate seasonal-offers table. Drafts below exist in this preview only.",
+      noSeasonalOffers: "No seasonal offers yet",
+      noSeasonalOffersHelp: "Add a temporary draft to check its appearance.",
+      promotionCode: "Code",
+      discountType: "Discount type",
+      percentDiscount: "Percentage",
+      fixedDiscount: "Fixed amount, USD",
+      discountValue: "Discount amount",
+      startsAt: "Starts",
+      expiresAt: "Expires",
+      usageLimit: "Usage limit",
+      unlimited: "No limit",
+      promotionEnabled: "Enabled in this draft",
+      previewToggleOnly: "This toggle affects this preview only.",
+      previewDraft: "Preview draft",
+      offerTitle: "Title",
+      offerDescription: "Description",
+      bannerImageUrl: "Image URL",
+      promotionInvalidRange: "The end date must be after the start date.",
+      promotionInvalidValue: "Check the discount amount and usage limit.",
+      promotionInvalidCode: "Use 2–40 letters, numbers, hyphens, or underscores.",
+      invalidImageUrl: "Enter a valid image URL using HTTP or HTTPS.",
+      invalidWebsiteUrl: "Enter a valid website URL using HTTP or HTTPS.",
+      draftAddedNotice: "Draft added to this preview only. Nothing was saved.",
+      draftUpdatedNotice: "Draft updated in this preview only. Nothing was saved.",
+      draftDeletedNotice: "Draft removed from this preview. Nothing was saved.",
+      editDraft: "Edit draft",
+      deleteDraft: "Delete draft",
+      activateDraft: "Enable in preview",
+      deactivateDraft: "Disable in preview",
+      activeLabel: "Enabled in preview",
+      inactiveLabel: "Disabled in preview",
+      confirmDeleteDraft: "Remove this draft from the current preview?",
+      seasonalOffers: "Seasonal offers",
+      seasonalOffersCopy: "Plan and keep track of limited-time cafe promotions.",
+      discountCodes: "Discount codes",
+      discountCodesCopy: "Promotion codes and their details will live here.",
+      yourCafeYourStory: "YOUR CAFE, YOUR STORY",
+      websiteContentDescription: "Edit Russian and English copy independently.",
+      contentDraftNotice: "Previewing does not publish or save changes. Supabase is required to publish content.",
+      contentLanguages: "Content language",
+      heroContent: "Homepage hero",
+      heroHeadline: "Main headline",
+      enterHeadline: "Enter a headline",
+      heroSubtitle: "Subtitle",
+      heroDescriptionLabel: "Description",
+      buttonText: "Button text",
+      clearDraft: "Clear draft",
+      previewContent: "Preview",
+      contentPreviewEmpty: "Fill in the fields and choose Preview.",
+      contentPreviewReady: "Draft shown in preview only. The public website has not changed.",
+      contentImageAlt: "Preview image",
+      contentTitleRequired: "Enter a main headline before previewing.",
+      publicWebsite: "PUBLIC WEBSITE",
+      tellYourStory: "Tell your story, beautifully.",
+      websiteContentPlaceholder: "Website copy, imagery, and cafe details may be managed here in a future version.",
+      viewCurrentWebsite: "View the current website",
+      theDetails: "THE DETAILS",
+      settingsDescription: "Cafe contact details and opening hours.",
+      settingsDraftNotice: "Settings have not been loaded from a database. This preview stays in the current tab and does not change the public website.",
+      cafeDetails: "Cafe details",
+      cafeName: "Cafe name",
+      addressRussian: "Address (RU)",
+      addressEnglish: "Address (EN)",
+      currency: "Currency",
+      currencyUsd: "USD · US dollars",
+      opens: "Opens",
+      closes: "Closes",
+      monday: "Monday",
+      tuesday: "Tuesday",
+      wednesday: "Wednesday",
+      thursday: "Thursday",
+      friday: "Friday",
+      saturday: "Saturday",
+      sunday: "Sunday",
+      previewSettings: "Preview settings",
+      settingsPreviewEmpty: "Enter details and choose Preview.",
+      settingsPreviewReady: "Settings draft previewed. It has not been saved or published.",
+      previewHours: "Opening hours",
+      openingHours: "Opening hours",
+      closedLabel: "Closed",
+      noHoursSet: "Not specified",
+      noAddressSet: "No address provided",
+      noContactSet: "Not provided",
+      invalidHoursRange: "For each open day, closing time must be after opening time.",
+      cafeDetailsCopy: "Location, opening hours, and contact details.",
+      preferencesCopy: "Workspace and notification preferences.",
+      yourPeople: "YOUR PEOPLE, YOUR SPACE",
+      teamDescription: "A shared workspace for the people who make AMBER.",
+      teamAuthNotice: "Sign-in, invitations, and access controls are unavailable until Supabase Auth and server policies are configured.",
+      teamRole: "Invitee role",
+      administratorRole: "Administrator",
+      inviteRequiresSupabase: "Invite · Supabase required",
+      role: "Role",
+      accessStatus: "Access",
+      rolePermissions: "ROLES & PERMISSIONS",
+      accessRoles: "Access levels",
+      ownerRole: "Owner",
+      ownerPermissions: "Full access, invitations, roles, and settings.",
+      adminPermissions: "Manage menu, orders, customers, promotions, and content.",
+      googleSignIn: "Google sign-in",
+      googleLoginHelp: "Sign-in requires Supabase Auth and verification of the invited email.",
+      googleLoginUnavailable: "Sign-in is not configured",
+      plannedWithSupabase: "PLANNED WITH SUPABASE",
+      growYourTeam: "GROW YOUR TEAM",
+      inviteAdministrator: "Invite an administrator",
+      inviteDescription: "Invite a teammate by email. They’ll use their own Google account when access is set up.",
+      emailPlaceholder: "name@example.com",
+      invitationsComingLater: "Invitations coming later",
+      inviteNote: "Invitations will be available after Supabase authentication is configured.",
+      authorizedUsers: "AUTHORIZED USERS",
+      whoHasAccess: "Who has access",
+      authorizedCount: "User count not loaded",
+      revokeAccess: "Revoke access",
+      inviteEmail: "Email address",
+      noAuthorizedUsers: "Users have not been loaded.",
+      previewNoAccess: "This preview does not grant or verify access.",
+      securityNote: "This page is currently public and is not an authentication or access-control system. Supabase Auth and database permissions will be implemented before real admin use."
+    }
+  };
+
+  const shell = document.querySelector(".admin-shell");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const scrim = document.querySelector(".sidebar-scrim");
+  const navigation = document.querySelectorAll(".nav-link[data-section]");
+  const views = document.querySelectorAll(".view[data-view]");
+  const languageButtons = document.querySelectorAll("[data-language]");
+  const descriptionMeta = document.querySelector("#page-description");
+  const greetingElement = document.querySelector("#dashboard-greeting");
+  const dashboardDate = document.querySelector("#dashboard-current-date");
+  const dashboardProductCount = document.querySelector("#dashboard-products-count");
+  const productList = document.querySelector("#menu-product-list");
+  const productSearch = document.querySelector("#menu-search");
+  const productCategoryFilter = document.querySelector("#menu-category");
+  const productResults = document.querySelector("#menu-results");
+  const productFeedback = document.querySelector("#menu-feedback");
+  const productEmptyState = document.querySelector("#menu-empty-state");
+  const clearProductFilters = document.querySelector("#clear-menu-filters");
+  const addProductButton = document.querySelector("#add-product");
+  const productDialog = document.querySelector("#product-dialog");
+  const productForm = document.querySelector("#product-form");
+  const closeProductDialog = document.querySelector("#close-product-dialog");
+  const cancelProductDialog = document.querySelector("#cancel-product-dialog");
+  const productDialogTitle = document.querySelector("#product-dialog-title");
+  const productFormError = document.querySelector("#product-form-error");
+  const productNameInput = document.querySelector("#product-name");
+  const productDescriptionRuInput = document.querySelector("#product-description-ru");
+  const productDescriptionEnInput = document.querySelector("#product-description-en");
+  const productPriceInput = document.querySelector("#product-price");
+  const productFormCategory = document.querySelector("#product-form-category");
+  const productImageInput = document.querySelector("#product-image");
+  const productAvailableInput = document.querySelector("#product-available");
+  const applyProductButton = document.querySelector("#apply-product");
+  const ordersSearch = document.querySelector("#orders-search");
+  const ordersStatusFilter = document.querySelector("#orders-status-filter");
+  const ordersDateFrom = document.querySelector("#orders-date-from");
+  const ordersDateTo = document.querySelector("#orders-date-to");
+  const ordersTableBody = document.querySelector("#orders-table-body");
+  const ordersEmptyHeading = document.querySelector("#orders-empty-heading");
+  const ordersEmptyCopy = document.querySelector("#orders-empty-copy");
+  const customersSearch = document.querySelector("#customers-search");
+  const customersTableBody = document.querySelector("#customers-table-body");
+  const customersCount = document.querySelector("#customers-count");
+  const customersEmptyHeading = document.querySelector("#customers-empty-heading");
+  const customersEmptyCopy = document.querySelector("#customers-empty-copy");
+  const promotionCodesPanel = document.querySelector("#promotion-codes-panel");
+  const seasonalOffersPanel = document.querySelector("#seasonal-offers-panel");
+  const promotionDraftList = document.querySelector("#promotion-draft-list");
+  const promotionEmptyState = document.querySelector("#promotion-empty-state");
+  const seasonalDraftList = document.querySelector("#seasonal-draft-list");
+  const seasonalEmptyState = document.querySelector("#seasonal-empty-state");
+  const promotionFeedback = document.querySelector("#promotion-feedback");
+  const promotionDialog = document.querySelector("#promotion-dialog");
+  const promotionForm = document.querySelector("#promotion-form");
+  const seasonalDialog = document.querySelector("#seasonal-dialog");
+  const seasonalForm = document.querySelector("#seasonal-form");
+  const websiteContentForm = document.querySelector("#website-content-form");
+  const contentTitleInput = document.querySelector("#content-title");
+  const contentSubtitleInput = document.querySelector("#content-subtitle");
+  const contentDescriptionInput = document.querySelector("#content-description");
+  const contentButtonInput = document.querySelector("#content-button");
+  const contentBannerInput = document.querySelector("#content-banner");
+  const contentPreviewEmpty = document.querySelector("#content-preview-empty");
+  const contentPreviewResult = document.querySelector("#content-preview-result");
+  const contentPreviewTitle = document.querySelector("#content-preview-title");
+  const contentPreviewSubtitle = document.querySelector("#content-preview-subtitle");
+  const contentPreviewDescription = document.querySelector("#content-preview-description");
+  const contentPreviewButton = document.querySelector("#content-preview-button");
+  const contentPreviewImage = document.querySelector("#content-preview-image");
+  const contentFeedback = document.querySelector("#content-feedback");
+  const contentFormError = document.querySelector("#content-form-error");
+  const settingsForm = document.querySelector("#settings-form");
+  const teamInviteForm = document.querySelector("#team-invite-form");
+  const settingsPreviewEmpty = document.querySelector("#settings-preview-empty");
+  const settingsPreviewContent = document.querySelector("#settings-preview-content");
+  const settingsPreviewName = document.querySelector("#settings-preview-name");
+  const settingsPreviewAddress = document.querySelector("#settings-preview-address");
+  const settingsPreviewHours = document.querySelector("#settings-preview-hours");
+  const settingsPreviewPhone = document.querySelector("#settings-preview-phone");
+  const settingsPreviewEmail = document.querySelector("#settings-preview-email");
+  const settingsPreviewSocial = document.querySelector("#settings-preview-social");
+  const settingsFeedback = document.querySelector("#settings-feedback");
+  const promotionCodeInput = document.querySelector("#promotion-code");
+  const promotionTypeInput = document.querySelector("#promotion-type");
+  const promotionValueInput = document.querySelector("#promotion-value");
+  const promotionStartsInput = document.querySelector("#promotion-starts");
+  const promotionExpiresInput = document.querySelector("#promotion-expires");
+  const promotionLimitInput = document.querySelector("#promotion-limit");
+  const promotionActiveInput = document.querySelector("#promotion-active");
+  const promotionDialogTitle = document.querySelector("#promotion-dialog-title");
+  const promotionSubmitButton = document.querySelector("#promotion-submit");
+  const promotionFormError = document.querySelector("#promotion-form-error");
+  const seasonalTitleInput = document.querySelector("#seasonal-title");
+  const seasonalDescriptionInput = document.querySelector("#seasonal-description");
+  const seasonalStartsInput = document.querySelector("#seasonal-starts");
+  const seasonalExpiresInput = document.querySelector("#seasonal-expires");
+  const seasonalImageInput = document.querySelector("#seasonal-image");
+  const seasonalActiveInput = document.querySelector("#seasonal-active");
+  const seasonalDialogTitle = document.querySelector("#seasonal-dialog-title");
+  const seasonalSubmitButton = document.querySelector("#seasonal-submit");
+  const seasonalFormError = document.querySelector("#seasonal-form-error");
+  const contentPreviewLocale = document.querySelector("#content-preview-locale");
+  const clearContentDraftButton = document.querySelector("#clear-content-draft");
+  const storageKey = "amberCoffeeAdminLanguage";
+  const supportedLanguages = Object.keys(translations);
+
+  if (!shell || !menuToggle || !scrim || !navigation.length || !views.length || !languageButtons.length || !descriptionMeta || !greetingElement
+    || !dashboardDate || !dashboardProductCount
+    || !productList || !productSearch || !productCategoryFilter || !productResults || !productFeedback || !productEmptyState
+    || !clearProductFilters || !addProductButton || !productDialog || !productForm || !closeProductDialog || !cancelProductDialog || !productDialogTitle
+    || !productFormError || !productNameInput || !productDescriptionRuInput || !productDescriptionEnInput
+    || !productPriceInput || !productFormCategory || !productImageInput || !productAvailableInput || !applyProductButton
+    || !ordersSearch || !ordersStatusFilter || !ordersDateFrom || !ordersDateTo || !ordersTableBody || !ordersEmptyHeading || !ordersEmptyCopy
+    || !customersSearch || !customersTableBody || !customersCount || !customersEmptyHeading || !customersEmptyCopy
+    || !promotionCodesPanel || !seasonalOffersPanel || !promotionDraftList || !promotionEmptyState || !seasonalDraftList || !seasonalEmptyState
+    || !promotionFeedback || !promotionDialog || !promotionForm || !seasonalDialog || !seasonalForm
+    || !websiteContentForm || !contentTitleInput || !contentSubtitleInput || !contentDescriptionInput || !contentButtonInput || !contentBannerInput
+    || !contentPreviewEmpty || !contentPreviewResult || !contentPreviewTitle || !contentPreviewSubtitle || !contentPreviewDescription
+    || !contentPreviewButton || !contentPreviewImage || !contentPreviewLocale || !contentFeedback || !contentFormError || !clearContentDraftButton
+    || !settingsForm || !teamInviteForm || !settingsPreviewEmpty || !settingsPreviewContent || !settingsPreviewName || !settingsPreviewAddress
+    || !settingsPreviewHours || !settingsPreviewPhone || !settingsPreviewEmail || !settingsPreviewSocial || !settingsFeedback
+    || !promotionCodeInput || !promotionTypeInput || !promotionValueInput || !promotionStartsInput || !promotionExpiresInput
+    || !promotionLimitInput || !promotionActiveInput || !promotionDialogTitle || !promotionSubmitButton || !promotionFormError
+    || !seasonalTitleInput || !seasonalDescriptionInput || !seasonalStartsInput || !seasonalExpiresInput || !seasonalImageInput
+    || !seasonalActiveInput || !seasonalDialogTitle || !seasonalSubmitButton || !seasonalFormError) {
+    throw new Error("Admin dashboard could not be initialized.");
+  }
+
+  const originalProducts = [
+    {
+      id: "amber-latte",
+      name: "Amber Latte",
+      description: {
+        en: "Espresso, caramel, sea salt",
+        ru: "Эспрессо, карамель, морская соль"
+      },
+      price: 6.50,
+      category: "coffee",
+      image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=88",
+      available: true
+    },
+    {
+      id: "flat-white",
+      name: "Flat White",
+      description: {
+        en: "Double ristretto, silky milk",
+        ru: "Двойной ристретто, нежная молочная пена"
+      },
+      price: 5.50,
+      category: "coffee",
+      image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=88",
+      available: true
+    },
+    {
+      id: "citrus-cold-brew",
+      name: "Citrus Cold Brew",
+      description: {
+        en: "Cold brew, orange, tonic",
+        ru: "Колд брю, апельсин, тоник"
+      },
+      price: 7.00,
+      category: "cold-brew",
+      image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=88",
+      available: true
+    }
+  ];
+  let products = originalProducts.map((product) => ({
+    ...product,
+    description: { ...product.description }
+  }));
+  const orderRecords = [];
+  const customerRecords = [];
+  let promotionDrafts = [];
+  let seasonalDrafts = [];
+  let nextPreviewId = 1;
+  let editingProductId = null;
+  let editingPromotionId = null;
+  let editingSeasonalId = null;
+  let nextDraftProductId = 1;
+  let currentLanguage = "ru";
+  let contentLocale = "ru";
+  // Supabase Auth will supply this from the active session once authentication is connected.
+  let authenticatedUser = null;
+  let productFeedbackKey = null;
+  let productFormErrorKey = null;
+  let promotionFeedbackKey = null;
+  let promotionFormErrorKey = null;
+  let seasonalFormErrorKey = null;
+  let contentFeedbackKey = null;
+  let contentFormErrorKey = null;
+  let settingsFeedbackKey = null;
+  let settingsPreviewData = null;
+  const contentDrafts = {
+    ru: { title: "", subtitle: "", description: "", button: "", image: "" },
+    en: { title: "", subtitle: "", description: "", button: "", image: "" }
+  };
+
+  const getAuthenticatedUserName = (user) => {
+    const metadata = user && user.user_metadata;
+    if (!metadata) {
+      return "";
+    }
+
+    const fullName = typeof metadata.full_name === "string" ? metadata.full_name.trim() : "";
+    const name = fullName || (typeof metadata.name === "string" ? metadata.name.trim() : "");
+    return name;
+  };
+
+  const renderGreeting = () => {
+    const dictionary = translations[currentLanguage];
+    const name = getAuthenticatedUserName(authenticatedUser);
+    greetingElement.textContent = name
+      ? dictionary.greetingWithName.replace("{name}", name)
+      : dictionary.greeting;
+  };
+
+  const getProductCount = (count, dictionary) => {
+    let word = dictionary.productPlural;
+    if (currentLanguage === "en") {
+      word = count === 1 ? dictionary.productSingular : dictionary.productPlural;
+    } else {
+      const lastTwoDigits = count % 100;
+      const lastDigit = count % 10;
+      if (lastTwoDigits < 11 || lastTwoDigits > 14) {
+        if (lastDigit === 1) {
+          word = dictionary.productSingular;
+        } else if (lastDigit >= 2 && lastDigit <= 4) {
+          word = dictionary.productFew;
+        }
+      }
+    }
+    return `${dictionary.showingProducts} ${count} ${word}`;
+  };
+
+  function renderProducts() {
+    const dictionary = translations[currentLanguage];
+    dashboardProductCount.textContent = String(products.length);
+    const query = productSearch.value.trim().toLocaleLowerCase(currentLanguage);
+    const selectedCategory = productCategoryFilter.value;
+    const visibleProducts = products.filter((product) => {
+      const matchesName = product.name.toLocaleLowerCase(currentLanguage).includes(query);
+      const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
+      return matchesName && matchesCategory;
+    });
+
+    productResults.textContent = getProductCount(visibleProducts.length, dictionary);
+    productList.replaceChildren();
+
+    visibleProducts.forEach((product) => {
+      const card = document.createElement("article");
+      card.className = "panel product-card";
+
+      const photoFrame = document.createElement("div");
+      photoFrame.className = "product-photo-frame";
+      const photo = document.createElement("img");
+      photo.className = "product-photo";
+      photo.src = product.image;
+      photo.alt = product.name;
+      photo.loading = "lazy";
+      const photoFallback = document.createElement("span");
+      photoFallback.className = "product-photo-fallback";
+      photoFallback.textContent = dictionary.productPhotoUnavailable;
+      photoFallback.hidden = true;
+      photo.addEventListener("error", () => {
+        photo.hidden = true;
+        photoFallback.hidden = false;
+      });
+      photoFrame.append(photo, photoFallback);
+
+      const cardContent = document.createElement("div");
+      cardContent.className = "product-card-content";
+      const badges = document.createElement("div");
+      badges.className = "product-card-badges";
+
+      const categoryBadge = document.createElement("span");
+      categoryBadge.className = "product-category";
+      categoryBadge.textContent = dictionary[product.category === "cold-brew" ? "categoryColdBrew" : "categoryCoffee"];
+
+      const availability = document.createElement("span");
+      availability.className = `product-status ${product.available ? "is-available" : "is-unavailable"}`;
+      availability.textContent = dictionary[product.available ? "productAvailable" : "productUnavailable"];
+      badges.append(categoryBadge, availability);
+
+      const name = document.createElement("h2");
+      name.className = "product-card-name";
+      name.textContent = product.name;
+
+      const description = document.createElement("p");
+      description.className = "product-card-description";
+      description.textContent = product.description[currentLanguage] || dictionary.productDescriptionMissing;
+
+      const price = document.createElement("div");
+      price.className = "product-card-price";
+      const priceLabel = document.createElement("span");
+      priceLabel.textContent = dictionary.productPriceLabel;
+      const priceValue = document.createElement("strong");
+      priceValue.textContent = `$${product.price.toFixed(2)}`;
+      price.append(priceLabel, priceValue);
+
+      const actions = document.createElement("div");
+      actions.className = "product-card-actions";
+      const editButton = document.createElement("button");
+      editButton.className = "quiet-button";
+      editButton.type = "button";
+      editButton.dataset.productAction = "edit";
+      editButton.dataset.productId = product.id;
+      editButton.textContent = dictionary.editProduct;
+      editButton.setAttribute("aria-label", `${dictionary.editProduct}: ${product.name}`);
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "product-delete-button";
+      deleteButton.type = "button";
+      deleteButton.dataset.productAction = "delete";
+      deleteButton.dataset.productId = product.id;
+      deleteButton.textContent = dictionary.deleteProduct;
+      deleteButton.setAttribute("aria-label", `${dictionary.deleteProduct}: ${product.name}`);
+      actions.append(editButton, deleteButton);
+
+      cardContent.append(badges, name, description, price, actions);
+      card.append(photoFrame, cardContent);
+      productList.append(card);
+    });
+
+    productEmptyState.hidden = visibleProducts.length > 0;
+  }
+
+  const openProductDialog = (product) => {
+    productForm.reset();
+    productFormError.hidden = true;
+    productFormError.textContent = "";
+    editingProductId = product ? product.id : null;
+    productDialogTitle.textContent = translations[currentLanguage][product ? "editProductDialogTitle" : "newProductDialogTitle"];
+    applyProductButton.textContent = translations[currentLanguage][product ? "applyToPreview" : "addToPreview"];
+    productFormErrorKey = null;
+    productNameInput.value = product ? product.name : "";
+    productDescriptionRuInput.value = product ? product.description.ru : "";
+    productDescriptionEnInput.value = product ? product.description.en : "";
+    productPriceInput.value = product ? product.price.toFixed(2) : "";
+    productFormCategory.value = product ? product.category : "coffee";
+    productImageInput.value = product ? product.image : "";
+    productAvailableInput.checked = product ? product.available : true;
+    productDialog.showModal();
+    productNameInput.focus();
+  };
+
+  const showProductFormError = (key) => {
+    productFormErrorKey = key;
+    productFormError.textContent = translations[currentLanguage][key];
+    productFormError.hidden = false;
+  };
+
+  const setMenuOpen = (isOpen) => {
+    shell.classList.toggle("menu-open", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", translations[currentLanguage][isOpen ? "closeNavigation" : "openNavigation"]);
+  };
+
+  const applyLanguage = (language) => {
+    const dictionary = translations[language];
+    if (!dictionary) {
+      throw new Error(`Unsupported admin language: "${language}".`);
+    }
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n;
+      if (!Object.prototype.hasOwnProperty.call(dictionary, key)) {
+        throw new Error(`Missing "${language}" translation for "${key}".`);
+      }
+      element.textContent = dictionary[key];
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+      const key = element.dataset.i18nAria;
+      if (!Object.prototype.hasOwnProperty.call(dictionary, key)) {
+        throw new Error(`Missing "${language}" accessibility translation for "${key}".`);
+      }
+      element.setAttribute("aria-label", dictionary[key]);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+      const key = element.dataset.i18nPlaceholder;
+      if (!Object.prototype.hasOwnProperty.call(dictionary, key)) {
+        throw new Error(`Missing "${language}" placeholder translation for "${key}".`);
+      }
+      element.setAttribute("placeholder", dictionary[key]);
+    });
+
+    document.title = dictionary.documentTitle;
+    descriptionMeta.setAttribute("content", dictionary.documentDescription);
+    document.documentElement.lang = language;
+    currentLanguage = language;
+    renderGreeting();
+    languageButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    });
+    setMenuOpen(shell.classList.contains("menu-open"));
+    productDialogTitle.textContent = dictionary[editingProductId ? "editProductDialogTitle" : "newProductDialogTitle"];
+    applyProductButton.textContent = dictionary[editingProductId ? "applyToPreview" : "addToPreview"];
+    promotionDialogTitle.textContent = dictionary[editingPromotionId ? "editDraft" : "createPromotion"];
+    promotionSubmitButton.textContent = dictionary.previewDraft;
+    seasonalDialogTitle.textContent = dictionary[editingSeasonalId ? "editDraft" : "createSeasonalOffer"];
+    seasonalSubmitButton.textContent = dictionary.previewDraft;
+    if (productFeedbackKey) {
+      productFeedback.textContent = dictionary[productFeedbackKey];
+    }
+    if (productFormErrorKey) {
+      productFormError.textContent = dictionary[productFormErrorKey];
+    }
+    if (promotionFeedbackKey) {
+      promotionFeedback.textContent = dictionary[promotionFeedbackKey];
+    }
+    if (promotionFormErrorKey) {
+      promotionFormError.textContent = dictionary[promotionFormErrorKey];
+    }
+    if (seasonalFormErrorKey) {
+      seasonalFormError.textContent = dictionary[seasonalFormErrorKey];
+    }
+    if (contentFeedbackKey) {
+      contentFeedback.textContent = dictionary[contentFeedbackKey];
+    }
+    if (contentFormErrorKey) {
+      contentFormError.textContent = dictionary[contentFormErrorKey];
+    }
+    if (settingsFeedbackKey) {
+      settingsFeedback.textContent = dictionary[settingsFeedbackKey];
+    }
+    renderProducts();
+    renderDashboardDate();
+    renderOrders();
+    renderCustomers();
+    renderPromotionDrafts();
+    renderSeasonalDrafts();
+    renderSettingsPreview();
+  };
+
+  const showSection = (sectionName) => {
+    const targetView = Array.from(views).find((view) => view.dataset.view === sectionName);
+    const targetLink = Array.from(navigation).find((link) => link.dataset.section === sectionName);
+
+    if (!targetView || !targetLink) {
+      throw new Error(`Admin section "${sectionName}" could not be found.`);
+    }
+
+    views.forEach((view) => {
+      const isActive = view === targetView;
+      view.hidden = !isActive;
+      view.classList.toggle("is-visible", isActive);
+    });
+
+    navigation.forEach((link) => {
+      const isActive = link === targetLink;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const getText = (key) => translations[currentLanguage][key];
+  const formatUsdCents = (value) => `$${(Number(value || 0) / 100).toFixed(2)}`;
+  const formatRecordDate = (value) => {
+    if (!value) {
+      return getText("noContactSet");
+    }
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) {
+      return String(value);
+    }
+    return new Intl.DateTimeFormat(currentLanguage === "ru" ? "ru-RU" : "en-US", {
+      dateStyle: "medium",
+      timeStyle: "short"
+    }).format(date);
+  };
+
+  const renderDashboardDate = () => {
+    dashboardDate.textContent = new Intl.DateTimeFormat(
+      currentLanguage === "ru" ? "ru-RU" : "en-US",
+      { dateStyle: "long" }
+    ).format(new Date());
+  };
+
+  const renderOrders = () => {
+    const query = ordersSearch.value.trim().toLocaleLowerCase(currentLanguage);
+    const selectedStatus = ordersStatusFilter.value;
+    const from = ordersDateFrom.value;
+    const to = ordersDateTo.value;
+    const visibleOrders = orderRecords.filter((order) => {
+      const customer = order.customer_snapshot || {};
+      const searchable = `${order.order_number || ""} ${customer.full_name || ""} ${customer.email || ""}`.toLocaleLowerCase(currentLanguage);
+      const date = (order.created_at || "").slice(0, 10);
+      return searchable.includes(query)
+        && (selectedStatus === "all" || order.status === selectedStatus)
+        && (!from || date >= from)
+        && (!to || date <= to);
+    });
+
+    ordersTableBody.replaceChildren();
+    visibleOrders.forEach((order) => {
+      const row = document.createElement("tr");
+      const customer = order.customer_snapshot || {};
+      const statusKey = `status${order.status.charAt(0).toUpperCase()}${order.status.slice(1)}`;
+      const values = [
+        order.order_number,
+        customer.full_name,
+        formatRecordDate(order.created_at),
+        getText(statusKey),
+        formatUsdCents(order.total_cents)
+      ];
+      values.forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value || getText("noContactSet");
+        row.append(cell);
+      });
+      const actionCell = document.createElement("td");
+      const detailsButton = document.createElement("button");
+      detailsButton.className = "text-button";
+      detailsButton.type = "button";
+      detailsButton.dataset.orderDetails = order.id;
+      detailsButton.textContent = getText("viewDetails");
+      actionCell.append(detailsButton);
+      row.append(actionCell);
+      ordersTableBody.append(row);
+    });
+
+    const hasFilters = Boolean(query || from || to || selectedStatus !== "all");
+    const hasNoRecords = orderRecords.length === 0;
+    ordersEmptyHeading.textContent = getText(hasNoRecords ? "noOrders" : "noMatchingOrders");
+    ordersEmptyCopy.textContent = getText(hasNoRecords
+      ? "noOrdersHelp"
+      : (hasFilters ? "noMatchingOrdersHelp" : "noOrdersHelp"));
+    document.querySelector("#orders-empty-state").hidden = visibleOrders.length > 0;
+  };
+
+  const openOrderDetails = (order) => {
+    const customer = order.customer_snapshot || {};
+    document.querySelector("#order-details-heading").textContent = order.order_number || "";
+    document.querySelector("#order-detail-customer").textContent = customer.full_name || getText("noContactSet");
+    document.querySelector("#order-detail-email").textContent = customer.email || getText("noContactSet");
+    document.querySelector("#order-detail-phone").textContent = customer.phone || getText("noContactSet");
+    document.querySelector("#order-detail-total").textContent = formatUsdCents(order.total_cents);
+    document.querySelector("#order-detail-status").value = order.status || "new";
+
+    const itemsList = document.createElement("ul");
+    itemsList.className = "detail-list";
+    (order.items || []).forEach((item) => {
+      const itemName = item.product_name_snapshot && item.product_name_snapshot[currentLanguage];
+      const itemRow = document.createElement("li");
+      itemRow.textContent = `${itemName || getText("noContactSet")} × ${item.quantity} · ${formatUsdCents(item.line_total_cents)}`;
+      itemsList.append(itemRow);
+    });
+    const itemsContainer = document.querySelector("#order-detail-items");
+    itemsContainer.replaceChildren(itemsList);
+
+    const historyList = document.createElement("ul");
+    historyList.className = "history-list";
+    (order.status_history || []).forEach((entry) => {
+      const historyItem = document.createElement("li");
+      const statusKey = `status${entry.new_status.charAt(0).toUpperCase()}${entry.new_status.slice(1)}`;
+      historyItem.textContent = `${getText(statusKey)} · ${formatRecordDate(entry.changed_at || entry.created_at)}`;
+      historyList.append(historyItem);
+    });
+    const historyContainer = document.querySelector("#order-details-dialog .history-list");
+    if (historyContainer) {
+      historyContainer.replaceWith(historyList);
+    } else {
+      document.querySelector("#order-details-dialog .detail-empty:last-of-type").replaceWith(historyList);
+    }
+    document.querySelector("#order-details-dialog").showModal();
+  };
+
+  const renderCustomers = () => {
+    const query = customersSearch.value.trim().toLocaleLowerCase(currentLanguage);
+    const visibleCustomers = customerRecords.filter((customer) => {
+      return `${customer.full_name || ""} ${customer.email || ""}`.toLocaleLowerCase(currentLanguage).includes(query);
+    });
+
+    customersTableBody.replaceChildren();
+    visibleCustomers.forEach((customer) => {
+      const row = document.createElement("tr");
+      [customer.full_name, customer.email, String(customer.order_count || 0), formatUsdCents(customer.total_spent_cents)].forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value || getText("noContactSet");
+        row.append(cell);
+      });
+      const actionCell = document.createElement("td");
+      const profileButton = document.createElement("button");
+      profileButton.className = "text-button";
+      profileButton.type = "button";
+      profileButton.dataset.customerProfile = customer.id;
+      profileButton.textContent = getText("viewProfile");
+      actionCell.append(profileButton);
+      row.append(actionCell);
+      customersTableBody.append(row);
+    });
+
+    customersCount.textContent = customerRecords.length
+      ? getText("customerCountLoaded").replace("{count}", String(visibleCustomers.length))
+      : getText("requiresSupabase");
+    const hasNoRecords = customerRecords.length === 0;
+    customersEmptyHeading.textContent = getText(hasNoRecords ? "noCustomerRecords" : "noMatchingCustomers");
+    customersEmptyCopy.textContent = getText(hasNoRecords ? "noCustomerRecordsHelp" : "noMatchingCustomersHelp");
+    document.querySelector("#customers-empty-state").hidden = visibleCustomers.length > 0;
+  };
+
+  const openCustomerProfile = (customer) => {
+    document.querySelector("#customer-profile-heading").textContent = customer.full_name || getText("customerProfile");
+    document.querySelector("#customer-detail-email").textContent = customer.email || getText("noContactSet");
+    document.querySelector("#customer-detail-phone").textContent = customer.phone || getText("noContactSet");
+    document.querySelector("#customer-detail-orders").textContent = String(customer.order_count || 0);
+    document.querySelector("#customer-detail-total").textContent = formatUsdCents(customer.total_spent_cents);
+    document.querySelector("#customer-profile-dialog").showModal();
+  };
+
+  document.querySelectorAll("[data-close-dialog]").forEach((button) => {
+    button.addEventListener("click", () => button.closest("dialog").close());
+  });
+  document.querySelector("#orders-clear-filters").addEventListener("click", () => {
+    ordersSearch.value = "";
+    ordersStatusFilter.value = "all";
+    ordersDateFrom.value = "";
+    ordersDateTo.value = "";
+    renderOrders();
+  });
+  [ordersSearch, ordersStatusFilter, ordersDateFrom, ordersDateTo].forEach((control) => {
+    control.addEventListener(control === ordersSearch ? "input" : "change", renderOrders);
+  });
+  ordersTableBody.addEventListener("click", (event) => {
+    const button = event.target instanceof Element ? event.target.closest("[data-order-details]") : null;
+    const order = button && orderRecords.find((record) => record.id === button.dataset.orderDetails);
+    if (order) {
+      openOrderDetails(order);
+    }
+  });
+  customersSearch.addEventListener("input", renderCustomers);
+  customersTableBody.addEventListener("click", (event) => {
+    const button = event.target instanceof Element ? event.target.closest("[data-customer-profile]") : null;
+    const customer = button && customerRecords.find((record) => record.id === button.dataset.customerProfile);
+    if (customer) {
+      openCustomerProfile(customer);
+    }
+  });
+
+  const setPromotionFeedback = (key) => {
+    promotionFeedbackKey = key;
+    promotionFeedback.textContent = getText(key);
+    promotionFeedback.hidden = false;
+  };
+
+  const createDraftActionButton = (key, action, id, className) => {
+    const button = document.createElement("button");
+    button.className = className || "quiet-button";
+    button.type = "button";
+    button.dataset.draftAction = action;
+    button.dataset.draftId = id;
+    button.textContent = getText(key);
+    return button;
+  };
+
+  const displayLocalDate = (value) => {
+    if (!value) {
+      return getText("noContactSet");
+    }
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? value
+      : new Intl.DateTimeFormat(currentLanguage === "ru" ? "ru-RU" : "en-US", { dateStyle: "medium", timeStyle: "short" }).format(date);
+  };
+
+  const renderPromotionDrafts = () => {
+    promotionDraftList.replaceChildren();
+    promotionDrafts.forEach((draft) => {
+      const card = document.createElement("article");
+      card.className = "panel promotion-draft-card";
+      const header = document.createElement("div");
+      header.className = "draft-card-header";
+      const code = document.createElement("h3");
+      code.textContent = draft.code;
+      const previewBadge = document.createElement("span");
+      previewBadge.className = "draft-preview-badge";
+      previewBadge.textContent = getText("previewOnlyTag");
+      header.append(code, previewBadge);
+
+      const amount = document.createElement("p");
+      amount.className = "draft-discount";
+      amount.textContent = draft.type === "percent" ? `${draft.value}%` : `$${Number(draft.value).toFixed(2)}`;
+
+      const details = document.createElement("dl");
+      details.className = "draft-details";
+      [
+        [getText("startsAt"), displayLocalDate(draft.starts)],
+        [getText("expiresAt"), displayLocalDate(draft.expires)],
+        [getText("usageLimit"), draft.limit ? String(draft.limit) : getText("unlimited")]
+      ].forEach(([label, value]) => {
+        const row = document.createElement("div");
+        const term = document.createElement("dt");
+        const description = document.createElement("dd");
+        term.textContent = label;
+        description.textContent = value;
+        row.append(term, description);
+        details.append(row);
+      });
+
+      const status = document.createElement("p");
+      status.className = `draft-status ${draft.active ? "is-active" : "is-inactive"}`;
+      status.textContent = getText(draft.active ? "activeLabel" : "inactiveLabel");
+      const actions = document.createElement("div");
+      actions.className = "draft-actions";
+      actions.append(
+        createDraftActionButton("editDraft", "edit-promotion", draft.id),
+        createDraftActionButton(draft.active ? "deactivateDraft" : "activateDraft", "toggle-promotion", draft.id),
+        createDraftActionButton("deleteDraft", "delete-promotion", draft.id, "draft-delete-button")
+      );
+      card.append(header, amount, details, status, actions);
+      promotionDraftList.append(card);
+    });
+    promotionEmptyState.hidden = promotionDrafts.length > 0;
+  };
+
+  const renderSeasonalDrafts = () => {
+    seasonalDraftList.replaceChildren();
+    seasonalDrafts.forEach((draft) => {
+      const card = document.createElement("article");
+      card.className = "panel seasonal-draft-card";
+      if (draft.image) {
+        const image = document.createElement("img");
+        image.className = "seasonal-draft-image";
+        image.src = draft.image;
+        image.alt = draft.title;
+        image.loading = "lazy";
+        image.addEventListener("error", () => image.remove());
+        card.append(image);
+      }
+
+      const content = document.createElement("div");
+      content.className = "seasonal-draft-content";
+      const badge = document.createElement("span");
+      badge.className = "draft-preview-badge";
+      badge.textContent = getText("previewOnlyTag");
+      const title = document.createElement("h3");
+      title.textContent = draft.title;
+      const description = document.createElement("p");
+      description.textContent = draft.description;
+      const dates = document.createElement("p");
+      dates.className = "draft-date-range";
+      dates.textContent = `${displayLocalDate(draft.starts)} — ${displayLocalDate(draft.expires)}`;
+      const status = document.createElement("p");
+      status.className = `draft-status ${draft.active ? "is-active" : "is-inactive"}`;
+      status.textContent = getText(draft.active ? "activeLabel" : "inactiveLabel");
+      const actions = document.createElement("div");
+      actions.className = "draft-actions";
+      actions.append(
+        createDraftActionButton("editDraft", "edit-seasonal", draft.id),
+        createDraftActionButton(draft.active ? "deactivateDraft" : "activateDraft", "toggle-seasonal", draft.id),
+        createDraftActionButton("deleteDraft", "delete-seasonal", draft.id, "draft-delete-button")
+      );
+      content.append(badge, title, description, dates, status, actions);
+      card.append(content);
+      seasonalDraftList.append(card);
+    });
+    seasonalEmptyState.hidden = seasonalDrafts.length > 0;
+  };
+
+  const openPromotionDialog = (draft) => {
+    promotionForm.reset();
+    promotionFormErrorKey = null;
+    promotionFormError.hidden = true;
+    promotionFormError.textContent = "";
+    editingPromotionId = draft ? draft.id : null;
+    promotionDialogTitle.textContent = getText(draft ? "editDraft" : "createPromotion");
+    promotionSubmitButton.textContent = getText("previewDraft");
+    if (draft) {
+      promotionCodeInput.value = draft.code;
+      promotionTypeInput.value = draft.type;
+      promotionValueInput.value = String(draft.value);
+      promotionStartsInput.value = draft.starts;
+      promotionExpiresInput.value = draft.expires;
+      promotionLimitInput.value = draft.limit ? String(draft.limit) : "";
+      promotionActiveInput.checked = draft.active;
+    }
+    updatePromotionValueConstraints();
+    promotionDialog.showModal();
+    promotionCodeInput.focus();
+  };
+
+  const updatePromotionValueConstraints = () => {
+    const isPercent = promotionTypeInput.value === "percent";
+    promotionValueInput.min = isPercent ? "1" : "0.01";
+    promotionValueInput.max = isPercent ? "100" : "9999.99";
+    promotionValueInput.step = isPercent ? "1" : "0.01";
+  };
+
+  const openSeasonalDialog = (draft) => {
+    seasonalForm.reset();
+    seasonalFormErrorKey = null;
+    seasonalFormError.hidden = true;
+    seasonalFormError.textContent = "";
+    editingSeasonalId = draft ? draft.id : null;
+    seasonalDialogTitle.textContent = getText(draft ? "editDraft" : "createSeasonalOffer");
+    seasonalSubmitButton.textContent = getText("previewDraft");
+    if (draft) {
+      seasonalTitleInput.value = draft.title;
+      seasonalDescriptionInput.value = draft.description;
+      seasonalStartsInput.value = draft.starts;
+      seasonalExpiresInput.value = draft.expires;
+      seasonalImageInput.value = draft.image;
+      seasonalActiveInput.checked = draft.active;
+    }
+    seasonalDialog.showModal();
+    seasonalTitleInput.focus();
+  };
+
+  document.querySelectorAll("[data-promotion-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const showCodes = tab.dataset.promotionTab === "codes";
+      document.querySelectorAll("[data-promotion-tab]").forEach((button) => {
+        const selected = button === tab;
+        button.classList.toggle("is-active", selected);
+        button.setAttribute("aria-selected", String(selected));
+      });
+      promotionCodesPanel.hidden = !showCodes;
+      seasonalOffersPanel.hidden = showCodes;
+    });
+  });
+  document.querySelector("#add-promotion").addEventListener("click", () => openPromotionDialog(null));
+  document.querySelector("#add-seasonal-offer").addEventListener("click", () => openSeasonalDialog(null));
+  promotionTypeInput.addEventListener("change", updatePromotionValueConstraints);
+
+  promotionDraftList.addEventListener("click", (event) => {
+    const button = event.target instanceof Element ? event.target.closest("[data-draft-action]") : null;
+    if (!button) {
+      return;
+    }
+    const draft = promotionDrafts.find((item) => item.id === button.dataset.draftId);
+    if (!draft) {
+      return;
+    }
+    switch (button.dataset.draftAction) {
+      case "edit-promotion":
+        openPromotionDialog(draft);
+        break;
+      case "toggle-promotion":
+        draft.active = !draft.active;
+        renderPromotionDrafts();
+        setPromotionFeedback("draftUpdatedNotice");
+        break;
+      case "delete-promotion":
+        if (window.confirm(getText("confirmDeleteDraft"))) {
+          promotionDrafts = promotionDrafts.filter((item) => item.id !== draft.id);
+          renderPromotionDrafts();
+          setPromotionFeedback("draftDeletedNotice");
+        }
+        break;
+      default:
+        throw new Error(`Unknown promotion draft action "${button.dataset.draftAction}".`);
+    }
+  });
+
+  seasonalDraftList.addEventListener("click", (event) => {
+    const button = event.target instanceof Element ? event.target.closest("[data-draft-action]") : null;
+    if (!button) {
+      return;
+    }
+    const draft = seasonalDrafts.find((item) => item.id === button.dataset.draftId);
+    if (!draft) {
+      return;
+    }
+    switch (button.dataset.draftAction) {
+      case "edit-seasonal":
+        openSeasonalDialog(draft);
+        break;
+      case "toggle-seasonal":
+        draft.active = !draft.active;
+        renderSeasonalDrafts();
+        setPromotionFeedback("draftUpdatedNotice");
+        break;
+      case "delete-seasonal":
+        if (window.confirm(getText("confirmDeleteDraft"))) {
+          seasonalDrafts = seasonalDrafts.filter((item) => item.id !== draft.id);
+          renderSeasonalDrafts();
+          setPromotionFeedback("draftDeletedNotice");
+        }
+        break;
+      default:
+        throw new Error(`Unknown seasonal draft action "${button.dataset.draftAction}".`);
+    }
+  });
+
+  promotionForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    promotionCodeInput.value = promotionCodeInput.value.trim().toUpperCase();
+    if (!promotionForm.reportValidity()) {
+      return;
+    }
+
+    const code = promotionCodeInput.value;
+    const value = Number(promotionValueInput.value);
+    const limit = promotionLimitInput.value ? Number(promotionLimitInput.value) : null;
+    if (!/^[A-Z0-9][A-Z0-9_-]{1,39}$/.test(code)) {
+      promotionFormErrorKey = "promotionInvalidCode";
+      promotionFormError.textContent = getText(promotionFormErrorKey);
+      promotionFormError.hidden = false;
+      promotionCodeInput.focus();
+      return;
+    }
+    if ((promotionTypeInput.value === "percent" && (value < 1 || value > 100 || !Number.isInteger(value)))
+      || (promotionTypeInput.value === "fixed" && value <= 0)
+      || (limit !== null && (!Number.isInteger(limit) || limit < 1))) {
+      promotionFormErrorKey = "promotionInvalidValue";
+      promotionFormError.textContent = getText(promotionFormErrorKey);
+      promotionFormError.hidden = false;
+      promotionValueInput.focus();
+      return;
+    }
+    if (promotionExpiresInput.value && promotionExpiresInput.value <= promotionStartsInput.value) {
+      promotionFormErrorKey = "promotionInvalidRange";
+      promotionFormError.textContent = getText(promotionFormErrorKey);
+      promotionFormError.hidden = false;
+      promotionExpiresInput.focus();
+      return;
+    }
+
+    const draft = {
+      id: editingPromotionId || `promotion-preview-${nextPreviewId++}`,
+      code,
+      type: promotionTypeInput.value,
+      value,
+      starts: promotionStartsInput.value,
+      expires: promotionExpiresInput.value,
+      limit,
+      active: promotionActiveInput.checked
+    };
+    if (editingPromotionId) {
+      const index = promotionDrafts.findIndex((item) => item.id === editingPromotionId);
+      if (index === -1) {
+        throw new Error(`Promotion draft "${editingPromotionId}" could not be found.`);
+      }
+      promotionDrafts[index] = draft;
+      setPromotionFeedback("draftUpdatedNotice");
+    } else {
+      promotionDrafts.push(draft);
+      setPromotionFeedback("draftAddedNotice");
+    }
+    renderPromotionDrafts();
+    promotionFormErrorKey = null;
+    promotionDialog.close();
+  });
+
+  seasonalForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!seasonalForm.reportValidity()) {
+      return;
+    }
+    if (seasonalExpiresInput.value && seasonalStartsInput.value && seasonalExpiresInput.value <= seasonalStartsInput.value) {
+      seasonalFormErrorKey = "promotionInvalidRange";
+      seasonalFormError.textContent = getText(seasonalFormErrorKey);
+      seasonalFormError.hidden = false;
+      seasonalExpiresInput.focus();
+      return;
+    }
+
+    let imageUrl = seasonalImageInput.value.trim();
+    if (imageUrl) {
+      try {
+        const parsed = new URL(imageUrl);
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+          throw new Error("Unsupported image URL protocol.");
+        }
+        imageUrl = parsed.href;
+      } catch (error) {
+        seasonalFormErrorKey = "invalidImageUrl";
+        seasonalFormError.textContent = getText(seasonalFormErrorKey);
+        seasonalFormError.hidden = false;
+        seasonalImageInput.focus();
+        return;
+      }
+    }
+
+    const draft = {
+      id: editingSeasonalId || `seasonal-preview-${nextPreviewId++}`,
+      title: seasonalTitleInput.value.trim(),
+      description: seasonalDescriptionInput.value.trim(),
+      starts: seasonalStartsInput.value,
+      expires: seasonalExpiresInput.value,
+      image: imageUrl,
+      active: seasonalActiveInput.checked
+    };
+    if (editingSeasonalId) {
+      const index = seasonalDrafts.findIndex((item) => item.id === editingSeasonalId);
+      if (index === -1) {
+        throw new Error(`Seasonal draft "${editingSeasonalId}" could not be found.`);
+      }
+      seasonalDrafts[index] = draft;
+      setPromotionFeedback("draftUpdatedNotice");
+    } else {
+      seasonalDrafts.push(draft);
+      setPromotionFeedback("draftAddedNotice");
+    }
+    renderSeasonalDrafts();
+    seasonalFormErrorKey = null;
+    seasonalDialog.close();
+  });
+
+  const contentLocaleButtons = Array.from(document.querySelectorAll("[data-content-locale]"));
+  const getContentFormValues = () => ({
+    title: contentTitleInput.value.trim(),
+    subtitle: contentSubtitleInput.value.trim(),
+    description: contentDescriptionInput.value.trim(),
+    button: contentButtonInput.value.trim(),
+    image: contentBannerInput.value.trim()
+  });
+  const fillContentForm = (locale) => {
+    const draft = contentDrafts[locale];
+    contentTitleInput.value = draft.title;
+    contentSubtitleInput.value = draft.subtitle;
+    contentDescriptionInput.value = draft.description;
+    contentButtonInput.value = draft.button;
+    contentBannerInput.value = draft.image;
+  };
+  const saveContentForm = () => {
+    contentDrafts[contentLocale] = getContentFormValues();
+  };
+  const clearContentPreview = () => {
+    contentPreviewResult.hidden = true;
+    contentPreviewEmpty.hidden = false;
+    contentPreviewImage.hidden = true;
+    contentPreviewImage.removeAttribute("src");
+  };
+
+  contentLocaleButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      saveContentForm();
+      contentLocale = button.dataset.contentLocale;
+      contentLocaleButtons.forEach((localeButton) => {
+        const selected = localeButton === button;
+        localeButton.classList.toggle("is-active", selected);
+        localeButton.setAttribute("aria-selected", String(selected));
+      });
+      fillContentForm(contentLocale);
+      contentFormErrorKey = null;
+      contentFormError.hidden = true;
+    });
+  });
+  websiteContentForm.addEventListener("input", saveContentForm);
+  websiteContentForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    saveContentForm();
+    const draft = contentDrafts[contentLocale];
+    if (!draft.title) {
+      contentFormErrorKey = "contentTitleRequired";
+      contentFormError.textContent = getText(contentFormErrorKey);
+      contentFormError.hidden = false;
+      contentTitleInput.focus();
+      return;
+    }
+
+    let imageUrl = draft.image;
+    if (imageUrl) {
+      try {
+        const parsed = new URL(imageUrl);
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+          throw new Error("Unsupported image URL protocol.");
+        }
+        imageUrl = parsed.href;
+      } catch (error) {
+        contentFormErrorKey = "invalidImageUrl";
+        contentFormError.textContent = getText(contentFormErrorKey);
+        contentFormError.hidden = false;
+        contentBannerInput.focus();
+        return;
+      }
+    }
+
+    contentPreviewLocale.textContent = contentLocale.toUpperCase();
+    contentPreviewTitle.textContent = draft.title;
+    contentPreviewSubtitle.textContent = draft.subtitle;
+    contentPreviewSubtitle.hidden = !draft.subtitle;
+    contentPreviewDescription.textContent = draft.description;
+    contentPreviewDescription.hidden = !draft.description;
+    contentPreviewButton.textContent = draft.button;
+    contentPreviewButton.hidden = !draft.button;
+    contentPreviewImage.alt = getText("contentImageAlt");
+    contentPreviewImage.hidden = !imageUrl;
+    if (imageUrl) {
+      contentPreviewImage.src = imageUrl;
+      contentPreviewImage.onerror = () => {
+        contentPreviewImage.hidden = true;
+      };
+    } else {
+      contentPreviewImage.removeAttribute("src");
+    }
+    contentPreviewEmpty.hidden = true;
+    contentPreviewResult.hidden = false;
+    contentFormErrorKey = null;
+    contentFormError.hidden = true;
+    contentFeedbackKey = "contentPreviewReady";
+    contentFeedback.textContent = getText(contentFeedbackKey);
+    contentFeedback.hidden = false;
+  });
+  clearContentDraftButton.addEventListener("click", () => {
+    contentDrafts[contentLocale] = { title: "", subtitle: "", description: "", button: "", image: "" };
+    fillContentForm(contentLocale);
+    clearContentPreview();
+    contentFormErrorKey = null;
+    contentFeedbackKey = null;
+    contentFormError.hidden = true;
+    contentFeedback.hidden = true;
+  });
+
+  const settingsDayKeys = [
+    ["monday", "mondayOpen", "mondayClose", "mondayClosed"],
+    ["tuesday", "tuesdayOpen", "tuesdayClose", "tuesdayClosed"],
+    ["wednesday", "wednesdayOpen", "wednesdayClose", "wednesdayClosed"],
+    ["thursday", "thursdayOpen", "thursdayClose", "thursdayClosed"],
+    ["friday", "fridayOpen", "fridayClose", "fridayClosed"],
+    ["saturday", "saturdayOpen", "saturdayClose", "saturdayClosed"],
+    ["sunday", "sundayOpen", "sundayClose", "sundayClosed"]
+  ];
+  const toggleClosedHours = (checkbox) => {
+    const row = checkbox.closest(".hours-row");
+    const timeInputs = row.querySelectorAll('input[type="time"]');
+    timeInputs.forEach((input) => {
+      input.disabled = checkbox.checked;
+      if (checkbox.checked) {
+        input.value = "";
+      }
+    });
+  };
+  document.querySelectorAll(".hours-closed input").forEach((checkbox) => {
+    checkbox.addEventListener("change", () => toggleClosedHours(checkbox));
+  });
+
+  const renderSettingsPreview = () => {
+    if (!settingsPreviewData) {
+      return;
+    }
+    const data = settingsPreviewData;
+    settingsPreviewName.textContent = data.name;
+    const address = currentLanguage === "ru" ? data.addressRu : data.addressEn;
+    settingsPreviewAddress.textContent = `${getText(currentLanguage === "ru" ? "addressRussian" : "addressEnglish")}: ${address || getText("noAddressSet")}`;
+    settingsPreviewPhone.textContent = `${getText("phone")}: ${data.phone || getText("noContactSet")}`;
+    settingsPreviewEmail.textContent = `${getText("emailAddress")}: ${data.email || getText("noContactSet")}`;
+    settingsPreviewHours.textContent = `${getText("previewHours")}:\n${settingsDayKeys.map(([day, openName, closeName, closedName]) => {
+      let hours = getText("noHoursSet");
+      if (data[closedName]) {
+        hours = getText("closedLabel");
+      } else if (data[openName] && data[closeName]) {
+        hours = `${data[openName]}–${data[closeName]}`;
+      }
+      return `${getText(day)}: ${hours}`;
+    }).join("\n")}`;
+
+    settingsPreviewSocial.replaceChildren();
+    [
+      ["Pinterest", data.pinterest],
+      ["RUTUBE", data.rutube],
+      ["VK", data.vk]
+    ].filter(([, url]) => url).forEach(([label, url]) => {
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.textContent = label;
+      settingsPreviewSocial.append(link);
+    });
+    settingsPreviewEmpty.hidden = true;
+    settingsPreviewContent.hidden = false;
+  };
+
+  settingsForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!settingsForm.reportValidity()) {
+      return;
+    }
+
+    const formData = new FormData(settingsForm);
+    const data = Object.fromEntries(formData.entries());
+    const socialNames = ["pinterest", "rutube", "vk"];
+    for (const name of socialNames) {
+      const value = String(data[name] || "").trim();
+      if (!value) {
+        data[name] = "";
+        continue;
+      }
+      try {
+        const url = new URL(value);
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+          throw new Error("Unsupported URL protocol.");
+        }
+        data[name] = url.href;
+      } catch (error) {
+        const input = settingsForm.elements.namedItem(name);
+        input.focus();
+        settingsFeedbackKey = "invalidWebsiteUrl";
+        settingsFeedback.textContent = getText(settingsFeedbackKey);
+        settingsFeedback.hidden = false;
+        return;
+      }
+    }
+
+    for (const [, openName, closeName, closedName] of settingsDayKeys) {
+      if (!data[closedName] && data[openName] && data[closeName] && data[closeName] <= data[openName]) {
+        settingsFeedbackKey = "invalidHoursRange";
+        settingsFeedback.textContent = getText(settingsFeedbackKey);
+        settingsFeedback.hidden = false;
+        settingsForm.elements.namedItem(closeName).focus();
+        return;
+      }
+    }
+
+    settingsPreviewData = data;
+    renderSettingsPreview();
+    settingsFeedbackKey = "settingsPreviewReady";
+    settingsFeedback.textContent = getText(settingsFeedbackKey);
+    settingsFeedback.hidden = false;
+  });
+  teamInviteForm.addEventListener("submit", (event) => event.preventDefault());
+
+  productSearch.addEventListener("input", renderProducts);
+  productCategoryFilter.addEventListener("change", renderProducts);
+  clearProductFilters.addEventListener("click", () => {
+    productSearch.value = "";
+    productCategoryFilter.value = "all";
+    renderProducts();
+    productSearch.focus();
+  });
+  addProductButton.addEventListener("click", () => openProductDialog(null));
+  closeProductDialog.addEventListener("click", () => productDialog.close());
+  cancelProductDialog.addEventListener("click", () => productDialog.close());
+
+  productList.addEventListener("click", (event) => {
+    const clickedElement = event.target instanceof Element ? event.target : null;
+    const actionButton = clickedElement && clickedElement.closest("button[data-product-action]");
+    if (!actionButton) {
+      return;
+    }
+
+    const product = products.find((item) => item.id === actionButton.dataset.productId);
+    if (!product) {
+      return;
+    }
+
+    if (actionButton.dataset.productAction === "edit") {
+      openProductDialog(product);
+      return;
+    }
+
+    if (actionButton.dataset.productAction === "delete") {
+      const dictionary = translations[currentLanguage];
+      const confirmation = dictionary.confirmDeleteProduct.replace("{name}", product.name);
+      if (!window.confirm(confirmation)) {
+        return;
+      }
+
+      products = products.filter((item) => item.id !== product.id);
+      renderProducts();
+      productFeedbackKey = "productDeletedPreview";
+      productFeedback.textContent = dictionary[productFeedbackKey];
+      productFeedback.hidden = false;
+      addProductButton.focus();
+    }
+  });
+
+  productForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!productForm.reportValidity()) {
+      return;
+    }
+
+    const dictionary = translations[currentLanguage];
+    const name = productNameInput.value.trim();
+    const description = {
+      ru: productDescriptionRuInput.value.trim(),
+      en: productDescriptionEnInput.value.trim()
+    };
+
+    if (!name) {
+      showProductFormError("productNameRequired");
+      productNameInput.focus();
+      return;
+    }
+    if (!description.ru && !description.en) {
+      showProductFormError("productDescriptionRequired");
+      productDescriptionRuInput.focus();
+      return;
+    }
+
+    let photoUrl;
+    try {
+      const parsedPhotoUrl = new URL(productImageInput.value.trim());
+      if (parsedPhotoUrl.protocol !== "http:" && parsedPhotoUrl.protocol !== "https:") {
+        throw new Error("Unsupported image URL protocol.");
+      }
+      photoUrl = parsedPhotoUrl.href;
+    } catch (error) {
+      showProductFormError("invalidProductPhoto");
+      productImageInput.focus();
+      return;
+    }
+
+    const updatedProduct = {
+      id: editingProductId || `preview-product-${nextDraftProductId++}`,
+      name,
+      description,
+      price: Number(productPriceInput.value),
+      category: productFormCategory.value,
+      image: photoUrl,
+      available: productAvailableInput.checked
+    };
+
+    if (editingProductId) {
+      const productIndex = products.findIndex((product) => product.id === editingProductId);
+      if (productIndex === -1) {
+        throw new Error(`Product "${editingProductId}" could not be found.`);
+      }
+      products[productIndex] = updatedProduct;
+      productFeedbackKey = "productUpdatedPreview";
+    } else {
+      products.push(updatedProduct);
+      productSearch.value = "";
+      productCategoryFilter.value = "all";
+      productFeedbackKey = "productAddedPreview";
+    }
+
+    productFormErrorKey = null;
+    productFeedback.textContent = dictionary[productFeedbackKey];
+    productFeedback.hidden = false;
+    productDialog.close();
+    renderProducts();
+  });
+
+  languageButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const language = button.dataset.language;
+      if (!translations[language]) {
+        throw new Error(`Unsupported admin language: "${language}".`);
+      }
+      window.localStorage.setItem(storageKey, language);
+      applyLanguage(language);
+    });
+  });
+
+  menuToggle.addEventListener("click", () => {
+    setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  scrim.addEventListener("click", () => setMenuOpen(false));
+
+  navigation.forEach((link) => {
+    link.addEventListener("click", () => showSection(link.dataset.section));
+  });
+
+  document.querySelectorAll("[data-go-to]").forEach((link) => {
+    link.addEventListener("click", () => showSection(link.dataset.goTo));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && shell.classList.contains("menu-open")) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+
+  const savedLanguage = window.localStorage.getItem(storageKey);
+  applyLanguage(supportedLanguages.includes(savedLanguage) ? savedLanguage : "ru");
+})();
